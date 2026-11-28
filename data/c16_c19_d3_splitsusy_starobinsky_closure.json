@@ -1,0 +1,793 @@
+{
+  "suite": "C16_C19_D3_SplitSUSY_Starobinsky_Closure_StageA_Rev2",
+  "runtime_sec": 82.69,
+  "epistemic_flags": {
+    "NATURE_LEVEL_CLOSURE": false,
+    "all_gate1_benchmarks_pass": true,
+    "all_gate2_sympy_identities_pass": true,
+    "all_gate3_invariances_pass": true
+  },
+  "gate1_benchmarks": {
+    "mssm_MZ_Langacker_Polonsky": {
+      "M_wino_GeV": 91.1876,
+      "mu_higgsino_GeV": 91.1876,
+      "M_gluino_GeV": 91.1876,
+      "M_sq_TeV": 0.09118760000000001,
+      "M_A_equals_M_sq": true,
+      "LHC_Run2_3_gluino_safe_ge_2000GeV": false,
+      "include_DR_MS_conversion": true,
+      "predicted_sin2_thetaW_MZ_MS": 0.233797,
+      "uncertainty_from_alpha_s_0p0009": 0.00022,
+      "offset_from_PDG_0p23121": 0.002587,
+      "pull_with_alpha_s_sigma": 11.58,
+      "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.7283,
+      "log10_MU": 16.2697,
+      "MU_GeV": 1.8608524773411944e+16,
+      "alpha_U_inv_DR": 23.6456,
+      "alpha_inv_at_Minf_DR": [
+        30.4268,
+        24.8203,
+        20.6834
+      ],
+      "rg_reversibility_residual": 0.0
+    },
+    "mssm_1TeV_Langacker_Polonsky": {
+      "M_wino_GeV": 1000.0,
+      "mu_higgsino_GeV": 1000.0,
+      "M_gluino_GeV": 1000.0,
+      "M_sq_TeV": 1.0,
+      "M_A_equals_M_sq": true,
+      "LHC_Run2_3_gluino_safe_ge_2000GeV": false,
+      "include_DR_MS_conversion": true,
+      "predicted_sin2_thetaW_MZ_MS": 0.232135,
+      "uncertainty_from_alpha_s_0p0009": 0.00022,
+      "offset_from_PDG_0p23121": 0.000925,
+      "pull_with_alpha_s_sigma": 4.13,
+      "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.2596,
+      "log10_MU": 16.0962,
+      "MU_GeV": 1.2479246615289444e+16,
+      "alpha_U_inv_DR": 25.2396,
+      "alpha_inv_at_Minf_DR": [
+        31.5862,
+        26.3268,
+        22.4559
+      ],
+      "rg_reversibility_residual": 3.7192471324942744e-15
+    },
+    "splitsusy_150TeV_Giudice_Romanino": {
+      "M_wino_GeV": 1000.0,
+      "mu_higgsino_GeV": 1000.0,
+      "M_gluino_GeV": 1000.0,
+      "M_sq_TeV": 150.0,
+      "M_A_equals_M_sq": true,
+      "LHC_Run2_3_gluino_safe_ge_2000GeV": false,
+      "include_DR_MS_conversion": true,
+      "predicted_sin2_thetaW_MZ_MS": 0.23124,
+      "uncertainty_from_alpha_s_0p0009": 0.000224,
+      "offset_from_PDG_0p23121": 3e-05,
+      "pull_with_alpha_s_sigma": 0.13,
+      "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.0085,
+      "log10_MU": 16.1593,
+      "MU_GeV": 1.442997792289382e+16,
+      "alpha_U_inv_DR": 26.878,
+      "alpha_inv_at_Minf_DR": [
+        33.3784,
+        27.9879,
+        24.0257
+      ],
+      "rg_reversibility_residual": 1.8041124150158794e-15
+    },
+    "starobinsky_SM_minimal_Watanabe_Komatsu": {
+      "Gamma_HH_GeV": 36.499774661577995,
+      "Gamma_1loop_VV_GeV": 0.03422601854932829,
+      "T_rh_GeV": 5099460212.832209,
+      "N_star": 51.4103167854791,
+      "n_s_NLO": 0.9619878419092591,
+      "r_NLO": 0.0042629652959778165
+    },
+    "susy_strong_washout_BDP2005_K10": {
+      "kappa_ODE": 0.03161203474305749,
+      "kappa_BDP_analytic": 0.03224613658081958,
+      "rel_diff": 0.019664428207479157
+    }
+  },
+  "gate2_sympy": {
+    "cubic_vertex_lam3_exact": "sqrt(6)*(Minf**2*xi_s - Minf**2/6 - ms**2/3)/Mpl",
+    "Gamma_1real_scalar_exact": "sqrt(Minf**2 - 4*ms**2)*(-6*Minf**2*xi_s + Minf**2 + 2*ms**2)**2/(192*pi*Minf**2*Mpl**2)",
+    "Gamma_1real_conformal_massive_xi_1_6": "ms**4*sqrt(Minf**2 - 4*ms**2)/(48*pi*Minf**2*Mpl**2)",
+    "b1_sm5_qcd3": -7.666666666666667,
+    "b1_sm6": [
+      4.1,
+      -3.1666666666666665,
+      -7.0
+    ],
+    "b1_split_full": [
+      4.5,
+      -1.1666666666666667,
+      -5.0
+    ],
+    "b1_mssm": [
+      6.6,
+      1.0,
+      -3.0
+    ],
+    "db2_wino_22": 21.333333333333332,
+    "db2_gluino_33": 48.0,
+    "N_real_scalars_MSSM_only": 98,
+    "N_real_scalars_MSSM_plus_3snuR": 104,
+    "C_MSSM_SE_2flavor_rational": [
+      [
+        "-311/316",
+        "-6/79"
+      ],
+      [
+        "-6/79",
+        "-66/79"
+      ]
+    ],
+    "C_MSSM_SE_3flavor_rational": [
+      [
+        "-339/358",
+        "-6/179",
+        "-6/179"
+      ],
+      [
+        "-6/179",
+        "-422/537",
+        "-64/537"
+      ],
+      [
+        "-6/179",
+        "-64/537",
+        "-422/537"
+      ]
+    ],
+    "C_MSSM_no_mu_2flavor_rational": [
+      [
+        "-1",
+        "-1/13"
+      ],
+      [
+        "-1/13",
+        "-706/845"
+      ]
+    ],
+    "C_MSSM_no_mu_2flavor_in_3basis": [
+      [
+        -1.0,
+        0.0,
+        -0.07692307692307693
+      ],
+      [
+        0.0,
+        -1.0,
+        -0.07692307692307693
+      ],
+      [
+        -0.07692307692307693,
+        -0.07692307692307693,
+        -0.8355029585798817
+      ]
+    ],
+    "C_MSSM_no_mu_3flavor_rational": [
+      [
+        "-167/170",
+        "-1/17",
+        "-1/17"
+      ],
+      [
+        "-1/17",
+        "-41/51",
+        "-7/51"
+      ],
+      [
+        "-1/17",
+        "-7/51",
+        "-41/51"
+      ]
+    ],
+    "C_MSSM_no_mu_3flavor": [
+      [
+        -0.9823529411764705,
+        -0.058823529411764705,
+        -0.058823529411764705
+      ],
+      [
+        -0.058823529411764705,
+        -0.803921568627451,
+        -0.13725490196078433
+      ],
+      [
+        -0.058823529411764705,
+        -0.13725490196078433,
+        -0.803921568627451
+      ]
+    ]
+  },
+  "part1_C16_topdown_2loop_sin2_thetaW_SplitSUSY": {
+    "epistemic_status": "CONDITIONAL (matches PDG 0.23121 +- 0.00004 at LHC-safe M_gluino = 2.0-2.5 TeV with natural O(1) Spin(10) GUT threshold Delta(alpha_3^{-1} - alpha_{1,2}^{-1})(M_U) = +0.30 to +0.38)",
+    "branch_II_LHC_safe_grid": [
+      {
+        "M_wino_GeV": 700.0,
+        "mu_higgsino_GeV": 2000.0,
+        "M_gluino_GeV": 2000.0,
+        "M_sq_TeV": 131.5,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": true,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.232301,
+        "uncertainty_from_alpha_s_0p0009": 0.000223,
+        "offset_from_PDG_0p23121": 0.001091,
+        "pull_with_alpha_s_sigma": 4.81,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.3061,
+        "log10_MU": 16.0747,
+        "MU_GeV": 1.1877961767087744e+16,
+        "alpha_U_inv_DR": 27.0087,
+        "alpha_inv_at_Minf_DR": [
+          33.3012,
+          28.0819,
+          24.2464
+        ],
+        "rg_reversibility_residual": 1.1657341758564144e-15
+      },
+      {
+        "M_wino_GeV": 700.0,
+        "mu_higgsino_GeV": 2000.0,
+        "M_gluino_GeV": 2000.0,
+        "M_sq_TeV": 150.0,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": true,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.23228,
+        "uncertainty_from_alpha_s_0p0009": 0.000224,
+        "offset_from_PDG_0p23121": 0.00107,
+        "pull_with_alpha_s_sigma": 4.71,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.2999,
+        "log10_MU": 16.0763,
+        "MU_GeV": 1.1920411892539702e+16,
+        "alpha_U_inv_DR": 27.0519,
+        "alpha_inv_at_Minf_DR": [
+          33.3481,
+          28.1255,
+          24.2878
+        ],
+        "rg_reversibility_residual": 8.326672684688674e-16
+      },
+      {
+        "M_wino_GeV": 700.0,
+        "mu_higgsino_GeV": 2000.0,
+        "M_gluino_GeV": 2300.0,
+        "M_sq_TeV": 150.0,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": true,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.232461,
+        "uncertainty_from_alpha_s_0p0009": 0.000223,
+        "offset_from_PDG_0p23121": 0.001251,
+        "pull_with_alpha_s_sigma": 5.51,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.3508,
+        "log10_MU": 16.0577,
+        "MU_GeV": 1.1421385173108104e+16,
+        "alpha_U_inv_DR": 27.0846,
+        "alpha_inv_at_Minf_DR": [
+          33.3351,
+          28.1502,
+          24.3403
+        ],
+        "rg_reversibility_residual": 8.049116928532385e-16
+      },
+      {
+        "M_wino_GeV": 700.0,
+        "mu_higgsino_GeV": 2000.0,
+        "M_gluino_GeV": 2500.0,
+        "M_sq_TeV": 150.0,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": true,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.232569,
+        "uncertainty_from_alpha_s_0p0009": 0.000223,
+        "offset_from_PDG_0p23121": 0.001359,
+        "pull_with_alpha_s_sigma": 5.99,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.3811,
+        "log10_MU": 16.0467,
+        "MU_GeV": 1.1134092657284604e+16,
+        "alpha_U_inv_DR": 27.104,
+        "alpha_inv_at_Minf_DR": [
+          33.3274,
+          28.1649,
+          24.3716
+        ],
+        "rg_reversibility_residual": 8.049116928532385e-16
+      },
+      {
+        "M_wino_GeV": 700.0,
+        "mu_higgsino_GeV": 2000.0,
+        "M_gluino_GeV": 2300.0,
+        "M_sq_TeV": 197.9,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": true,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.232415,
+        "uncertainty_from_alpha_s_0p0009": 0.000224,
+        "offset_from_PDG_0p23121": 0.001205,
+        "pull_with_alpha_s_sigma": 5.31,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.3379,
+        "log10_MU": 16.061,
+        "MU_GeV": 1.1506953799221946e+16,
+        "alpha_U_inv_DR": 27.1754,
+        "alpha_inv_at_Minf_DR": [
+          33.4337,
+          28.2421,
+          24.4275
+        ],
+        "rg_reversibility_residual": 6.661338147750939e-16
+      },
+      {
+        "M_wino_GeV": 1000.0,
+        "mu_higgsino_GeV": 1000.0,
+        "M_gluino_GeV": 1000.0,
+        "M_sq_TeV": 150.0,
+        "M_A_equals_M_sq": true,
+        "LHC_Run2_3_gluino_safe_ge_2000GeV": false,
+        "include_DR_MS_conversion": true,
+        "predicted_sin2_thetaW_MZ_MS": 0.23124,
+        "uncertainty_from_alpha_s_0p0009": 0.000224,
+        "offset_from_PDG_0p23121": 3e-05,
+        "pull_with_alpha_s_sigma": 0.13,
+        "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.0085,
+        "log10_MU": 16.1593,
+        "MU_GeV": 1.442997792289382e+16,
+        "alpha_U_inv_DR": 26.878,
+        "alpha_inv_at_Minf_DR": [
+          33.3784,
+          27.9879,
+          24.0257
+        ],
+        "rg_reversibility_residual": 1.8041124150158794e-15
+      }
+    ],
+    "zero_GUT_threshold_gluino_mass_LHC_EXCLUDED_diagnostic": {
+      "M_wino_GeV": 700.0,
+      "mu_higgsino_GeV": 2000.0,
+      "M_gluino_GeV": 882.0084324888549,
+      "M_sq_TeV": 150.0,
+      "M_A_equals_M_sq": true,
+      "LHC_Run2_3_gluino_safe_ge_2000GeV": false,
+      "include_DR_MS_conversion": true,
+      "predicted_sin2_thetaW_MZ_MS": 0.23121,
+      "uncertainty_from_alpha_s_0p0009": 0.000224,
+      "offset_from_PDG_0p23121": 0.0,
+      "pull_with_alpha_s_sigma": 0.0,
+      "required_Spin10_GUT_threshold_Delta_a3inv_minus_a12inv_at_MU": 0.0001,
+      "log10_MU": 16.1858,
+      "MU_GeV": 1.5340014332676298e+16,
+      "alpha_U_inv_DR": 26.8587,
+      "alpha_inv_at_Minf_DR": [
+        33.4243,
+        27.9799,
+        23.9779
+      ],
+      "rg_reversibility_residual": 1.582067810090848e-15
+    }
+  },
+  "part2_and_3_D3_Starobinsky_Reheating_and_C19_Leptogenesis": {
+    "m_star_MSSM_at_tanb2p5_eV": 0.0006753280669903056,
+    "m_star_MSSM_over_sin2beta_eV": 0.0007833805577087543,
+    "Y_super_eq_relativistic": 0.004248298222559037,
+    "M_N_pure126_GeV": [
+      3615368122.7400827,
+      19411231865.39461,
+      787315382177.4792
+    ],
+    "eps_ia_pure126": [
+      [
+        9.158513799943234e-10,
+        -9.08564808822988e-08,
+        1.7607079798620517e-08
+      ],
+      [
+        -2.3613775424435878e-08,
+        -3.8555836493667615e-08,
+        -2.497386592648722e-07
+      ],
+      [
+        -3.5021021709792897e-09,
+        3.9874157203134466e-08,
+        -3.394639961217805e-08
+      ]
+    ],
+    "eps_unflav_pure126": [
+      -7.233354970368396e-08,
+      -3.119082711829757e-07,
+      2.425655419977124e-09
+    ],
+    "K_ia_pure126_corrected": [
+      [
+        0.46259748317866994,
+        319.13818658848413,
+        5452.272102524435
+      ],
+      [
+        0.7635211048439393,
+        131.76979295441714,
+        507.7683797881163
+      ],
+      [
+        1.2616418291242828,
+        219.53771810940944,
+        4915.19842680261
+      ]
+    ],
+    "K_tot_pure126_corrected": [
+      5771.8728865960975,
+      640.3016938473774,
+      5135.9977867411435
+    ],
+    "two_flavor_decoherence_diagnosis_pure126": {
+      "epistemic_status": "PROVEN NO-GO (non-resonant pure-126_H M_R = c_R F_diag on Branch II)",
+      "T_mu_equilibrium_MSSM_tb2p5_GeV": 7250000000.0,
+      "M_N2_GeV": 19411231865.39461,
+      "M_N2_above_T_mu_2flavor_regime": true,
+      "K2_perp_coherent_e_plus_mu": 132.53331405926107,
+      "e_projection_weight_in_perp": 0.005760974968923947,
+      "pure_thermal_3x3_ODE": {
+        "Y_Delta_final_e_mu_tau": [
+          -5.898128805025712e-12,
+          6.485514418560971e-13,
+          3.180423225320312e-13
+        ],
+        "eta_B_pure_thermal_ODE": -1.2304126398841887e-11,
+        "ratio_vs_Planck": -0.020104781697454065
+      },
+      "coupled_Starobinsky_xi0_3x3_ODE": {
+        "reheating": {
+          "n_real_other_scalars": 98,
+          "xi_other": 0.0,
+          "xi_snu": 0.0,
+          "bar_xi_sc": 0.0,
+          "passes_all6_induced_gravity_bounds_lt_0p11859": true,
+          "passes_24cell_link_supermetric_lt_0p17308": true,
+          "H_end_GeV": 7722682909796.036,
+          "Gamma_mssm_scalars_GeV": 894.2444792086608,
+          "Gamma_sneutrinos_GeV": [
+            18.249887797866943,
+            18.249900795283228,
+            18.27199733400909
+          ],
+          "Gamma_RH_neutrinos_GeV": [
+            2.3353896479004037e-07,
+            6.732239666918003e-06,
+            0.011034903480673989
+          ],
+          "Gamma_1loop_gauge_anomaly_GeV": 0.019012777619604213,
+          "Gamma_total_GeV": 949.046319782699,
+          "BR_sneutrinos": [
+            0.019229712414927838,
+            0.019229726110166958,
+            0.019253008997698644
+          ],
+          "BR_RH_neutrinos": [
+            2.46077520055621e-10,
+            7.093689240014616e-09,
+            1.1627360278053263e-05
+          ],
+          "T_rh_GeV": 21481815949.80153,
+          "T_max_GKR_analytic_GeV": 3938046882709.478,
+          "passes_RPV_gravitino_BBN_lt_1p07e11_GeV": true,
+          "N_star": 51.88979739963267,
+          "A_s_NLO": 2.1389166082207373e-09,
+          "n_s_NLO": 0.962333706714327,
+          "n_s_Planck2018_pull_sigma": -0.6110222108745065,
+          "r_NLO": 0.004186381926638462
+        },
+        "T_max_ODE_GeV": 3938044956410.1455,
+        "max_GammaID_N3_over_H_pre_Trh": 49.24043058496696,
+        "N3_thermalizes_pre_Trh_then_entropy_diluted": true,
+        "Y_Delta_final_e_mu_tau": [
+          -3.2223565357014674e-12,
+          4.829403025012787e-13,
+          1.5041954862994651e-13
+        ],
+        "eta_B_total": -6.459518626682283e-12,
+        "ratio_vs_Planck": -0.010554768997846868
+      }
+    },
+    "sugra_frame_comparison_at_BranchII": {
+      "Jordan_minimal_xi0_nonminimal_Kahler_104scalars": {
+        "n_real_other_scalars": 98,
+        "xi_other": 0.0,
+        "xi_snu": 0.0,
+        "bar_xi_sc": 0.0,
+        "passes_all6_induced_gravity_bounds_lt_0p11859": true,
+        "passes_24cell_link_supermetric_lt_0p17308": true,
+        "H_end_GeV": 7722682909796.036,
+        "Gamma_mssm_scalars_GeV": 894.2444792086608,
+        "Gamma_sneutrinos_GeV": [
+          18.249887797866943,
+          18.249900795283228,
+          18.27199733400909
+        ],
+        "Gamma_RH_neutrinos_GeV": [
+          2.3353896479004037e-07,
+          6.732239666918003e-06,
+          0.011034903480673989
+        ],
+        "Gamma_1loop_gauge_anomaly_GeV": 0.019012777619604213,
+        "Gamma_total_GeV": 949.046319782699,
+        "BR_sneutrinos": [
+          0.019229712414927838,
+          0.019229726110166958,
+          0.019253008997698644
+        ],
+        "BR_RH_neutrinos": [
+          2.46077520055621e-10,
+          7.093689240014616e-09,
+          1.1627360278053263e-05
+        ],
+        "T_rh_GeV": 21481815949.80153,
+        "T_max_GKR_analytic_GeV": 3938046882709.478,
+        "passes_RPV_gravitino_BBN_lt_1p07e11_GeV": true,
+        "N_star": 51.88979739963267,
+        "A_s_NLO": 2.1389166082207373e-09,
+        "n_s_NLO": 0.962333706714327,
+        "n_s_Planck2018_pull_sigma": -0.6110222108745065,
+        "r_NLO": 0.004186381926638462
+      },
+      "Conformal_NoScale_SUGRA_xi_1_6_with_gaugino_anomaly": {
+        "n_real_other_scalars": 98,
+        "xi_other": 0.16666666666666666,
+        "xi_snu": 0.16666666666666666,
+        "bar_xi_sc": 0.166667,
+        "passes_all6_induced_gravity_bounds_lt_0p11859": false,
+        "passes_24cell_link_supermetric_lt_0p17308": true,
+        "H_end_GeV": 7722682909796.036,
+        "Gamma_mssm_scalars_GeV": 1.735679725020089e-30,
+        "Gamma_sneutrinos_GeV": [
+          1.1954146141513372e-14,
+          9.933917356372187e-12,
+          2.685193973826444e-05
+        ],
+        "Gamma_RH_neutrinos_GeV": [
+          2.3353896479004037e-07,
+          6.732239666918003e-06,
+          0.011034903480673989
+        ],
+        "Gamma_1loop_gauge_anomaly_GeV": 0.038025555239208426,
+        "Gamma_total_GeV": 0.04909427644819826,
+        "BR_sneutrinos": [
+          2.4349368208179555e-13,
+          2.0234369615068962e-10,
+          0.0005469464402148225
+        ],
+        "BR_RH_neutrinos": [
+          4.75694890903339e-06,
+          0.00013712880918046553,
+          0.22476965298220553
+        ],
+        "T_rh_GeV": 154505064.09474415,
+        "T_max_GKR_analytic_GeV": 333977143384.9057,
+        "passes_RPV_gravitino_BBN_lt_1p07e11_GeV": true,
+        "N_star": 50.24445330632025,
+        "A_s_NLO": 2.0101377475090336e-09,
+        "n_s_NLO": 0.9611196602216586,
+        "n_s_Planck2018_pull_sigma": -0.9000808996050851,
+        "r_NLO": 0.004458207804763281
+      }
+    },
+    "xi_snu_coupled_ODE_scan_pure126": {
+      "xi_snu_+0.0": {
+        "bar_xi_sc": 0.0,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 21481815949.80153,
+        "T_max_ODE_GeV": 3938044956410.1455,
+        "passes_gravitino_BBN": true,
+        "N_star": 51.8898,
+        "n_s_NLO": 0.962334,
+        "r_NLO": 0.004186,
+        "eta_B": -6.459518626682283e-12,
+        "ratio_vs_Planck": -0.0106
+      },
+      "xi_snu_-0.5": {
+        "bar_xi_sc": -0.028846,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 29337637196.25223,
+        "T_max_ODE_GeV": 4602086087299.268,
+        "passes_gravitino_BBN": true,
+        "N_star": 51.9937,
+        "n_s_NLO": 0.962408,
+        "r_NLO": 0.00417,
+        "eta_B": -8.187488250796427e-12,
+        "ratio_vs_Planck": -0.0134
+      },
+      "xi_snu_-1.0": {
+        "bar_xi_sc": -0.057692,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 41700386586.2144,
+        "T_max_ODE_GeV": 5486679132280.976,
+        "passes_gravitino_BBN": true,
+        "N_star": 52.111,
+        "n_s_NLO": 0.962491,
+        "r_NLO": 0.004152,
+        "eta_B": -1.0351362812426473e-11,
+        "ratio_vs_Planck": -0.0169
+      },
+      "xi_snu_-2.0": {
+        "bar_xi_sc": -0.115385,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 70230784190.91191,
+        "T_max_ODE_GeV": 7120476731437.777,
+        "passes_gravitino_BBN": true,
+        "N_star": 52.2848,
+        "n_s_NLO": 0.962614,
+        "r_NLO": 0.004125,
+        "eta_B": -1.2357268144678766e-11,
+        "ratio_vs_Planck": -0.0202
+      },
+      "xi_snu_-3.0": {
+        "bar_xi_sc": -0.173077,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 100208736327.69394,
+        "T_max_ODE_GeV": 8505449243802.678,
+        "passes_gravitino_BBN": true,
+        "N_star": 52.4033,
+        "n_s_NLO": 0.962697,
+        "r_NLO": 0.004107,
+        "eta_B": -9.595772723051091e-12,
+        "ratio_vs_Planck": -0.0157
+      },
+      "xi_snu_+0.5": {
+        "bar_xi_sc": 0.028846,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 23264492733.915443,
+        "T_max_ODE_GeV": 4098165928309.2803,
+        "passes_gravitino_BBN": true,
+        "N_star": 51.9164,
+        "n_s_NLO": 0.962353,
+        "r_NLO": 0.004182,
+        "eta_B": -6.892149135225379e-12,
+        "ratio_vs_Planck": -0.0113
+      },
+      "xi_snu_+1.0": {
+        "bar_xi_sc": 0.057692,
+        "passes_induced_gravity": true,
+        "T_rh_GeV": 33166271621.252426,
+        "T_max_ODE_GeV": 4893203021105.007,
+        "passes_gravitino_BBN": true,
+        "N_star": 52.0346,
+        "n_s_NLO": 0.962437,
+        "r_NLO": 0.004164,
+        "eta_B": -8.9168625134099e-12,
+        "ratio_vs_Planck": -0.0146
+      }
+    },
+    "c1_algebraic_theorem_dim5_Majorana_only": {
+      "epistemic_status": "PROVEN NO-GO (for lifting M_1 to Paper 24's 5.70e12 GeV via (16_F bar{16}_H)^2 / M_* alone)",
+      "sigma_M_D_GeV": [
+        0.005725064488504701,
+        0.7728855066219688,
+        52.46597991268098
+      ],
+      "abs_det_M_D_GeV3": 0.23215248405990985,
+      "zero_Casas_Ibarra_R_freedom_identity": "M_R = -M_D^T M_nu^{-1} M_D (unique once M_D and M_nu are fixed)",
+      "universal_Weyl_singular_value_ceiling_any_U_any_m1_GeV": 4707507269632.642,
+      "universal_Takagi_Ostrowski_congruence_ceiling_any_U_any_m1_GeV": 69347111157.97221,
+      "global_max_M1_physical_PMNS_Planck_sum_mnu_GeV": 32033959782.332714,
+      "M2_M3_at_global_max_M1_GeV": [
+        32033959782.333244,
+        70217550117.27496
+      ],
+      "hierarchical_GUT_seesaw_ceiling_M3_ge_1e13_GeV": 623155741.3523623,
+      "Cauchy_Schwarz_ceiling_at_hierarchical_opt_GeV": 32345831298.167248
+    },
+    "c19_reconciliation_Route_I_Dirac_or_Singlet_Decoupled_MD": {
+      "epistemic_status": "CONDITIONAL (requires Spin(10) d=5 Dirac operator (16_F bar{16}_H)(10_H 16_H)/M_* or singlet double/inverse seesaw decoupling M_D from M_u, plus Jordan-minimal xi=0 Kahler coupling)",
+      "M1_GeV": 5696444235500.0,
+      "T_rh_MSSM_xi0_GeV": 21081709372.404404,
+      "T_max_ODE_GeV": 3879937476970.523,
+      "M1_over_Tmax": 1.4681793893101123,
+      "never_thermalizes_M1_gt_Tmax": true,
+      "BR_phi_to_snu1_pair_xi0": 0.021100720182891945,
+      "BR_phi_to_N1_pair_xi0": 0.0005173327668896096,
+      "Y_NT_instantaneous_estimate": 2.1389997363784268e-05,
+      "Y_NT_exact_coupled_ODE": 2.008948363487892e-05,
+      "gradual_reheating_dilution_factor_ODE_over_inst": 0.9391999116789389,
+      "required_abs_eps1_for_Planck_etaB": 1.2209952865197972e-05,
+      "Davidson_Ibarra_SUSY_max_eps1_at_M1": 0.0013104488727498276,
+      "fraction_of_DI_bound_used": 0.00931738209639326,
+      "N_star": 51.883528803440626,
+      "n_s_NLO": 0.9623292257300798,
+      "r_NLO": 0.0041873697685763074,
+      "bar_xi_sc": 0.0,
+      "passes_induced_gravity_and_RPV_gravitino_BBN": true
+    },
+    "c19_reconciliation_Route_II_Resonant_N1_N2_Fixed_PH16_MD": {
+      "epistemic_status": "CONDITIONAL (works within 100% fixed PH16 M_D via (16_F bar{16}_H)^2 / M_* at M_1 ~ M_2 = 5.64e8 GeV with perturbative quasi-degeneracy delta_12 = 1.75e-04 [Delta M / Gamma_1 = 123.4 >> 1] and T_rh >= M_1, satisfied in Jordan-minimal xi=0 [T_rh = 2.15e10 GeV] or canonical SUGRA with 3-body top-Yukawa decay)",
+      "exact_Planck_closure_point": {
+        "pmns_input_log10m1_dcp_a21_a31": [
+          -3.0350045651028728,
+          -1.4713109699764935,
+          -4.979755553560545,
+          6.238316699714312
+        ],
+        "m1_meV": 0.9225617295612808,
+        "sum_m_nu_eV": 0.05970413777190468,
+        "passes_Planck_sum_mnu_lt_0p12eV": true,
+        "M_N_GeV": [
+          563808097.1646032,
+          563906873.165833,
+          423191564001225.2
+        ],
+        "M12_below_Trh_xi0": true,
+        "M12_in_3flavor_regime_below_Tmu": true,
+        "delta_12_rel_mass_splitting": 0.00017519436440609592,
+        "Gamma1_over_M1": 1.4197336009732623e-06,
+        "deltaM_over_Gamma1_perturbative_ratio": 123.39946331198746,
+        "eps_1_e_mu_tau": [
+          -2.824632321471363e-06,
+          -0.00011150322856814058,
+          -2.82590652802426e-05
+        ],
+        "eps_2_e_mu_tau": [
+          -2.730095331698864e-06,
+          -0.00010775818404607754,
+          -2.73068791647562e-05
+        ],
+        "K_1_e_mu_tau": [
+          26.75718600444722,
+          963.4218087082163,
+          234.24018950122692
+        ],
+        "K_2_e_mu_tau": [
+          22.73174715233637,
+          983.8176672871805,
+          259.81770448532325
+        ],
+        "eta_B_3flavor_ODE": 6.119999544667416e-10,
+        "ratio_vs_Planck": 0.9999999255992511
+      },
+      "resonance_peak_capacity_point": {
+        "pmns_input_log10m1_dcp_a21_a31": [
+          -3.035006451864696,
+          -1.4713109948774903,
+          -4.979753817196266,
+          6.238322613454614
+        ],
+        "m1_meV": 0.9225577215654569,
+        "sum_m_nu_eV": 0.05970413326331277,
+        "passes_Planck_sum_mnu_lt_0p12eV": true,
+        "M_N_GeV": [
+          563835408.2079707,
+          563880094.9185424,
+          423193021541405.94
+        ],
+        "M12_below_Trh_xi0": true,
+        "M12_in_3flavor_regime_below_Tmu": true,
+        "delta_12_rel_mass_splitting": 7.925488523977905e-05,
+        "Gamma1_over_M1": 1.4131091989210886e-06,
+        "deltaM_over_Gamma1_perturbative_ratio": 56.085464095973826,
+        "eps_1_e_mu_tau": [
+          -3.898609688233537e-06,
+          -0.00015386706792218399,
+          -3.899102462563812e-05
+        ],
+        "eps_2_e_mu_tau": [
+          -3.7326316949067137e-06,
+          -0.00014736041893119523,
+          -3.734708909321026e-05
+        ],
+        "K_1_e_mu_tau": [
+          26.530104719519787,
+          958.0633329792306,
+          234.05363957173367
+        ],
+        "K_2_e_mu_tau": [
+          22.958602885914182,
+          989.1752276405451,
+          260.0048908585019
+        ],
+        "eta_B_3flavor_ODE": 8.407813713147308e-10,
+        "ratio_vs_Planck": 1.3738257701221093
+      }
+    }
+  }
+}
