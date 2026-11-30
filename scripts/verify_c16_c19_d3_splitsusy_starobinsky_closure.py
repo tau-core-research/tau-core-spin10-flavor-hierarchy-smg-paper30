@@ -753,8 +753,17 @@ def compute_starobinsky_reheating_and_cmb(
     a_s_nlo = (h_star ** 2) / (8.0 * (math.pi ** 2) * (M_PL_RED ** 2) * eps1) * (
         (1.0 - (c_sl + 1.0) * eps1 - 0.5 * c_sl * eps2) ** 2
     )
-    n_s_nlo = 1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
-    r_nlo = 16.0 * eps1 * (1.0 - c_sl * eps2)
+    # 2026-11-29 audit (N5): complete second-order Hubble-flow expressions (Stewart & Lyth 1993;
+    # Leach, Liddle, Martin & Schwarz 2002, Eq. 18): n_s carries -C*eps2*eps3 and r = 16*eps1*(1 + C*eps2),
+    # with eps3 = d ln(eps2)/dN from the exact background equation (matches Paper 32, Gate 1B).
+    d2lnv_f = (dlnv_dx(xs_f + 1.0e-5) - dlnv_dx(xs_f - 1.0e-5)) / 2.0e-5
+    xppps_f = (xps_f * xpps_f) * (xps_f + dlnv_dx(xs_f)) - (3.0 - eps1) * (xpps_f + d2lnv_f * xps_f)
+    eps3 = 2.0 * (xppps_f / xps_f - (xpps_f / xps_f) ** 2) / eps2
+    n_s_nlo = (
+        1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
+        - c_sl * eps2 * eps3
+    )
+    r_nlo = 16.0 * eps1 * (1.0 + c_sl * eps2)
 
     return {
         "n_real_other_scalars": n_real_other_scalars,

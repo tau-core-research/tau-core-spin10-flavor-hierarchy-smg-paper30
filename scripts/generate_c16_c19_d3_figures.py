@@ -128,7 +128,7 @@ def build_figure(data: dict, lang: str) -> None:
     trh_xi0 = sugra["Jordan_minimal_xi0_nonminimal_Kahler_104scalars"]["T_rh_GeV"]
     ax.plot([0.0], [trh_xi0], "o", color="#047857", markersize=9, zorder=5)
     ax.annotate(
-        ("ξ=0: T_rh=2,15×10¹⁰ GeV\nn_s=0,96233, r=0,00419" if hu else "ξ=0: T_rh=2.15×10¹⁰ GeV\nn_s=0.96233, r=0.00419"),
+        ("ξ=0: T_rh=2,15×10¹⁰ GeV\nn_s=0,96284, r=0,00397" if hu else "ξ=0: T_rh=2.15×10¹⁰ GeV\nn_s=0.96284, r=0.00397"),
         (0.0, trh_xi0), xytext=(-2.55, 1.8e9),
         arrowprops={"arrowstyle": "->", "color": "#047857", "lw": 1.2},
         fontsize=7.8, fontweight="bold", color="#047857",

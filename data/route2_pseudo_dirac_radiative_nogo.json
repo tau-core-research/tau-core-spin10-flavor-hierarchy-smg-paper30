@@ -1,0 +1,64 @@
+{
+  "audit": "Paper30_C19_RouteII_pseudo_Dirac_and_radiative_nogo_2026_11_29",
+  "closure_point": {
+    "M_N_GeV": [
+      563808057.3881453,
+      563906904.9320048,
+      423191553910046.8
+    ],
+    "delta_12": 0.0001753212685845525,
+    "H11": 1.784112301066024e-05,
+    "H22": 1.8455125351132474e-05,
+    "H12_re": 3.089138703166987e-07,
+    "H12_im": 1.8138587113727896e-05,
+    "eta_B_closure_over_Planck": 0.9999998616073891,
+    "radiative": [
+      {
+        "c": 1.0,
+        "Lambda_GeV": 7970000000000000.0,
+        "delta_rad": 1.8162994515596153e-07,
+        "eta_B": -6.27016948490132e-17,
+        "eta_B_over_Planck": -1.0245374975328955e-07
+      },
+      {
+        "c": 1.0,
+        "Lambda_GeV": 2.435e+18,
+        "delta_rad": 2.447543583819365e-07,
+        "eta_B": -1.0450275163695089e-16,
+        "eta_B_over_Planck": -1.7075613012573677e-07
+      },
+      {
+        "c": 2.0,
+        "Lambda_GeV": 7970000000000000.0,
+        "delta_rad": 3.6325989031192307e-07,
+        "eta_B": -1.593199917628813e-16,
+        "eta_B_over_Planck": -2.603267839262766e-07
+      },
+      {
+        "c": 2.0,
+        "Lambda_GeV": 2.435e+18,
+        "delta_rad": 4.89508716763873e-07,
+        "eta_B": -1.538345295371633e-16,
+        "eta_B_over_Planck": -2.51363610354842e-07
+      }
+    ]
+  },
+  "A_pseudo_dirac": {
+    "alignment_abs_H12_over_sqrt_H11_H22": 0.999762482835138,
+    "arg_H12_deg": 89.02430382445776,
+    "H22_over_H11_minus_1": 0.03441500516000939,
+    "status": "PROVEN (numerical, closure point)"
+  },
+  "B_radiative_origin": {
+    "max_delta_rad_over_delta_required": 0.002792066933555165,
+    "max_abs_eta_B_over_Planck": 2.603267839262766e-07,
+    "status": "PROVEN NO-GO (leading-order RGE, exact degeneracy at Lambda)"
+  },
+  "C_recorded_scale": {
+    "DeltaM_GeV": 98847.54385948183,
+    "DeltaM_over_m32_400TeV": 0.24711885964870456,
+    "DeltaM_over_m32_420TeV": 0.23535129490352816,
+    "status": "RECORDED ONLY (no derivation; look-elsewhere applies)"
+  },
+  "NATURE_LEVEL_CLOSURE": false
+}
