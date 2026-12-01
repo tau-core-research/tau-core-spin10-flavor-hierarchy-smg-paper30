@@ -1,0 +1,973 @@
+{
+  "suite": "verify_k4_derivation_and_nogo_c37_audit.py",
+  "claim_id": "C37",
+  "elapsed_sec": 240.12,
+  "gate1_literature_benchmarks": {
+    "lrrr2011_Z4R_anomalies_qH_m4": {
+      "A_SU3": 3.0,
+      "A_SU2": -3.0,
+      "A_U1Y_GUT": -3.0,
+      "A_grav": -29.0
+    },
+    "lrrr2011_Z4R_Agrav_MSSM_only": -13.0,
+    "kmy1995_Spin10_QX_charges_on_16": {
+      "nu_R^c": 5.0,
+      "e_R^c": 1.0,
+      "d_L": 1.0,
+      "u_L": 1.0,
+      "u_R^c": 1.0000000000000002,
+      "d_R^c": -3.0,
+      "e_L": -3.0,
+      "nu_L": -3.0
+    },
+    "kmy1995_Tr16_QX_sq": 80.0,
+    "kmy1995_eq430_identity_residual": 1.1102230246251565e-16,
+    "sumino2009_Q_MSbar_MZ_minus_Q_pole": 0.0012609,
+    "foot1994_democratic_cone_angle_rad": 0.7853981633974484,
+    "dmm2005_PLR_tree_theta_QCD": 0.0
+  },
+  "theorem_c37_1_k4_parity_and_holomorphic_vev": {
+    "epistemic_status": "PROVEN_INTERNAL_D_PARITY_PLUS_CONDITIONAL_4D_SPACE_INVERSION_AND_REAL_VACUUM",
+    "all_clifford_monomials_scanned": 1024,
+    "valid_chirality_preserving_LR_involutions_count": 8,
+    "valid_clifford_involutions": [
+      {
+        "gammas_1indexed": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          1,
+          3,
+          5,
+          8
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          1,
+          3,
+          5,
+          9
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          2,
+          4,
+          6,
+          9
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          1,
+          3,
+          5,
+          10
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "gammas_1indexed": [
+          2,
+          4,
+          6,
+          10
+        ],
+        "modes_0indexed": [
+          0,
+          1,
+          2,
+          4
+        ]
+      }
+    ],
+    "unique_4mode_K4_subsets": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        4
+      ]
+    ],
+    "canonical_D_sigma4_1indexed": "Gamma_2 Gamma_4 Gamma_6 Gamma_8",
+    "combinatorial_interpretation": "4-tetrahedron K_4 subcomplex inside 5-tetrahedron boundary partial(sigma_4)",
+    "state_by_state_D_sigma4_swap": {
+      "nu_R^c": "nu_L",
+      "e_R^c": "e_L",
+      "d_L": "d_R^c",
+      "u_L": "u_R^c",
+      "u_R^c": "u_L",
+      "d_R^c": "d_L",
+      "e_L": "e_R^c",
+      "nu_L": "nu_R^c"
+    },
+    "pure_internal_D_sigma4_restricts_complex_Yukawa": false,
+    "combined_4D_PLR_enforces_Parity_Hermiticity": true,
+    "holomorphic_SUSY_real_VEV_stationary_F_and_D_terms": true
+  },
+  "theorem_c37_2_spacetime_susy_nogo": {
+    "epistemic_status": "PROVEN_NO_GO",
+    "internal_odd_generators_Lorentz_rep": "(0, 0) Lorentz scalar in 10_{Spin(10)} (NOT (1/2, 0) supercharge Q_alpha)",
+    "car_commutator_closes_on_4_momentum_P_mu": false,
+    "bare_Spin10_3gen_bosonic_dof": 90,
+    "bare_Spin10_3gen_fermionic_dof": 96,
+    "sfermion_dof_in_bare_exterior_algebra": 0,
+    "coleman_mandula_hls_conclusion": "4D N=1 SUGRA cannot be derived from internal K_4/partial(sigma_4) operators; it remains an irreducible CONDITIONAL 4D spacetime symmetry postulate (selected among 4D completions by Pillar 3E's 24-cell Vilkovisky-DeWitt sign C_tot > 0)."
+  },
+  "theorem_c37_3_z4r_s4_sign_and_2t_nogo": {
+    "epistemic_status_4D_Spin10_unbroken_Z4R": "PROVEN_NO_GO_FALLBACHER_RATZ_VAUDREVANGE_2011_AND_126BAR_126_120",
+    "epistemic_status_effective_MSSM_Z4R": "CONDITIONAL_EFFECTIVE_MSSM_DISCRETE_R_REQUIRING_NON_4D_DT_SPLITTING",
+    "epistemic_status_S4_sign_screening": "PROVEN_DIM5_LINEAR_FORBIDDEN_GIVEN_Z_IN_1_MINUS_SUPPRESSED_GE_1e4_BELOW_AMSB",
+    "epistemic_status_internal_2T_R_embedding": "PROVEN_NO_GO_ACROSS_ALL_3D_2T_REPS",
+    "divisors_of_24_scanned": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      24
+    ],
+    "non_R_SU5_solutions_forbidding_mu0": 0,
+    "minimal_SO10_R_symmetry_order": 4,
+    "unique_Z4R_solutions_mod_generator_inversion": [
+      {
+        "N": 4,
+        "q16": 1,
+        "qHu": 0,
+        "qHd": 0
+      },
+      {
+        "N": 4,
+        "q16": 3,
+        "qHu": 0,
+        "qHd": 0
+      }
+    ],
+    "mu0_strictly_zero_in_effective_MSSM_Z4R": true,
+    "pure_4D_Spin10_126bar_126_120_R_charges": {
+      "q16": 1,
+      "q10": 0,
+      "q126bar": 0,
+      "q120": 0,
+      "q126_conj": 2
+    },
+    "S4_one_dimensional_irreps": [
+      "1_+",
+      "1_-"
+    ],
+    "S4_1minus_forbids_dim5_tree_Ma_and_A0": true
+  },
+  "theorem_c37_4_kahler_nogo_and_spin10_dx": {
+    "epistemic_status_Kahler_cR_cZ_zero": "PROVEN_NO_GO_FROM_SYMMETRY_REQUIRES_GEOMETRIC_MINIMAL_KAHLER",
+    "epistemic_status_Spin10_DX_replacement_of_NUHM1": "PROVEN_EXACT_SPIN10_U1X_GAUGE_INVARIANT_BOUNDARY",
+    "sympy_Xt_MU_exact": "3*m32**2",
+    "sympy_SY_MU_below_MU_exact": "-4*delta_X*m32**2",
+    "sympy_SY_complete_10H_above_MU_exact": "0",
+    "pgm_spin10_dx_2param_benchmark_420TeV": {
+      "m32_TeV": 420.0,
+      "delta_X": -0.0022,
+      "d_Hu_effective": 0.0044,
+      "d_Hd_effective": -0.0044,
+      "sign_mu": 1.0,
+      "tanb_from_mh_125p25": 2.56094,
+      "mh_GeV": 125.25,
+      "mu_GeV": 50687.74792493596,
+      "abs_mu_TeV": 50.6877,
+      "mA_TeV": 452.7853,
+      "B_over_m32": 3.2629,
+      "cH_required_at_mu0_eq_0": 0.12069,
+      "cZ_required_at_mu0_eq_0": -0.15241,
+      "M1_GeV": 4268.55,
+      "M2_GeV": 1677.22,
+      "M3_GeV": 9175.85,
+      "sin2_thetaW_MZ_MS": 0.23121,
+      "sin2_thetaW_pull_sigma": -0.0,
+      "req_Delta_GUT_for_PDG": -0.0001,
+      "MU_GeV": 1.0200226325458612e+16,
+      "alpha_U_inv_DR": 27.872,
+      "passes_ATLAS_wino_gt_660GeV": true,
+      "passes_LHC_gluino_gt_2300GeV": true,
+      "focus_point_spin10_dx": {
+        "delta_X": -0.0022,
+        "yt_MU": 0.5974856291601065,
+        "yb_MU": 0.016803037789704597,
+        "ytau_MU": 0.02097291139710139,
+        "S_Y_MU_over_m32sq": 0.0088,
+        "mHu2_over_m32sq": 0.13919948344033706,
+        "mHd2_over_m32sq": 0.9938846711564782,
+        "mQ32_over_m32sq": 0.7089448648176245,
+        "mu32_over_m32sq": 0.42137609866697634,
+        "md32_over_m32sq": 1.0055645929949961,
+        "mL32_over_m32sq": 1.0062495601439414,
+        "me32_over_m32sq": 0.9963462342077115,
+        "first_gen_over_m32sq": {
+          "mQ12": 0.9977372594941728,
+          "mu12": 0.9980509620233091,
+          "md12": 1.0064745189883455,
+          "mL12": 1.0067882215174817,
+          "me12": 0.9974235569650364
+        }
+      },
+      "m_stop_R_TeV": 272.64,
+      "m_Q3_TeV": 353.64,
+      "tau_d5_K_nu_yr": 6.722780744312153e+33,
+      "tau_d5_K_nu_unrun_deg_yr": 1.4023911559270293e+34,
+      "tau_d5_pi_nu_yr": 4.024910837118576e+33,
+      "tau_d6_epi0_yr": 8.743932536625476e+35,
+      "passes_SuperK_all_channels": true
+    },
+    "pgm_spin10_dx_2param_scan": [
+      {
+        "m32_TeV": 410.0,
+        "delta_X": -0.0012,
+        "d_Hu_effective": 0.0024,
+        "d_Hd_effective": -0.0024,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.57293,
+        "mh_GeV": 125.25,
+        "mu_GeV": 51125.06883701461,
+        "abs_mu_TeV": 51.1251,
+        "mA_TeV": 442.363,
+        "B_over_m32": 3.1522,
+        "cH_required_at_mu0_eq_0": 0.1247,
+        "cZ_required_at_mu0_eq_0": -0.14367,
+        "M1_GeV": 4167.58,
+        "M2_GeV": 1644.47,
+        "M3_GeV": 8976.12,
+        "sin2_thetaW_MZ_MS": 0.231208,
+        "sin2_thetaW_pull_sigma": -0.01,
+        "req_Delta_GUT_for_PDG": -0.0005,
+        "MU_GeV": 1.0253338610428296e+16,
+        "alpha_U_inv_DR": 27.8586,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": -0.0012,
+          "yt_MU": 0.5967206283534374,
+          "yb_MU": 0.016864223734036905,
+          "ytau_MU": 0.021049831768828086,
+          "S_Y_MU_over_m32sq": 0.0048,
+          "mHu2_over_m32sq": 0.1372201992565817,
+          "mHd2_over_m32sq": 0.9957806959899125,
+          "mQ32_over_m32sq": 0.7099472243905295,
+          "mu32_over_m32sq": 0.4222189811077114,
+          "md32_over_m32sq": 1.0026124776311192,
+          "mL32_over_m32sq": 1.003159222074905,
+          "me32_over_m32sq": 0.9975074142764961,
+          "first_gen_over_m32sq": {
+            "mQ12": 0.9987657475110784,
+            "mu12": 0.9989370099556866,
+            "md12": 1.0035314950221568,
+            "mL12": 1.003702757466765,
+            "me12": 0.9985944850664701
+          }
+        },
+        "m_stop_R_TeV": 266.41,
+        "m_Q3_TeV": 345.46,
+        "tau_d5_K_nu_yr": 5.997534829493503e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 1.2496396185326556e+34,
+        "tau_d5_pi_nu_yr": 3.8902588719452335e+33,
+        "tau_d6_epi0_yr": 8.918895473487678e+35,
+        "passes_SuperK_all_channels": true
+      },
+      {
+        "m32_TeV": 420.0,
+        "delta_X": -0.0022,
+        "d_Hu_effective": 0.0044,
+        "d_Hd_effective": -0.0044,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.56094,
+        "mh_GeV": 125.25,
+        "mu_GeV": 50687.74792493596,
+        "abs_mu_TeV": 50.6877,
+        "mA_TeV": 452.7853,
+        "B_over_m32": 3.2629,
+        "cH_required_at_mu0_eq_0": 0.12069,
+        "cZ_required_at_mu0_eq_0": -0.15241,
+        "M1_GeV": 4268.55,
+        "M2_GeV": 1677.22,
+        "M3_GeV": 9175.85,
+        "sin2_thetaW_MZ_MS": 0.23121,
+        "sin2_thetaW_pull_sigma": -0.0,
+        "req_Delta_GUT_for_PDG": -0.0001,
+        "MU_GeV": 1.0200226325458612e+16,
+        "alpha_U_inv_DR": 27.872,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": -0.0022,
+          "yt_MU": 0.5974856291601065,
+          "yb_MU": 0.016803037789704597,
+          "ytau_MU": 0.02097291139710139,
+          "S_Y_MU_over_m32sq": 0.0088,
+          "mHu2_over_m32sq": 0.13919948344033706,
+          "mHd2_over_m32sq": 0.9938846711564782,
+          "mQ32_over_m32sq": 0.7089448648176245,
+          "mu32_over_m32sq": 0.42137609866697634,
+          "md32_over_m32sq": 1.0055645929949961,
+          "mL32_over_m32sq": 1.0062495601439414,
+          "me32_over_m32sq": 0.9963462342077115,
+          "first_gen_over_m32sq": {
+            "mQ12": 0.9977372594941728,
+            "mu12": 0.9980509620233091,
+            "md12": 1.0064745189883455,
+            "mL12": 1.0067882215174817,
+            "me12": 0.9974235569650364
+          }
+        },
+        "m_stop_R_TeV": 272.64,
+        "m_Q3_TeV": 353.64,
+        "tau_d5_K_nu_yr": 6.722780744312153e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 1.4023911559270293e+34,
+        "tau_d5_pi_nu_yr": 4.024910837118576e+33,
+        "tau_d6_epi0_yr": 8.743932536625476e+35,
+        "passes_SuperK_all_channels": true
+      },
+      {
+        "m32_TeV": 450.0,
+        "delta_X": -0.005,
+        "d_Hu_effective": 0.01,
+        "d_Hd_effective": -0.01,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.52687,
+        "mh_GeV": 125.25,
+        "mu_GeV": 49286.243754532356,
+        "abs_mu_TeV": 49.2862,
+        "mA_TeV": 484.0954,
+        "B_over_m32": 3.6154,
+        "cH_required_at_mu0_eq_0": 0.10952,
+        "cZ_required_at_mu0_eq_0": -0.17692,
+        "M1_GeV": 4571.17,
+        "M2_GeV": 1773.84,
+        "M3_GeV": 9772.79,
+        "sin2_thetaW_MZ_MS": 0.231216,
+        "sin2_thetaW_pull_sigma": 0.03,
+        "req_Delta_GUT_for_PDG": 0.0017,
+        "MU_GeV": 1.004701378639115e+16,
+        "alpha_U_inv_DR": 27.9101,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": -0.005,
+          "yt_MU": 0.5997144323500935,
+          "yb_MU": 0.016629396869999234,
+          "ytau_MU": 0.020754525241373476,
+          "S_Y_MU_over_m32sq": 0.02,
+          "mHu2_over_m32sq": 0.14470938952461954,
+          "mHd2_over_m32sq": 0.9885751214376308,
+          "mQ32_over_m32sq": 0.7061275929430635,
+          "mu32_over_m32sq": 0.41899296132655983,
+          "md32_over_m32sq": 1.013831136766332,
+          "mL32_over_m32sq": 1.01490173213306,
+          "me32_over_m32sq": 0.9930967276458259,
+          "first_gen_over_m32sq": {
+            "mQ12": 0.9948577719487345,
+            "mu12": 0.9955689122050623,
+            "md12": 1.0147155438974689,
+            "mL12": 1.0154266841537967,
+            "me12": 0.9941466316924066
+          }
+        },
+        "m_stop_R_TeV": 291.28,
+        "m_Q3_TeV": 378.14,
+        "tau_d5_K_nu_yr": 9.408711032050104e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 1.9662431049598647e+34,
+        "tau_d5_pi_nu_yr": 4.436580987630843e+33,
+        "tau_d6_epi0_yr": 8.252814374748477e+35,
+        "passes_SuperK_all_channels": true
+      },
+      {
+        "m32_TeV": 480.0,
+        "delta_X": -0.0065,
+        "d_Hu_effective": 0.013,
+        "d_Hd_effective": -0.013,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.50171,
+        "mh_GeV": 125.25,
+        "mu_GeV": 50540.805649484304,
+        "abs_mu_TeV": 50.5408,
+        "mA_TeV": 516.1065,
+        "B_over_m32": 3.7843,
+        "cH_required_at_mu0_eq_0": 0.10529,
+        "cZ_required_at_mu0_eq_0": -0.18787,
+        "M1_GeV": 4877.42,
+        "M2_GeV": 1882.82,
+        "M3_GeV": 10366.59,
+        "sin2_thetaW_MZ_MS": 0.231186,
+        "sin2_thetaW_pull_sigma": -0.11,
+        "req_Delta_GUT_for_PDG": -0.0068,
+        "MU_GeV": 9945130419633120.0,
+        "alpha_U_inv_DR": 27.9476,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": -0.0065,
+          "yt_MU": 0.6013445751426884,
+          "yb_MU": 0.01650270472610728,
+          "ytau_MU": 0.02059736190258078,
+          "S_Y_MU_over_m32sq": 0.026,
+          "mHu2_over_m32sq": 0.14818760129123937,
+          "mHd2_over_m32sq": 0.9857409775340945,
+          "mQ32_over_m32sq": 0.7047966589406031,
+          "mu32_over_m32sq": 0.4180651787708963,
+          "md32_over_m32sq": 1.0182659910503566,
+          "mL32_over_m32sq": 1.019538602003524,
+          "me32_over_m32sq": 0.9913636481869059,
+          "first_gen_over_m32sq": {
+            "mQ12": 0.9933155370153345,
+            "mu12": 0.9942378519386622,
+            "md12": 1.019131074030669,
+            "mL12": 1.0200533889539967,
+            "me12": 0.9923932220920068
+          }
+        },
+        "m_stop_R_TeV": 310.36,
+        "m_Q3_TeV": 402.97,
+        "tau_d5_K_nu_yr": 1.1627687547836785e+34,
+        "tau_d5_K_nu_unrun_deg_yr": 2.428712342293607e+34,
+        "tau_d5_pi_nu_yr": 4.9058176990538976e+33,
+        "tau_d6_epi0_yr": 7.944421312814656e+35,
+        "passes_SuperK_all_channels": true
+      },
+      {
+        "m32_TeV": 500.0,
+        "delta_X": -0.0075,
+        "d_Hu_effective": 0.015,
+        "d_Hd_effective": -0.015,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.4857,
+        "mh_GeV": 125.25,
+        "mu_GeV": 51167.96846201495,
+        "abs_mu_TeV": 51.168,
+        "mA_TeV": 537.4126,
+        "B_over_m32": 3.9089,
+        "cH_required_at_mu0_eq_0": 0.10234,
+        "cZ_required_at_mu0_eq_0": -0.19534,
+        "M1_GeV": 5081.36,
+        "M2_GeV": 1954.17,
+        "M3_GeV": 10760.82,
+        "sin2_thetaW_MZ_MS": 0.231169,
+        "sin2_thetaW_pull_sigma": -0.18,
+        "req_Delta_GUT_for_PDG": -0.0114,
+        "MU_GeV": 9878481152709326.0,
+        "alpha_U_inv_DR": 27.9712,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": -0.0075,
+          "yt_MU": 0.6024083040380074,
+          "yb_MU": 0.01642209747894235,
+          "ytau_MU": 0.0204972368313161,
+          "S_Y_MU_over_m32sq": 0.03,
+          "mHu2_over_m32sq": 0.1504540638702215,
+          "mHd2_over_m32sq": 0.9838497491160074,
+          "mQ32_over_m32sq": 0.7038915416401658,
+          "mu32_over_m32sq": 0.41741118748714523,
+          "md32_over_m32sq": 1.021221992397851,
+          "mL32_over_m32sq": 1.022629188065732,
+          "me32_over_m32sq": 0.9902080863174698,
+          "first_gen_over_m32sq": {
+            "mQ12": 0.9922874758491439,
+            "mu12": 0.9933500966034248,
+            "md12": 1.0220749516982877,
+            "mL12": 1.0231375724525684,
+            "me12": 0.991224855094863
+          }
+        },
+        "m_stop_R_TeV": 323.04,
+        "m_Q3_TeV": 419.49,
+        "tau_d5_K_nu_yr": 1.3391731393829515e+34,
+        "tau_d5_K_nu_unrun_deg_yr": 2.7955703155341227e+34,
+        "tau_d5_pi_nu_yr": 5.225820212962808e+33,
+        "tau_d6_epi0_yr": 7.746654707259707e+35,
+        "passes_SuperK_all_channels": true
+      }
+    ],
+    "pgm_spin10_dx_flatk_cZ0_1param_scan": [
+      {
+        "m32_TeV": 420.0,
+        "delta_X": 0.01354,
+        "d_Hu_effective": -0.02708,
+        "d_Hd_effective": 0.02708,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.62311,
+        "mh_GeV": 125.25,
+        "mu_GeV": 85236.99675861366,
+        "abs_mu_TeV": 85.237,
+        "mA_TeV": 463.8896,
+        "B_over_m32": 2.0008,
+        "cH_required_at_mu0_eq_0": 0.20295,
+        "cZ_required_at_mu0_eq_0": -0.00016,
+        "M1_GeV": 4305.3,
+        "M2_GeV": 1810.8,
+        "M3_GeV": 9175.85,
+        "sin2_thetaW_MZ_MS": 0.230838,
+        "sin2_thetaW_pull_sigma": -1.64,
+        "req_Delta_GUT_for_PDG": -0.1043,
+        "MU_GeV": 1.0620493901479462e+16,
+        "alpha_U_inv_DR": 27.8906,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": 0.01353978576600098,
+          "yt_MU": 0.5930201966937021,
+          "yb_MU": 0.017133760255833082,
+          "ytau_MU": 0.02141051701817894,
+          "S_Y_MU_over_m32sq": -0.05415914306400392,
+          "mHu2_over_m32sq": 0.11361112094944206,
+          "mHd2_over_m32sq": 1.0239336516533466,
+          "mQ32_over_m32sq": 0.726628536437508,
+          "mu32_over_m32sq": 0.4383488801806382,
+          "md32_over_m32sq": 0.9592036936928234,
+          "mL32_over_m32sq": 0.9576591632902651,
+          "me32_over_m32sq": 1.0147328947551884,
+          "first_gen_over_m32sq": {
+            "mQ12": 1.0139261247502318,
+            "mu12": 1.0119944298290777,
+            "md12": 0.9601533206704587,
+            "mL12": 0.9582216257493047,
+            "me12": 1.0158578196713857
+          }
+        },
+        "m_stop_R_TeV": 278.07,
+        "m_Q3_TeV": 358.02,
+        "tau_d5_K_nu_yr": 2.5816823596114902e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 5.1181718915756365e+33,
+        "tau_d5_pi_nu_yr": 4.405756048253428e+33,
+        "tau_d6_epi0_yr": 1.0290248649043002e+36,
+        "passes_SuperK_all_channels": false
+      },
+      {
+        "m32_TeV": 480.0,
+        "delta_X": 0.012648,
+        "d_Hu_effective": -0.025296,
+        "d_Hd_effective": 0.025296,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.5792,
+        "mh_GeV": 125.25,
+        "mu_GeV": 99042.58823253243,
+        "abs_mu_TeV": 99.0426,
+        "mA_TeV": 531.2537,
+        "B_over_m32": 2.0009,
+        "cH_required_at_mu0_eq_0": 0.20634,
+        "cZ_required_at_mu0_eq_0": -0.0002,
+        "M1_GeV": 4931.76,
+        "M2_GeV": 2079.75,
+        "M3_GeV": 10366.59,
+        "sin2_thetaW_MZ_MS": 0.230704,
+        "sin2_thetaW_pull_sigma": -2.23,
+        "req_Delta_GUT_for_PDG": -0.1417,
+        "MU_GeV": 1.0478888172378358e+16,
+        "alpha_U_inv_DR": 27.9717,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": 0.012647880794834051,
+          "yt_MU": 0.5954525469253144,
+          "yb_MU": 0.01691370838479947,
+          "ytau_MU": 0.021142235655182612,
+          "S_Y_MU_over_m32sq": -0.050591523179336205,
+          "mHu2_over_m32sq": 0.11750249450169115,
+          "mHd2_over_m32sq": 1.0223047462967505,
+          "mQ32_over_m32sq": 0.7264573978086319,
+          "mu32_over_m32sq": 0.4390249412368332,
+          "md32_over_m32sq": 0.9618615910107127,
+          "mL32_over_m32sq": 0.9604350473725453,
+          "me32_over_m32sq": 1.0137154808800761,
+          "first_gen_over_m32sq": {
+            "mQ12": 1.0130070658422559,
+            "mu12": 1.0112111406051465,
+            "md12": 0.9627747277103417,
+            "mL12": 0.9609788024732322,
+            "me12": 1.0148029910793654
+          }
+        },
+        "m_stop_R_TeV": 318.04,
+        "m_Q3_TeV": 409.12,
+        "tau_d5_K_nu_yr": 3.29795410095403e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 6.518520220150989e+33,
+        "tau_d5_pi_nu_yr": 5.500237058821049e+33,
+        "tau_d6_epi0_yr": 9.809115434877706e+35,
+        "passes_SuperK_all_channels": false
+      },
+      {
+        "m32_TeV": 600.0,
+        "delta_X": 0.011187,
+        "d_Hu_effective": -0.022374,
+        "d_Hd_effective": 0.022374,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.51003,
+        "mh_GeV": 125.25,
+        "mu_GeV": 127215.90082095825,
+        "abs_mu_TeV": 127.2159,
+        "mA_TeV": 666.3939,
+        "B_over_m32": 2.0004,
+        "cH_required_at_mu0_eq_0": 0.21203,
+        "cZ_required_at_mu0_eq_0": -8e-05,
+        "M1_GeV": 6188.56,
+        "M2_GeV": 2620.71,
+        "M3_GeV": 12714.38,
+        "sin2_thetaW_MZ_MS": 0.230481,
+        "sin2_thetaW_pull_sigma": -3.21,
+        "req_Delta_GUT_for_PDG": -0.204,
+        "MU_GeV": 1.0245742254357492e+16,
+        "alpha_U_inv_DR": 28.1072,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": 0.011187100781901882,
+          "yt_MU": 0.5994619212520462,
+          "yb_MU": 0.016568475041909513,
+          "ytau_MU": 0.020722581653092813,
+          "S_Y_MU_over_m32sq": -0.04474840312760753,
+          "mHu2_over_m32sq": 0.12401926339660041,
+          "mHd2_over_m32sq": 1.0196282829516023,
+          "mQ32_over_m32sq": 0.7262230833734846,
+          "mu32_over_m32sq": 0.44022505107057663,
+          "md32_over_m32sq": 0.9662120283143879,
+          "mL32_over_m32sq": 0.9649782962277499,
+          "me32_over_m32sq": 1.0120483506320033,
+          "first_gen_over_m32sq": {
+            "mQ12": 1.0115022718402897,
+            "mu12": 1.0099264165483508,
+            "md12": 0.96706903977107,
+            "mL12": 0.9654931844791309,
+            "me12": 1.013078127132229
+          }
+        },
+        "m_stop_R_TeV": 398.1,
+        "m_Q3_TeV": 511.31,
+        "tau_d5_K_nu_yr": 4.958971851362717e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 9.751132504644702e+33,
+        "tau_d5_pi_nu_yr": 7.972937324756979e+33,
+        "tau_d6_epi0_yr": 9.051908860468912e+35,
+        "passes_SuperK_all_channels": false
+      },
+      {
+        "m32_TeV": 680.0,
+        "delta_X": 0.010368,
+        "d_Hu_effective": -0.020735,
+        "d_Hd_effective": 0.020735,
+        "sign_mu": 1.0,
+        "tanb_from_mh_125p25": 2.47331,
+        "mh_GeV": 125.25,
+        "mu_GeV": 146305.51751630523,
+        "abs_mu_TeV": 146.3055,
+        "mA_TeV": 756.7317,
+        "B_over_m32": 2.0002,
+        "cH_required_at_mu0_eq_0": 0.21516,
+        "cZ_required_at_mu0_eq_0": -5e-05,
+        "M1_GeV": 7028.84,
+        "M2_GeV": 2983.09,
+        "M3_GeV": 14258.8,
+        "sin2_thetaW_MZ_MS": 0.230357,
+        "sin2_thetaW_pull_sigma": -3.76,
+        "req_Delta_GUT_for_PDG": -0.2387,
+        "MU_GeV": 1.0116613065657208e+16,
+        "alpha_U_inv_DR": 28.1831,
+        "passes_ATLAS_wino_gt_660GeV": true,
+        "passes_LHC_gluino_gt_2300GeV": true,
+        "focus_point_spin10_dx": {
+          "delta_X": 0.010367715908640255,
+          "yt_MU": 0.6016843176270744,
+          "yb_MU": 0.016385848152882795,
+          "ytau_MU": 0.020501234185221758,
+          "S_Y_MU_over_m32sq": -0.04147086363456102,
+          "mHu2_over_m32sq": 0.1277096963203413,
+          "mHd2_over_m32sq": 1.0181214365172224,
+          "mQ32_over_m32sq": 0.7261021466658815,
+          "mu32_over_m32sq": 0.44091986701400926,
+          "md32_over_m32sq": 0.9686504953589399,
+          "mL32_over_m32sq": 0.96752469283992,
+          "me32_over_m32sq": 1.0111125990130796,
+          "first_gen_over_m32sq": {
+            "mQ12": 1.0106584827394811,
+            "mu12": 1.0092046485852764,
+            "md12": 0.9694783859357612,
+            "mL12": 0.9680245517815564,
+            "me12": 1.0121123168936859
+          }
+        },
+        "m_stop_R_TeV": 451.53,
+        "m_Q3_TeV": 579.44,
+        "tau_d5_K_nu_yr": 6.233158384100847e+33,
+        "tau_d5_K_nu_unrun_deg_yr": 1.2221062271717514e+34,
+        "tau_d5_pi_nu_yr": 9.820790114103416e+33,
+        "tau_d6_epi0_yr": 8.650662745915506e+35,
+        "passes_SuperK_all_channels": true
+      }
+    ]
+  },
+  "theorem_c37_5_koide_bare_k4_nogo": {
+    "epistemic_status": "PROVEN_NO_GO_WITHOUT_FROBENIUS_EQUIPARTITION_BRANNEN_PHASE_AND_IR_QED_SHIELD",
+    "schur_lemma_dim_mismatch": "dim(R * I_3) = 1 != 2 = dim(circulant traceless C_0) under S_4 and 2T",
+    "molien_series_S3_S4_verified": "1 / ((1 - t^2)(1 - t^3)) -> R[u,v]^{S_3} = R[r^2, r^3 cos(3 theta)]",
+    "molien_series_Z3_2T_verified": "(1 + t^3) / ((1 - t^2)(1 - t^3)) -> R[u,v]^{Z_3} = R[r^2, r^3 cos(3 theta), r^3 sin(3 theta)]",
+    "sin_3theta_at_2_over_9": 0.618369803069737,
+    "generic_S4_quartic_Xt_over_X0_example": "3/5",
+    "split_susy_bare_UV_koide_test_at_420TeV": {
+      "me_pole_pred_MeV_from_bare_UV": 0.526254,
+      "mmu_pole_pred_MeV_from_bare_UV": 106.7471,
+      "me_pole_rel_err_pct": 2.9854,
+      "mmu_pole_rel_err_pct": 1.0304,
+      "me_PDG_pole_tension_sigma": 101700963.09643522,
+      "global_18obs_chi2_bare_UV_Koide_dof4": 6.954,
+      "global_18obs_chi2_pole_Koide_dof4": 1.5293
+    },
+    "stripped_fit_bare_UV": {
+      "chi2": 6.953680521932857,
+      "max_abs_pull": 1.7588702280845885,
+      "obs": {
+        "m_u": 0.0005456365982072791,
+        "m_c": 0.27633581975568017,
+        "m_t": 97.39605147413506,
+        "m_d": 0.0009012778907926046,
+        "m_s": 0.018599238909934077,
+        "m_b": 1.0495693049865047,
+        "m_e": 0.0003973098507894553,
+        "m_mu": 0.08215188338759677,
+        "m_tau": 1.381634214047526,
+        "q_s12": 0.2250234762417595,
+        "q_s23": 0.041467088392716074,
+        "q_s13": 0.0036206570278935982,
+        "q_delta": 1.147407078743525,
+        "dm21_sq": 7.413700431041648e-05,
+        "dm31_sq": 0.002511,
+        "l_s12_sq": 0.3032152082052429,
+        "l_s23_sq": 0.5208336856548457,
+        "l_s13_sq": 0.021988175050086517
+      },
+      "pulls": {
+        "m_u": -0.016950410996473,
+        "m_c": 0.5484544576354624,
+        "m_t": -2.918158282623171e-14,
+        "m_d": -0.5143123400071509,
+        "m_s": -0.8414295556729315,
+        "m_b": 0.5132410503932313,
+        "m_e": 1.7588702280845885,
+        "m_mu": -0.33324372056280094,
+        "m_tau": -1.427926836404071,
+        "q_s12": 0.03928827264247449,
+        "q_s23": 0.3516863176425488,
+        "q_s13": -0.05705986807789123,
+        "q_delta": 0.07554678808851831,
+        "dm21_sq": 0.017621100198326106,
+        "dm31_sq": 0.0,
+        "l_s12_sq": 0.017934017103575044,
+        "l_s23_sq": 0.180561427580761,
+        "l_s13_sq": -0.07468741055979289
+      },
+      "yukawa_perturbativity": {
+        "max_Y10_min": 0.5302,
+        "max_Y126_min": 0.0693,
+        "max_Y120_min": 0.0074,
+        "max_Y_all": 0.5302
+      },
+      "preds": {
+        "ordering": "NO",
+        "m_nu_eV": [
+          0.002125074665638536,
+          0.00886864965172011,
+          0.05015491942306895
+        ],
+        "sum_m_nu_eV": 0.06115,
+        "m_beta_beta_meV": 1.085,
+        "sin2_th23_lepton": 0.5208,
+        "delta_CP_lepton_rad": 6.250881679528401,
+        "delta_CP_lepton_deg": 358.1,
+        "J_CP_lepton": -0.0010755533388225097,
+        "M_R_GeV": [
+          4060030943.1749315,
+          18228195357.337658,
+          762688744982.9745
+        ],
+        "tree_level_theta_QCD_rad": 2.6487202161627125e-15,
+        "det_Mu_Md_positive": true
+      },
+      "params": {
+        "r": -192.53754150570214,
+        "s": 0.09727503412147878,
+        "c_e": -3.677972469634865,
+        "c_u": 0.14613267881495004,
+        "c_nu": -0.28117007639276315,
+        "beta_II": 0.0,
+        "c_R": 1271535638089.889,
+        "F_diag": [
+          -0.0031930138814464867,
+          -0.01433557567031326,
+          0.5998170418004891
+        ],
+        "H": [
+          [
+            0.0008040197380930411,
+            -0.00012403057230991676,
+            0.021156912304179962
+          ],
+          [
+            -0.00012403057230991676,
+            0.0004819976170161028,
+            0.0
+          ],
+          [
+            0.021156912304179962,
+            0.0,
+            0.446494318581939
+          ]
+        ],
+        "A_12_13_23": [
+          0.006608075494967689,
+          0.0,
+          -0.05474844385615726
+        ]
+      },
+      "n_params": 14,
+      "dof": 4
+    }
+  },
+  "gate3_invariance_and_limit_tests": {
+    "delta_X_to_0_rel_mu_residual_vs_C36_MinK": 1.1126312901849918e-09,
+    "finite_yb_ytau_rel_mu_shift_at_400TeV": 0.0056014118181474245,
+    "spin10_casimir_16_exact": 11.25,
+    "spin10_dx_420TeV_M2_pos_vs_neg_mu_GeV": [
+      1677.22,
+      801.18
+    ],
+    "alpha_em_to_0_koide_Q_diff": 0.0,
+    "Z4R_mod4_shift_A3_A2_invariance": true
+  },
+  "epistemic_decomposition_summary": {
+    "derived_from_K4_4simplex_S4_Spin10": [
+      {
+        "item": "Internal Left-Right involution D_{sigma_4} = Gamma_2 Gamma_4 Gamma_6 Gamma_8 (1-indexed) in Spin(10)",
+        "status": "PROVEN",
+        "mechanism": "All 8 valid Pin(10) involutions out of 1024 monomials touch 4 modes (K_4 subcomplex of partial(sigma_4)), swapping f_L <-> f_R^c and SU(2)_L <-> SU(2)_R."
+      },
+      {
+        "item": "Holomorphic real-VEV protection against Pillar 3D's 210_H phase-shielding No-Go",
+        "status": "PROVEN (on SUSY Branch II, given P_{LR} and real vacuum branch)",
+        "mechanism": "Holomorphic W(Phi)* = W(Phi*) ensures Im(dW/dPhi) == 0 and D^a == 0 identically on the real VEV submanifold."
+      },
+      {
+        "item": "Suppression (>= 10^-4 below AMSB) of tree-level M_a(M_U) and A_0(M_U) by Aut(K_4) = S_4 (1_-)",
+        "status": "PROVEN (within N=1 SUGRA given Z, O_{hid} in 1_- of S_4 and <Z> = 0)",
+        "mechanism": "Unique non-trivial 1D sign irrep 1_- = S_4 / A_4 forbids dim-5 linear Z W^alpha W_alpha and Z 16_F^2 Phi_H while allowing |Z|^2 in 1_+."
+      },
+      {
+        "item": "Replacement of ad-hoc SU(5)-violating NUHM1 (d_{H_u} != 0, d_{H_d} = 0) by Spin(10) U(1)_X D-term delta_X",
+        "status": "PROVEN",
+        "mechanism": "Exact 4-simplex operator Q_X = 3(B - L) - 4 T_{3R} locks all 7 MSSM scalar shifts m_Phi^2(M_U) = (1 + Q_X delta_X) m_{3/2}^2, giving 0.0sigma sin^2(theta_W) and Super-K safety (tau_K = 6.72e33 yr with radiatively split m_{t_R} = 273 TeV) at delta_X = -0.0022."
+      }
+    ],
+    "irreducible_conditional_walls_proven_by_nogo": [
+      {
+        "item": "4D Spacetime N=1 Local Supersymmetry (SUGRA)",
+        "wall_status": "PROVEN NO-GO from internal K_4",
+        "postulate_status": "CONDITIONAL",
+        "reason": "Internal partial(sigma_4) odd generators are Lorentz scalars (0,0) in 10_{Spin(10)} and n_B = 90 != n_F = 96; Coleman-Mandula/HLS forbid internal generation of Q_alpha."
+      },
+      {
+        "item": "4D Space-Inversion Coupling P_{LR} = D_{sigma_4} o P_{4D} & CP-Preserving Vacuum Branch",
+        "wall_status": "PROVEN NO-GO from pure internal D_{sigma_4}",
+        "postulate_status": "CONDITIONAL",
+        "reason": "Pure internal D_{sigma_4} in Spin(10) leaves complex Yukawas unconstrained; Hermiticity M_f = M_f^dag requires coupling D_{sigma_4} to 4D spatial parity and selecting the real VEV minimum."
+      },
+      {
+        "item": "Effective MSSM Z_4^R (enforcing mu_0 == 0) + Non-4D / Orbifold Doublet-Triplet Splitting",
+        "wall_status": "PROVEN NO-GO from pure 4D Spin(10) (FRV 2011 + 126bar_H 126_H / 120_H^2) and internal 2T",
+        "postulate_status": "CONDITIONAL",
+        "reason": "R = 0 fails GS anomaly; all non-universal 3D 2T embeddings fail connected rank-3 CKM/no-RPV; pure 4D Spin(10) breaks Z_4^R -> Z_2^R via <126_H> (R=2) and <Sigma> at 10^13-10^16 GeV, so mu_0 = 0 is an effective MSSM-level Z_4^R postulate."
+      },
+      {
+        "item": "Minimal / Sequestered Scalar Kahler Geometry (c_R = 0, and optionally c_Z = 0) + Zero GUT Threshold (Delta_GUT = 0)",
+        "wall_status": "PROVEN NO-GO from discrete/gauge symmetries",
+        "postulate_status": "CONDITIONAL",
+        "reason": "|Z|^2 |Phi_R|^2 and |Z|^2 (H_u H_d + h.c.) belong to 1_+ of every group (S_4, 2T, Spin(10), Z_4^R)."
+      },
+      {
+        "item": "Pole-Mass Koide-Brannen Closure (Q_pole = 2/3, theta_pole = 2/9) + IR QED Shield",
+        "wall_status": "PROVEN NO-GO from bare linear S_4/2T potential or unshielded UV matching",
+        "postulate_status": "CONDITIONAL / CALIBRATED",
+        "reason": "dim(R I_3) = 1 != 2 = dim(C_0), dV/d(theta) propto sin(3 theta) != 0 at theta = 2/9, and unshielded UV Koide misses PDG m_e^{pole} by +2.94% (~1.0e8 sigma, Delta chi^2 = +5.42 even on 1%-floor GUT targets)."
+      }
+    ],
+    "canonical_parameter_count_preserved": {
+      "PGM_Spin10_DX_plus_PH14_Koide_2param_SUSY": 20,
+      "PGM_MinK_or_Spin10_DX_FlatK_plus_PH14_Koide_1param_SUSY": 19,
+      "baseline_before_C36": 28,
+      "NATURE_LEVEL_CLOSURE": false
+    }
+  },
+  "hygiene": {
+    "zero_hardcoded_user_paths": true
+  }
+}
