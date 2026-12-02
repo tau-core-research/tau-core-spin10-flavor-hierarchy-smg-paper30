@@ -2,7 +2,7 @@
   "title": "Discrete 4-Simplex Spin(10) Genesis of Flavor Hierarchy, Strong CP Closure, Split-SUSY Proton-Decay Windows, and 4D Chiral Gauge-Higgs-Fermion Lattice Tests",
   "upload_type": "publication",
   "publication_type": "article",
-  "description": "Public reproducibility and manuscript package for Tau Core Paper 30 (v2.0.0). Unifies 4-simplex 32D Spin(10) + 120_H genesis, exact Dirac-Fierz (X', Y') and |lambda| = 1/4, 16-parameter PH16_a13_h23 and algebraic K4 Koide-Brannen 14-parameter PH14-Koide (dof = 4) with tree-level theta_bar = 0 and U(1)_R-exact 1-loop SUSY Strong-CP control, d=5/d=6 proton-decay and 2-loop Split-SUSY m_h windows, Pillar 3F C16 + C19/D3 top-down 2-loop sin^2(theta_W) & Starobinsky reheating/leptogenesis closure, Pillar 3G C36 first-principles N=1 SUGRA Pure Gravity Mediation (PGM-MinK 1p / PGM-NUHM1 2p at Delta_GUT = 0) + PH14-Koide global parameter reduction (28 -> 20 / 19) with over-reduction PROVEN NO-GO walls, 24-cell Vilkovisky-DeWitt spin-2 Induced-Gravity Sign Theorem, 4D chiral Spin(10) nodeless S^9 Symmetric Mass Generation (dim = 65,536 Weyl Lanczos), and dynamical Spin(10) Pfaffian gauge invariance + quenched a -> 0 4D D_4 lattice scaling (NATURE_LEVEL_CLOSURE = false).",
+  "description": "Public reproducibility and manuscript package for Tau Core Paper 30 (v2.3.0). Unifies 4-simplex 32D Spin(10) + 120_H genesis, exact Dirac-Fierz (X', Y') and |lambda| = 1/4, 16-parameter PH16_a13_h23 and algebraic K4 Koide-Brannen 14-parameter PH14-Koide (dof = 4) with tree-level theta_bar = 0 and U(1)_R-exact 1-loop SUSY Strong-CP control, d=5/d=6 proton-decay and 2-loop Split-SUSY m_h windows, Pillar 3F C16 + C19/D3 top-down 2-loop sin^2(theta_W) & Starobinsky reheating/leptogenesis closure, Pillar 3G C36 first-principles N=1 SUGRA Pure Gravity Mediation (PGM-MinK 1p / PGM-NUHM1 2p at Delta_GUT = 0) + PH14-Koide global parameter reduction (28 -> 19), Pillar 3H C37 K4/4-simplex/S4/Spin(10) derivation vs. PROVEN NO-GO decomposition, Pillar 3I C42 global-search PH14-Koide re-audit and C36/C19 corrections, Pillar 3J C43-B single-step (Delta_GUT = 0) Spin(10) four-class Split-SUSY uniqueness theorem, 24-cell Vilkovisky-DeWitt spin-2 Induced-Gravity Sign Theorem, 4D chiral Spin(10) nodeless S^9 Symmetric Mass Generation (dim = 65,536 Weyl Lanczos), and dynamical Spin(10) Pfaffian gauge invariance + quenched a -> 0 4D D_4 lattice scaling (NATURE_LEVEL_CLOSURE = false).",
   "creators": [
     {
       "name": "Olcsák, József",
@@ -10,7 +10,7 @@
     }
   ],
   "license": "MIT",
-  "version": "v2.0.0",
+  "version": "v2.3.0",
   "access_right": "open",
   "keywords": [
     "Tau Core",

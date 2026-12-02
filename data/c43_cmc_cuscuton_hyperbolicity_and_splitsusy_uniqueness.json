@@ -1,0 +1,125 @@
+{
+  "claim_id": "C43",
+  "title": "CMC + Extended-Cuscuton (K_psi = -6) Principal-Symbol Hyperbolicity Closure & Single-Step Spin(10) Split-SUSY Uniqueness",
+  "elapsed_seconds": 63.387,
+  "gate1_external_benchmarks": {
+    "gate1a_foster_jacobson_omw_ppn_cT": "PASS (4D-derived FJ Eqs. 65-66 exact; c_T^2 == 1, alpha_1^PPN == alpha_2^PPN == 0 for all c_2)",
+    "gate1b_afshordi_iyonaga_takahashi_kobayashi_cuscuton": "PASS (ADM sqrt(-g)sqrt(-g^00)==sqrt(gamma) exact; coupled 2x2 det K_scalar == 0 -> degree(omega) == 2, exact Jeans omega^2 = c_s^2 k^2 - 4*pi*G_eff*rho)",
+    "gate1c_bagnaschi2014_hmy1993_su5d6_rge": {
+      "mh_10TeV_tanb20_GeV": 126.45,
+      "mh_100TeV_tanb2_GeV": 119.97,
+      "mh_1TeV_unsplit_Xt_sqrt6_GeV": 125.17,
+      "hmy_triangle_quadrature_max_rel_err_lt_1e11": true,
+      "minimal_su5_d6_1e16_yr": 2.678e+35,
+      "sm_2loop_sin2_thetaW": 0.21097,
+      "mssm_1TeV_2loop_sin2_thetaW": 0.23218
+    }
+  },
+  "gate2_partA_hyperbolicity_closure": {
+    "c43_a1_universal_rolle_hadamard_nogo": {
+      "status": "PROVEN NO-GO",
+      "formula": "c_S^2(theta) = 1 / [(mu_eff(theta) - 1) * K_spin0(k)] for ALL c_grad",
+      "s_crit_coca": 1.44714,
+      "max_g_ph_over_a0": 0.571565,
+      "min_lambda_parallel": 0.941192
+    },
+    "c43_a2_cmc_extended_cuscuton_closure": {
+      "status": "PROVEN (principal symbol across all s_N in (0, inf); global nonlinear 3+1 Cauchy OPEN)",
+      "exact_cuscuton_parameter": "K_psi == -6 (zero free parameters) + CMC leaf constraint +V_theta^rho h_{u,rho}^nu nabla_nu(theta_u)",
+      "diffeomorphism_null_vectors_9x9": 2,
+      "c_T_sq": 1,
+      "gamma_PPN": 1,
+      "alpha_1_PPN": 0,
+      "alpha_2_PPN": 0,
+      "subhorizon_bargmann_omega_degree": 4,
+      "relativistic_schutz_principal_omega_degree": 4,
+      "propagating_scalar_modes": "2 physical matter modes ONLY (baryon + condensate Jeans/acoustic; 0 fifth-force scalar waves)",
+      "inhomogeneous_principal_symbol_shift": 0,
+      "subprincipal_inhomogeneous_scale_Gpc": 42.47,
+      "hubble_radius_Gpc": 4.45,
+      "subprincipal_over_hubble_ratio": 9.54
+    }
+  },
+  "gate2_partB_splitsusy_uniqueness": {
+    "coleman_mandula_hls_scope": "PRESERVED (Theorem C37-2 PROVEN NO-GO: 4D N=1 local SUSY is an irreducible 4D spacetime symmetry postulate and cannot be generated from internal finite K_4)",
+    "s4_sign_irrep_selection": {
+      "linear_Z_invariance_multiplicity_Ma_A0_ZHuHd": 0,
+      "quadratic_ZZ_invariance_multiplicity_m0_sq_cZ": 1,
+      "giudice_masiero_cH_HuHd_invariance_multiplicity": 1,
+      "implication": "Z in 1_- of Aut(K_4)=S_4 forbids tree-level M_a, A_0, and linear Z H_u H_d while allowing m_0 ~ m_{3/2} and Giudice-Masiero mu/B*mu Kahler terms (automatic Split-SUSY PGM)"
+    },
+    "four_class_delta_gut_zero_scan": {
+      "class_I_non_susy_sm": {
+        "status": "PROVEN NO-GO",
+        "sin2_thetaW_MZ": 0.21097,
+        "sigma_vs_PDG_tot": -76.9,
+        "MU_GeV": 394800000000000.0,
+        "tau_p_epi0_yr": 1.14e+30,
+        "super_k_epi0_lower_bound_yr": 2.4e+34
+      },
+      "class_II_unsplit_tev_mssm": {
+        "status": "PROVEN NO-GO",
+        "3sigma_tot_unification_window_GeV": [
+          1447.8,
+          3373.3,
+          7870.5
+        ],
+        "branch_a_Z_in_1minus": "Tree-level M_{1/2} ~ M_S forbidden by S_4(1_-), AND degenerate X_t(M_S)=0 caps m_h <= 122.73 GeV < 125.25 GeV",
+        "mh_max_at_Xt0_tanb50_both_mu_signs_GeV": 122.73,
+        "branch_b_Z_in_1plus_Xt_sqrt6_note": "Single-step minimal d=5 wino-dressed proton decay without ~1e-4 multi-triplet cancellation",
+        "min_tanb_for_125p25_even_at_Xt_sqrt6": 3.92,
+        "tau_p_Knu_max_at_Xt_sqrt6_yr": 1.19e+26,
+        "super_k_lower_bound_yr": 5.9e+33
+      },
+      "class_III_unsplit_highscale_susy": {
+        "status": "PROVEN NO-GO",
+        "25TeV_sin2_thetaW_sigma_tot": [
+          0.22958,
+          -7.3
+        ],
+        "100TeV_sin2_thetaW_sigma_tot": [
+          0.22848,
+          -12.1
+        ],
+        "1PeV_sin2_thetaW_sigma_tot": [
+          0.22665,
+          -20.2
+        ]
+      },
+      "class_IV_split_susy_pgm_spin10_dx": {
+        "status": "UNIQUE SURVIVOR (CONDITIONAL on 4D N=1 SUGRA)",
+        "m32_GeV": 420000.0,
+        "delta_X_spin10_Dterm": 0.042,
+        "universal_delta_X_zero_ewsb_open_at_2loop_yt": false,
+        "mu_higgsino_GeV": 48167.1,
+        "M2_wino_pole_GeV": 1682.75,
+        "M3_gluino_pole_GeV": 9076.59,
+        "tan_beta": 2.5551,
+        "mh_2loop_GeV": 125.25,
+        "sin2_thetaW_MZ": 0.23122,
+        "sigma_vs_PDG_tot": 0.032,
+        "MU_GeV": 1.02e+16,
+        "tau_p_Knu_PGM_Spin10_DX_10_5bar_yr": 6.1e+33,
+        "tau_p_Knu_PGM_Spin10_DX_10_10_yr": 7.31e+33,
+        "tau_p_Knu_PGM_MinK_400TeV_yr": 1.08e+34
+      }
+    }
+  },
+  "gate3_invariances_and_limits": {
+    "newtonian_vs_unitary_clock_gauge_det_ratio": 1,
+    "gr_two_dust_jeans_roots_verified": [
+      "0",
+      "-rho_A/2 - rho_b/2"
+    ],
+    "rge_2loop_reversibility_max_err": 8.242295734817162e-13,
+    "both_signs_of_mu_checked": {
+      "M2_pole_pos_mu_GeV": 1852.36,
+      "M2_pole_neg_mu_GeV": 910.21,
+      "mh_5TeV_pos_mu_GeV": 119.654,
+      "mh_5TeV_neg_mu_GeV": 119.832
+    },
+    "zero_hardcoded_user_paths": true,
+    "NATURE_LEVEL_CLOSURE": false
+  },
+  "NATURE_LEVEL_CLOSURE": false
+}
