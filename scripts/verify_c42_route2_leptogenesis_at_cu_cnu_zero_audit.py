@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Stage-A 4-Gate verification (revision 1): does the C19 "Route II" resonant N_1-N_2 leptogenesis closure still exist
+Stage-A 4-Gate verification (revision 2): does the C19 "Route II" resonant N_1-N_2 leptogenesis closure still exist
 when the Dirac neutrino mass matrix is that of the C42 restriction c_u = c_nu = 0 (real M_nuD = r (H - 3 s F))?
 
 Route II (parent: verify_c16_c19_d3_splitsusy_starobinsky_closure.py, Paper 30 Pillar 3F). With M_D fixed by the flavour
@@ -20,7 +20,16 @@ points of either sign are refined locally, for:
   - positive control: the parent's own PH16 M_D (captured from the parent at run time). The search MUST rediscover a
     Planck closure there (asserted), otherwise a negative result at the new points would mean nothing;
   - the four reported C42 points of c_u = c_nu = 0 (18 observables at 400 / 420 TeV, NuFIT 6.0 IC19 / IC24);
-  - the free PH14-Koide minima of the same four data sets (comparison).
+  - the free PH14-Koide minima of the same four data sets (comparison);
+  - (revision 2) the c_u = c_nu = 0 optima under the four-weight triplet-robust proton gate (lam = 1) wherever they
+    differ from the nominal-gate points; read from data/c42_triplet_robust_proton_gate_audit.json, so
+    verify_c42_triplet_robust_proton_gate_audit.py (revision 2) must be run first.
+
+Scope of the negative statements. The reported maxima are SEARCH maxima, i.e. lower bounds on the true maximum of eta_B
+over the inputs (16 anchors x 24 rays plus a local refinement; an independent denser search of the hostile audit of
+revision 1 found maxima 10-45% higher, still a factor >= 40 below Planck). Only best-fit points are tested, not the
+allowed chi^2 region. A point whose degenerate pair lies above T_mu^eq is labelled NOT_EVALUABLE (the 3-flavour system
+does not apply), which is not a failure of leptogenesis.
 
 What is and is not tested. The Route II physics (regulator, Delta L = 1 terms only, no flavour coherences, spectator
 matrix C_3f, strong-washout ODE, thermal initial abundance zero) is the parent's and is transcribed, not re-derived:
@@ -39,10 +48,10 @@ Validity conditions recorded for every candidate (the parent's): Delta M / Gamma
 M_2 < T_mu^eq = 1e9 (1 + tan^2 beta) GeV (3-flavour regime), M_2 < T_rh (xi = 0 Starobinsky frame of the parent),
 sum m_nu < 0.12 eV, M_3 below the reduced Planck mass.
 
-Gate 1: Buchmuller-Di Bari-Plumacher kappa_f(K = 10) (literature; parent's solver, 3%); reproduction of the parent's
-        closure point by the transcribed evaluator.
+Gate 1: Buchmuller-Di Bari-Plumacher kappa_f at K = 10 and at the working washout K = 2e4 (literature fit; parent's
+        solver, 3%); reproduction of the parent's closure point by the transcribed evaluator.
 Gate 2: spectator matrix C_3f from the parent's SymPy derivation (re-executed).
-Gate 3: charged-lepton rephasing invariance of eta_B; CP conjugation (M_D -> M_D^*, phases -> -phases) flips the sign of
+Gate 3: charged-lepton rephasing invariance of the flavoured CP asymmetries (tested on the eps tensor only); CP conjugation (M_D -> M_D^*, phases -> -phases) flips the sign of
         eta_B; CP-conserving limit (real M_D in the flavour basis, real PMNS) gives eta_B = 0; seesaw reconstruction.
 
 Output: data/c42_route2_leptogenesis_at_cu_cnu_zero_audit.json.  NATURE_LEVEL_CLOSURE = false.
@@ -77,6 +86,8 @@ S12, S13, S23 = math.sqrt(0.304), math.sqrt(0.0222), math.sqrt(0.573)
 C12, C13, C23 = math.sqrt(1.0 - S12 ** 2), math.sqrt(1.0 - S13 ** 2), math.sqrt(1.0 - S23 ** 2)
 BOUNDS = [(-5.0, -1.522), (-math.pi, math.pi), (-2.0 * math.pi, 2.0 * math.pi), (-2.0 * math.pi, 2.0 * math.pi)]
 MIN_DM_OVER_GAMMA = 20.0
+N_ANCHOR_SEEDS = 16          # independent global minimisations of delta_12 per point
+N_RANDOM_DIRS = 16           # random ray directions in addition to the 8 coordinate directions
 SRC = SCRIPT_DIR / "verify_c16_c19_d3_splitsusy_starobinsky_closure.py"
 ANCHOR = "route2_peak_point = eval_route2_resonant_point"
 PROBE = """
@@ -159,7 +170,10 @@ def route2_eval(MD_flav: np.ndarray, x, vu: float, C_3f: np.ndarray) -> dict:
     return {"x": [float(t) for t in x], "m1_meV": (10.0 ** float(x[0])) * 1.0e3, "sum_m_nu_eV": float(sum_mnu),
             "M_N_GeV": [float(t) for t in M_N], "delta_12": d12, "Gamma1_over_M1": gam[0],
             "deltaM_over_Gamma1": d12 / gam[0], "eps_1": [float(t) for t in eps[0]], "eps_2": [float(t) for t in eps[1]],
-            "K_1_tot": float(K_tot[0]), "K_2_tot": float(K_tot[1]), "eta_B": eta, "eta_B_over_Planck": eta / c19.ETA_B_PLANCK}
+            "K_1_tot": float(K_tot[0]), "K_2_tot": float(K_tot[1]),
+            "cp_structure_abs_Im_h12sq_over_h11_h22": float(abs((Hm[0, 1] ** 2).imag) / (Hm[0, 0].real * Hm[1, 1].real)),
+            "pair_alignment_abs_h12_sq_over_h11_h22": float(abs(Hm[0, 1]) ** 2 / (Hm[0, 0].real * Hm[1, 1].real)),
+            "eta_B": eta, "eta_B_over_Planck": eta / c19.ETA_B_PLANCK}
 
 
 def valid(r: dict, T_mu_eq: float, T_rh: float, min_ratio: float = MIN_DM_OVER_GAMMA) -> bool:
@@ -177,7 +191,7 @@ def search_point(task: tuple) -> dict:
         return 1.0e3 if sv[2] > c19.M_PL_RED else d
 
     anchors = []
-    for seed in range(8):
+    for seed in range(N_ANCHOR_SEEDS):
         de = differential_evolution(obj, BOUNDS, seed=1000 + seed, maxiter=150, popsize=20, tol=1.0e-12, polish=False)
         nm = minimize(lambda x: obj(np.clip(x, [b[0] for b in BOUNDS], [b[1] for b in BOUNDS])), de.x, method="Nelder-Mead",
                       options={"maxiter": 4000, "xatol": 1.0e-13, "fatol": 1.0e-16})
@@ -187,7 +201,7 @@ def search_point(task: tuple) -> dict:
             anchors.append({"x": xa, "delta_12_at_anchor": d, "M1_GeV": float(sv[0]), "M3_GeV": float(sv[2])})
     best_pos, best_neg, best_relaxed, n_ode, closures = None, None, None, 0, []
     dirs = [s * e for e in np.eye(4) for s in (1.0, -1.0)]
-    for _ in range(8):
+    for _ in range(N_RANDOM_DIRS):
         u = rng.normal(size=4)
         dirs.append(u / np.linalg.norm(u))
     for a in anchors:
@@ -222,11 +236,18 @@ def search_point(task: tuple) -> dict:
             # exact Planck closure on this ray: between a valid point above Planck and the next valid point below it
             for r_hi, r_lo in zip(ray[:-1], ray[1:]):
                 if r_hi["valid"] and r_lo["valid"] and r_hi["eta_B"] >= c19.ETA_B_PLANCK > r_lo["eta_B"] and len(closures) < 3:
-                    f = lambda tt: route2_eval(MD_flav, a["x"] + tt * u, vu, C_3f)["eta_B"] - c19.ETA_B_PLANCK   # noqa: E731
+                    brent_cnt = [0]
+
+                    def f(tt, brent_cnt=brent_cnt):
+                        brent_cnt[0] += 1
+                        return route2_eval(MD_flav, a["x"] + tt * u, vu, C_3f)["eta_B"] - c19.ETA_B_PLANCK
+
                     try:
                         t_c = brentq(f, r_hi["t"], r_lo["t"], xtol=1.0e-4 * r_hi["t"], rtol=1.0e-10)
                     except (ValueError, AssertionError):
+                        n_ode += brent_cnt[0]
                         continue
+                    n_ode += brent_cnt[0] + 1
                     rc = route2_eval(MD_flav, a["x"] + t_c * u, vu, C_3f)
                     rc["valid"] = valid(rc, T_mu_eq, T_rh)
                     if rc["valid"] and abs(rc["eta_B_over_Planck"] - 1.0) < 1.0e-3:
@@ -238,7 +259,7 @@ def search_point(task: tuple) -> dict:
         if start is None:
             continue
         x_s, step = np.array(start["x"], dtype=float), 0.2 * float(start["t"])
-        memo = {"best": start}
+        memo = {"best": start, "n_ode": 0}
 
         def neg_eta(d, x_s=x_s, step=step, sign=sign, memo=memo):
             xt = x_s + step * np.asarray(d)
@@ -248,6 +269,7 @@ def search_point(task: tuple) -> dict:
                 r = route2_eval(MD_flav, xt, vu, C_3f)
             except (AssertionError, ArithmeticError, ValueError, np.linalg.LinAlgError):
                 return 0.0
+            memo["n_ode"] += 1
             if not valid(r, T_mu_eq, T_rh):
                 return 0.0
             if sign * r["eta_B"] > sign * memo["best"]["eta_B"]:
@@ -258,7 +280,7 @@ def search_point(task: tuple) -> dict:
 
         minimize(neg_eta, np.zeros(4), method="Nelder-Mead", options={"maxfev": 250, "xatol": 1.0e-3, "fatol": 1.0e-6,
                                                                       "initial_simplex": np.vstack([np.zeros(4), np.eye(4)])})
-        n_ode += 250
+        n_ode += memo["n_ode"]
         refined[tag] = memo["best"]
     if "positive" in refined:
         best_pos = refined["positive"]
@@ -309,11 +331,13 @@ def flavour_basis_md(bm: "aud.Benchmark", v: dict) -> tuple:
 
 def main() -> None:
     t0 = time.time()
-    out: dict = {"suite": "C42_route2_leptogenesis_at_cu_cnu_zero_StageA_rev1", "NATURE_LEVEL_CLOSURE": False}
+    out: dict = {"suite": "C42_route2_leptogenesis_at_cu_cnu_zero_StageA_rev2", "NATURE_LEVEL_CLOSURE": False}
 
     # ------------------------------------------------------------------ Gate 1 (literature) and Gate 2
     k_ode, k_bdp = c19.solve_single_species_susy_kappa_ode(10.0)
     assert abs(k_ode / k_bdp - 1.0) < 0.03, (k_ode, k_bdp)
+    k_ode_w, k_bdp_w = c19.solve_single_species_susy_kappa_ode(2.0e4)        # the washout regime of the c_u = c_nu = 0 points
+    assert abs(k_ode_w / k_bdp_w - 1.0) < 0.03, (k_ode_w, k_bdp_w)
     g2 = c19.run_gate2_sympy_derivations()
     C_3f = np.array(g2["C_MSSM_no_mu_3flavor"], dtype=float)
     assert g2["C_MSSM_no_mu_3flavor_rational"][0][0] == "-167/170"
@@ -329,7 +353,7 @@ def main() -> None:
         assert abs(a_ / b_ - 1.0) < 1.0e-9
     assert abs(mine["delta_12"] / pc["delta_12_rel_mass_splitting"] - 1.0) < 1.0e-6
     assert abs(mine["eta_B"] / pc["eta_B_3flavor_ODE"] - 1.0) < 1.0e-6
-    out["gate1"] = {"BDP_kappa_K10_ode_over_fit": k_ode / k_bdp,
+    out["gate1"] = {"BDP_kappa_K10_ode_over_fit": k_ode / k_bdp, "BDP_kappa_K2e4_ode_over_fit": k_ode_w / k_bdp_w,
                     "parent_closure_reproduced": {"eta_B_parent": pc["eta_B_3flavor_ODE"], "eta_B_here": mine["eta_B"],
                                                   "delta_12_parent": pc["delta_12_rel_mass_splitting"], "delta_12_here": mine["delta_12"],
                                                   "M_N_GeV": mine["M_N_GeV"]}}
@@ -346,8 +370,7 @@ def main() -> None:
     e0 = np.real(np.diagonal(c19.compute_susy_cp_asymmetry_tensor(Y0, M_N0, regularized=True), axis1=1, axis2=2))
     e1 = np.real(np.diagonal(c19.compute_susy_cp_asymmetry_tensor(PL @ Y0, M_N0, regularized=True), axis1=1, axis2=2))
     assert float(np.max(np.abs(e1 - e0))) <= 1.0e-12 * float(np.max(np.abs(e0)))
-    K0 = np.abs(Y0) ** 2
-    assert float(np.max(np.abs(np.abs(PL @ Y0) ** 2 - K0))) <= 1.0e-15 * float(np.max(K0))
+    # (the washout K_ia = |Y_ai|^2 ... is rephasing invariant identically; nothing to test there)
     # CP conjugation: M_D -> M_D^*, (delta, alpha_21, alpha_31) -> -(...) gives M_R -> M_R^*, Y -> Y^*, eps -> -eps
     x_cp = np.array([x0[0], -x0[1], -x0[2], -x0[3]])
     r_cp = route2_eval(MD_par.conj(), x_cp, vu_par, C_3f)
@@ -355,7 +378,7 @@ def main() -> None:
     # CP-conserving limit: real M_D in the flavour basis and real PMNS -> real M_R, real Y up to factors i -> eps = 0
     r_real = route2_eval(np.real(MD_par) + 0.0j, np.array([x0[0], 0.0, 0.0, 0.0]), vu_par, C_3f)
     assert abs(r_real["eta_B"]) < 1.0e-9 * abs(mine["eta_B"]), r_real["eta_B"]
-    out["gate3"] = {"charged_lepton_rephasing_leaves_flavoured_eps_and_K_invariant": True,
+    out["gate3"] = {"charged_lepton_rephasing_leaves_flavoured_eps_invariant_tested_on_the_eps_tensor_only": True,
                     "CP_conjugation_flips_eta_B": r_cp["eta_B"] / mine["eta_B"],
                     "CP_conserving_limit_eta_B_over_closure": r_real["eta_B"] / mine["eta_B"],
                     "seesaw_reconstruction_asserted_in_every_evaluation": True}
@@ -375,7 +398,7 @@ def main() -> None:
     T_rh = par["T_rh"]
     tasks = [("CONTROL parent PH16 point (tan beta = 2.5)", MD_par, vu_par, C_3f, par["T_mu_eq"], T_rh, 1)]
     meta = {tasks[0][0]: {"sigma_MD_flav_GeV": [float(t) for t in np.sort(np.linalg.svd(MD_par, compute_uv=False))],
-                           "M_D_real_before_flavour_rotation": False}}
+                           "M_D_real_before_flavour_rotation": False, "T_mu_eq_GeV": par["T_mu_eq"]}}
     for model in ("c_nu=0 & c_u=0", "FREE"):
         for dname, (bm, rep) in reps.items():
             v = {k: float(rep[model]["sk_safe_best"]["v"][k]) for k in aud.NAMES}
@@ -386,7 +409,26 @@ def main() -> None:
             tasks.append((nm, MDf, vu, C_3f, 1.0e9 * (1.0 + bm.tanb ** 2), T_rh, len(tasks) + 1))
             meta[nm] = {"sigma_MD_flav_GeV": [float(t) for t in np.sort(np.linalg.svd(MDf, compute_uv=False))],
                         "M_D_real_before_flavour_rotation": bool(np.max(np.abs(MD.imag)) == 0.0),
+                        "T_mu_eq_GeV": 1.0e9 * (1.0 + bm.tanb ** 2),
                         "tan_beta": bm.tanb, "pure_126_seesaw_M1_GeV_of_the_fit": rep[model]["sk_safe_best"]["c19"]["M1_GeV"]}
+    # c_u = c_nu = 0 optima under the four-weight triplet-robust proton gate (lam = 1), where they differ from the nominal points
+    with open(P30_DATA / "c42_triplet_robust_proton_gate_audit.json", encoding="utf-8") as fh:
+        rob = json.load(fh)
+    assert rob["suite"].endswith("rev2"), "run verify_c42_triplet_robust_proton_gate_audit.py (revision 2) first"
+    n_robust_points = 0
+    for dname, (bm, rep) in reps.items():
+        e = rob["robust_refit"]["lam=1"][dname]["c_nu=0 & c_u=0"]
+        if e.get("c42_nominal_point_is_robust_safe") or "v" not in e:
+            continue
+        v = {k: float(e["v"][k]) for k in aud.NAMES}
+        MDf, vu, MD = flavour_basis_md(bm, v)
+        assert v["c_nu"] == 0.0 and v["c_u"] == 0.0 and np.max(np.abs(MD.imag)) == 0.0
+        nm = f"c_nu=0 & c_u=0 ROBUST lam=1 | {dname}"
+        tasks.append((nm, MDf, vu, C_3f, 1.0e9 * (1.0 + bm.tanb ** 2), T_rh, len(tasks) + 1))
+        meta[nm] = {"sigma_MD_flav_GeV": [float(t) for t in np.sort(np.linalg.svd(MDf, compute_uv=False))],
+                    "M_D_real_before_flavour_rotation": True, "T_mu_eq_GeV": 1.0e9 * (1.0 + bm.tanb ** 2), "tan_beta": bm.tanb,
+                    "chi2_robust_gate": e["chi2_robust_gate"]}
+        n_robust_points += 1
     n_workers = max(1, min(len(tasks), (os.cpu_count() or 2) - 1))
     with ProcessPoolExecutor(max_workers=n_workers) as ex:
         res = list(ex.map(search_point, tasks, chunksize=1))
@@ -407,7 +449,14 @@ def main() -> None:
     summ = {}
     for nm, r in points.items():
         bp = r["best_valid_positive_point"]
-        summ[nm] = {"n_anchors": r["n_anchors"], "planck_closure_found": r["planck_closure_found"],
+        no_valid = r["best_valid_positive_point"] is None and r["best_valid_negative_point"] is None
+        above = bool(r["anchors"]) and all(a["M1_GeV"] >= r["T_mu_eq_GeV"] for a in r["anchors"])
+        status = ("PLANCK_CLOSURE_FOUND" if r["planck_closure_found"] else
+                  ("NOT_EVALUABLE_DEGENERATE_PAIR_ABOVE_T_MU_EQ" if (no_valid and above) else
+                   ("NO_VALID_POINT_FOUND" if no_valid else "NO_CLOSURE_FOUND_BY_SEARCH")))
+        summ[nm] = {"status": status, "n_anchors": r["n_anchors"], "planck_closure_found": r["planck_closure_found"],
+                    "cp_structure_abs_Im_h12sq_over_h11_h22_at_best_point": None if bp is None else bp["cp_structure_abs_Im_h12sq_over_h11_h22"],
+                    "pair_alignment_abs_h12_sq_over_h11_h22_at_best_point": None if bp is None else bp["pair_alignment_abs_h12_sq_over_h11_h22"],
                     "M1_GeV_range_of_anchors": [min(a["M1_GeV"] for a in r["anchors"]), max(a["M1_GeV"] for a in r["anchors"])] if r["anchors"] else None,
                     "washout_K1_tot_at_best_point": None if bp is None else bp["K_1_tot"],
                     "sum_abs_eps1_at_best_point": None if bp is None else float(sum(abs(t) for t in bp["eps_1"])),
@@ -421,22 +470,25 @@ def main() -> None:
     all_ok = all(points[nm]["planck_closure_found"] for nm in z)
     for nm in points:      # a point that reaches the Planck value must also have a bracketed closure (else the verdict would understate it)
         assert points[nm]["planck_closure_found"] or not points[nm]["valid_eta_B_at_or_above_Planck_reached"], nm
-    zmax = [points[nm]["max_valid_positive_eta_B_over_Planck"] for nm in z]
+    zmax = {nm: points[nm]["max_valid_positive_eta_B_over_Planck"] for nm in z}
     out["verdict"] = {
         "summary": summ,
-        "route_II_closure_exists_at_all_four_cu_cnu_zero_points": bool(all_ok),
-        "max_valid_eta_B_over_Planck_at_the_four_cu_cnu_zero_points": zmax,
-        "diagnosis": "where the closure fails, the two quasi-degenerate states carry the two large singular values of M_D, so the "
-                     "washout K = m_tilde / m_* is of order 1e4 (parent point: ~6e2) and the widths are large, which caps the regulated "
-                     "asymmetry at Delta M / Gamma_1 >= 20; see washout_K1_tot_at_best_point and the relaxed diagnostic",
+        "route_II_closure_exists_at_all_cu_cnu_zero_points": bool(all_ok),
+        "n_cu_cnu_zero_points_tested_nominal_gate_plus_robust_gate": [4, n_robust_points],
+        "max_valid_eta_B_over_Planck_at_the_cu_cnu_zero_points_SEARCH_MAXIMA": zmax,
+        "diagnosis": "where the closure fails, the two quasi-degenerate states carry the two large singular values of M_D. Two "
+                     "factors are then recorded per point in 'summary': (i) the washout K = m_tilde / m_* is of order 1e4 (control: "
+                     "~1e3), which lowers the efficiency; (ii) the pair is nearly pseudo-Dirac (pair_alignment ~ 1, K_1 ~ K_2) and "
+                     "the CP structure |Im h_12^2| / (h_11 h_22) is small compared with the control. At fixed Delta M / Gamma_1 the "
+                     "regulator itself is width independent, so the widths are not the cause",
         "tier": "CONDITIONAL" if all_ok else "OPEN",
         "statement": ("the parent's Route II resonant closure carries over to the real M_D of c_u = c_nu = 0: a Planck closure with "
                       "Delta M / Gamma_1 >= 20 exists at each of the four points" if all_ok else
                       "no valid Planck closure was found by this search at one or more c_u = c_nu = 0 points (see the maxima in "
-                      "'summary'); a search statement, not a no-go. Route I (M_D decoupled from the flavour fit) is not tested here"),
+                      "'summary'); a search statement at best-fit points only, not a no-go. Route I (M_D decoupled from the flavour fit) is not tested here"),
         "conditions": "the parent's Route II treatment (regulator, Delta L = 1 only, no flavour coherences); oscillation observables and "
-                      "(m_1, delta_CP, alpha_21, alpha_31) are inputs; delta_12 remains one explicit ledger parameter; a negative "
-                      "search result is an upper bound on the reachable eta_B, not a proof",
+                      "(m_1, delta_CP, alpha_21, alpha_31) are inputs; delta_12 remains one explicit ledger parameter; the reported "
+                      "maxima are search maxima, i.e. lower bounds on the true maximum of eta_B, so a negative result is not a proof",
         "ledger": "unchanged (28 -> 19); c_u = c_nu = 0 stays not booked",
         "NATURE_LEVEL_CLOSURE": False}
     src = Path(__file__).read_text(encoding="utf-8")
@@ -463,10 +515,10 @@ def main() -> None:
     print("=" * 110)
     print("C42 Route II leptogenesis at c_u = c_nu = 0 - Stage A")
     print("=" * 110)
-    print(f"  Gate 1: BDP kappa ratio {k_ode / k_bdp:.4f}; parent closure eta_B {mine['eta_B']:.6e} (parent {pc['eta_B_3flavor_ODE']:.6e})")
+    print(f"  Gate 1: BDP kappa ratio {k_ode / k_bdp:.4f} (K=10), {k_ode_w / k_bdp_w:.4f} (K=2e4); parent closure eta_B {mine['eta_B']:.6e} (parent {pc['eta_B_3flavor_ODE']:.6e})")
     for nm, s_ in summ.items():
         cl = s_["closures"][0] if s_["closures"] else None
-        print(f"  {nm:48s} anchors={s_['n_anchors']} closure={s_['planck_closure_found']} "
+        print(f"  {nm:52s} {s_['status']} anchors={s_['n_anchors']} "
               f"max eta_B/Planck=+{s_['max_valid_positive_eta_B_over_Planck']} / {s_['max_valid_negative_eta_B_over_Planck']} "
               f"(relaxed {s_['max_abs_eta_B_over_Planck_resonance_relaxed_DIAGNOSTIC']}) K1={s_['washout_K1_tot_at_best_point']}"
               + ("" if cl is None else f" | M1={cl['M1_GeV']:.3e} GeV d12={cl['delta_12']:.3e} dM/G={cl['deltaM_over_Gamma1']:.1f} sum={cl['sum_m_nu_eV']:.4f}"))

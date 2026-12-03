@@ -1,45 +1,64 @@
 #!/usr/bin/env python3
 r"""
-Stage-A 4-Gate verification (revision 1): is the conditional restriction c_u = c_nu = 0 of claim C42 still allowed
-when the nominal Super-K gate is replaced by a gate that does not rely on a cancellation between colour triplets?
+Stage-A 4-Gate verification (revision 2): is the conditional restriction c_u = c_nu = 0 of claim C42 still allowed
+when the nominal Super-K gate is replaced by a gate that does not rely on a cancellation between colour-triplet
+contributions?
 
 Background. The parent d=5 proton-decay routine (degenerate, unmixed colour triplets of 10_H, 126bar_H, 120_H at M_U)
 builds the dimension-5 coefficients as
 
     C5L = w10 L10 + w126 L126,          C5R = w10 R10 + w126 R126 + w120 R120,       (w10, w126, w120) = (1, 1, 1),
 
-where L_T, R_T are the LLLL / RRRR coefficient tensors of triplet T (Clebsch factors 1, sqrt(3), sqrt(2) of the parent,
-which are derived from the Clifford construction in the parent audit; 120_H has no LLLL part). For UNMIXED triplets of
-mass M_T the weight is w_T = M_U / M_T up to a phase. The C42 audit showed that the nominal lifetime of the surviving
-points sits on a cancellation between the 10_H and 126bar_H terms.
+where L_T, R_T are the LLLL / RRRR coefficient tensors of irrep T (Clebsch factors 1, sqrt(3), sqrt(2) of the parent;
+in the parent routine 120_H has no LLLL part). The C42 audit showed that the nominal lifetime of the surviving points
+sits on a cancellation between the 10_H and 126bar_H terms.
+
+Revision 2 (after the hostile audit of revision 1). Revision 1 used ONE weight per SO(10) irrep, common to LLLL and
+RRRR. That still leaves a locked LLLL/RRRR relation inside the 126bar_H term: 126bar_H contains several colour triplets
+(in different Pati-Salam sub-multiplets), and the LLLL and RRRR operators are fed by different combinations of them, so
+their effective weights are independent even without mixing. 10_H has a single triplet pair, so its weight is common.
+The gate therefore uses FOUR effective complex weights,
+
+    C5L = w10 L10 + wL126 L126,         C5R = w10 R10 + wR126 R126 + w120 R120,      w = (w10, wL126, wR126, w120).
 
 Statement proved and used here (Gates 2/3). Every channel rate Gamma = 1 / tau is a sum of |amplitude|^2 with
-amplitudes linear in (C5L, C5R), hence an exact Hermitian positive-semidefinite quadratic form in the weights,
+amplitudes linear in (C5L, C5R), hence an exact Hermitian positive-semidefinite quadratic form  Gamma_c(w) = w^dagger
+Q_c w,  w in C^4. A convex function attains its maximum over the polydisc |w_a| <= lam on the torus |w_a| = lam, so
 
-    Gamma_c(w) = w^dagger Q_c w,        w = (w10, w126, w120) in C^3.
-
-A convex function attains its maximum over the polydisc |w_T| <= lam on the torus |w_T| = lam, so
-
-    Gamma_c^worst(lam) = lam^2 * max_{phi_2, phi_3} [ sum_T Q_TT + 2 Re(Q_12 e^{i phi_2} + Q_13 e^{i phi_3}
-                                                       + Q_23 e^{i (phi_3 - phi_2)}) ].
+    Gamma_c^worst(lam) = lam^2 * max over three relative phases of  w^dagger Q_c w,   |w_a| = 1.
 
 ROBUST GATE (lam): tau_c^worst(lam) >= Super-K limit for c = (p -> K+ nubar), (p -> pi+ nubar), plus the nominal
-d=6 limit on p -> e+ pi0 (independent of the triplets). lam = 1 means: every unmixed triplet is at or above M_U, with
-arbitrary relative phases and arbitrary individual decoupling. lam = 2 allows triplets as light as M_U / 2.
-The robust gate implies the nominal one (w = (1, 1, 1) lies on the torus), so robust minima can only be higher.
+d=6 limit on p -> e+ pi0 (independent of the triplets). SCOPE: lam bounds the modulus of the four EFFECTIVE weights
+(each is M_U times an inverse-mass combination of the triplets feeding that structure, in units of the parent's
+Clebsch normalisation). For a single triplet per structure lam = 1 means "at or above M_U"; with several triplets per
+structure it is a bound on their summed contribution, NOT on each mass. The robust gate implies the nominal one
+(w = (1, 1, 1, 1) lies on the torus) and the revision-1 gate (wL126 = wR126), so robust minima can only be higher.
+The revision-1 (locked) worst case is still reported for the C42 points as a diagnostic.
 
 What this does NOT cover (stated limits of the result):
-  - triplet MIXING: off-diagonal entries of M_T^{-1} generate cross terms (Y_a QQ)(Y_b QL), a != b, which are not in
-    the parent routine and are not derived here; the full statement would need the 3x3 (or larger) triplet mass matrix
-    of an explicit Higgs sector. This stays OPEN;
+  - triplet MIXING between different irreps: off-diagonal entries of M_T^{-1} generate cross terms (Y_a QQ)(Y_b QL),
+    a != b, which are not in the parent routine and are not derived here. This stays OPEN;
+  - a possible LLLL contribution of 120_H through its SU(2)_L-triplet colour triplets (antisymmetric QQ coupling),
+    which is absent from the parent routine and has not been derived here (flagged by the audit, UNVERIFIED). OPEN;
   - the sfermion spectrum, dressing, hadronic matrix elements and long/short-distance factors are those of the parent;
   - all minima are search upper bounds: where the C42 nominal-gate optimum is already robust-safe it is the robust
-    optimum (robust => nominal); otherwise SLSQP with exact Koide constraints and the robust inequality constraints is
-    started from every reported C42 point of the model and of its sub-models (all four data sets), the seed archive,
-    their lepton-CP mirrors (the 24 best after a cheap pre-ranking), and perturbations of the four leaders; in addition a
-    continuation in lam (12 steps from the largest lam at which the start is safe) is run from the reported gated points,
-    from the best point so far and from the optimum of the previous lam. Models: FREE,
-    c_u=c_nu=0, c_nu=0, c_u=0 at lam = 1; FREE and c_u=c_nu=0 at lam = 2.
+    optimum (robust => nominal; conditional on the C42 minimum being global); otherwise SLSQP with exact Koide
+    constraints and the robust inequality constraints is started from every reported C42 point of the model and of its
+    sub-models (all four data sets), the seed archive, their lepton-CP mirrors (the 24 best after a cheap pre-ranking),
+    and perturbations of the four leaders; in addition a continuation in lam (12 steps from the largest lam at which
+    the start is safe) is run from the reported gated points, from the best point so far and from the optimum of the
+    previous lam. The problem is stiff: in revision 1 the seed polish alone missed an optimum that the continuation
+    found, so both values are stored. Models: FREE, c_u=c_nu=0, c_nu=0, c_u=0 at lam = 1; FREE and c_u=c_nu=0 at lam = 2.
+
+Tiers: the three-state rule of the C42 audit (aud.tier_state) against the robust FREE minimum of the same data set:
+NOT_REJECTED needs the worst-case p (FREE chi^2 = 0) > 0.05 and is constructive (a robust-safe point is exhibited);
+where tier_state would say REJECTED_BY_SEARCH (indicative Wilks p < 0.05 or a hard criterion) this script reports
+NO_ACCEPTABLE_POINT_FOUND_BY_SEARCH, because its minima are upper bounds of a stiff search and an upper bound cannot
+establish a rejection (in particular at lam = 2, where the search is visibly loose); otherwise INCONCLUSIVE.
+Decisions use unrounded p-values and unrounded delta_CP pulls. After the per-data-set search, a multi-round
+cross-seeding stage (including same-model cross-data-set seeds, lepton-CP mirrors, and Koide-restoring continuation
+across benchmarks) starts every model from the optima of the model itself and of its sub-models in all data sets,
+followed by unconditional per-data-set nesting.
 
 Conventions: identical to verify_120H_up_bidoublet_tie_reduction_audit.py (parity-Hermitian texture, 14 fit
 variables, two exact Koide-Brannen constraints, 18 observables, NuFIT 6.0 delta_CP as two-sided Gaussian, benchmarks
@@ -47,11 +66,13 @@ PGM-MinK 400 TeV and PGM-NUHM1 420 TeV). Gamma is in 1/yr, limits are pk.SK_TAU_
 
 Gate 1: exact Georgi-Jarlskog -3 from the Clifford construction (inherited, re-executed); reproduction of the published
         tau(p -> K nu) of the parent at the published point; reproduction of the C42 audit's reported chi^2 and
-        triplet-scan numbers at its reported points (regression against an audited result).
-Gate 2: Q_c extracted from 9 evaluations per channel; exactness of the quadratic form on random complex weights.
+        triplet-scan numbers at its reported points (regression against an audited result); the four-weight routine
+        reproduces the audited three-weight routine for wL126 = wR126.
+Gate 2: Q_c extracted from 16 evaluations per channel; exactness of the quadratic form on random complex weights.
 Gate 3: Q_c Hermitian PSD; overall-phase invariance; lam^2 scaling; the worst case bounds every scanned real weight of
-        the C42 audit with |x| <= 1 and both signs; worst-case >= dense random torus sample; robust gate => nominal gate;
-        robust minimum >= nominal minimum of the C42 audit (within tolerance).
+        the C42 audit with |x| <= 1 and both signs, a dense random torus sample and a brute-force phase grid; four-weight
+        worst case >= locked (revision-1) worst case >= nominal; robust minimum >= nominal minimum of the C42 audit
+        (asserted).
 
 Output: data/c42_triplet_robust_proton_gate_audit.json.  NATURE_LEVEL_CLOSURE = false.
 """
@@ -81,9 +102,13 @@ NAMES = aud.NAMES
 N_OBS = aud.N_OBS
 CHANNELS = (("tau_K_total_yr", "K"), ("tau_pi_total_yr", "pi"))
 MARGIN_MIN = 1.0e-6          # dex; polished points keep log10(tau_worst / limit) >= this
-PHASE_GRID = 72              # 5 degree grid for the torus maximisation, followed by Newton refinement
+N_W = 4                      # effective weights (w10, wL126, wR126, w120)
+PHASE_GRID = 24              # 15 degree grid in each of the three relative phases, followed by exact coordinate ascent
 _PHASES = np.linspace(0.0, 2.0 * math.pi, PHASE_GRID, endpoint=False)
-_P2, _P3 = np.meshgrid(_PHASES, _PHASES, indexing="ij")
+_GRID_W = np.concatenate([np.ones((PHASE_GRID ** 3, 1), dtype=complex),
+                          np.exp(1j * np.stack(np.meshgrid(_PHASES, _PHASES, _PHASES, indexing="ij"), axis=-1).reshape(-1, 3))], axis=1)
+N_ASCENT_STARTS = 4          # best grid points refined
+LOCK = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])   # revision-1 gate: wL126 = wR126
 MODELS = {                   # name -> atoms of the C42 audit
     "FREE": frozenset(),
     "c_nu=0 & c_u=0": frozenset({"c_u=0", "c_nu=0"}),
@@ -98,21 +123,45 @@ N_POLISH_SEEDS = 24                             # seeds polished per model after
 class Robust(aud.Benchmark):
     """C42 benchmark with the triplet-robust proton-decay gate."""
 
-    def rate_forms(self, params: dict) -> dict:
-        """Hermitian forms Q_c with Gamma_c(w) = w^dagger Q_c w (1/yr), from 9 evaluations of the weighted routine."""
-        e = np.eye(3)
+    def split_rates(self, params: dict):
+        """Returns rates(w) -> {channel: Gamma in 1/yr} for w = (w10, wL126, wR126, w120). The coefficient tensors
+        (L10, R10), (L126, R126), (-, R120) are captured from the AUDITED routine aud.Benchmark.d5_weighted (called with unit
+        weights, its final call to compute_full_d5_proton_decay intercepted), so no formula is transcribed here."""
+        captured = []
+        orig = aud.compute_full_d5_proton_decay
+
+        def capture(C5L, C5R, *args, **kwargs):
+            captured.append((np.array(C5L, dtype=complex), np.array(C5R, dtype=complex), args, kwargs))
+            return {}
+
+        aud.compute_full_d5_proton_decay = capture
+        try:
+            for e in np.eye(3):
+                self.d5_weighted(params, e[0], e[1], e[2])
+        finally:
+            aud.compute_full_d5_proton_decay = orig
+        assert len(captured) == 3
+        (L10, R10, args, kwargs), (L126, R126, _, _), (L120, R120, _, _) = captured
+        assert float(np.max(np.abs(L120))) == 0.0          # the parent routine has no LLLL part of 120_H
 
         def rates(w) -> dict:
-            pd = self.d5_weighted(params, w[0], w[1], w[2])
-            return {tag: 1.0 / float(pd[key]) for key, tag in CHANNELS}
+            with np.errstate(all="ignore"):
+                pd = orig(w[0] * L10 + w[1] * L126, w[0] * R10 + w[2] * R126 + w[3] * R120, *args, **kwargs)
+            return {tag: (0.0 if pd[key] is None else 1.0 / float(pd[key])) for key, tag in CHANNELS}
 
-        diag = [rates(e[i]) for i in range(3)]
-        out = {tag: np.zeros((3, 3), dtype=complex) for _, tag in CHANNELS}
+        return rates
+
+    def rate_forms(self, params: dict) -> dict:
+        """Hermitian forms Q_c with Gamma_c(w) = w^dagger Q_c w (1/yr), w = (w10, wL126, wR126, w120), from 16 evaluations."""
+        e = np.eye(N_W)
+        rates = self.split_rates(params)
+        diag = [rates(e[i]) for i in range(N_W)]
+        out = {tag: np.zeros((N_W, N_W), dtype=complex) for _, tag in CHANNELS}
         for tag in out:
-            for i in range(3):
+            for i in range(N_W):
                 out[tag][i, i] = diag[i][tag]
-        for i in range(3):
-            for j in range(i + 1, 3):
+        for i in range(N_W):
+            for j in range(i + 1, N_W):
                 g_re = rates(e[i] + e[j])
                 g_im = rates(e[i] + 1j * e[j])
                 for tag in out:
@@ -124,35 +173,31 @@ class Robust(aud.Benchmark):
 
     @staticmethod
     def worst_rate(Q: np.ndarray) -> tuple:
-        """max over the torus |w_T| = 1 of w^dagger Q w; returns (value, phi_2, phi_3). Grid maximum, then Newton steps
-        with the analytic gradient and Hessian (the grid value is kept if Newton does not improve it)."""
-        tr = float(np.trace(Q).real)
-        q12, q13, q23 = Q[0, 1], Q[0, 2], Q[1, 2]
-
-        def terms(p2, p3):
-            return q12 * np.exp(1j * p2), q13 * np.exp(1j * p3), q23 * np.exp(1j * (p3 - p2))
-
-        ph = _PHASES
-        t12, t13, t23 = terms(_P2, _P3)
-        f = 2.0 * np.real(t12 + t13 + t23)
-        i, j = np.unravel_index(int(np.argmax(f)), f.shape)
-        p2, p3, best = float(ph[i]), float(ph[j]), float(f[i, j])
-        for _ in range(6):
-            a, b, c = terms(p2, p3)
-            g = np.array([-2.0 * (a.imag - c.imag), -2.0 * (b.imag + c.imag)])
-            hss = np.array([[-2.0 * (a.real + c.real), 2.0 * c.real], [2.0 * c.real, -2.0 * (b.real + c.real)]])
-            try:
-                step = np.linalg.solve(hss, -g)
-            except np.linalg.LinAlgError:
-                break
-            if not np.all(np.isfinite(step)) or float(np.max(np.abs(step))) > 0.2:
-                break
-            q2, q3 = p2 + float(step[0]), p3 + float(step[1])
-            val = float(2.0 * np.real(sum(terms(q2, q3))))
-            if val < best:
-                break
-            p2, p3, best = q2, q3, val
-        return tr + best, p2 % (2.0 * math.pi), p3 % (2.0 * math.pi)
+        """max over the torus |w_a| = 1 of w^dagger Q w for a Hermitian n x n form (n = 3 or 4); returns (value, w).
+        Grid maximum, then exact coordinate ascent from the best grid points: with the other phases fixed the optimum of
+        one phase is w_a = c_a / |c_a|, c_a = sum_{b != a} Q_ab w_b, so every update is non-decreasing."""
+        n = Q.shape[0]
+        grid = _GRID_W if n == N_W else _GRID_W[:PHASE_GRID ** 2, [0, 2, 3]]      # n = 3: (1, e^{i a}, e^{i b}) on the same grid
+        vals = np.einsum("ki,ij,kj->k", grid.conj(), Q, grid).real
+        order = np.argsort(vals)[::-1][:N_ASCENT_STARTS]
+        off = Q - np.diag(np.diag(Q))
+        best, best_w = -1.0, None
+        for k in order:
+            w = grid[k].copy()
+            val = float(vals[k])
+            for _ in range(500):
+                for a_ in range(1, n):
+                    c = off[a_] @ w
+                    if abs(c) > 0.0:
+                        w[a_] = c / abs(c)
+                new = float((w.conj() @ Q @ w).real)
+                done = new - val <= 1.0e-15 * abs(new)
+                val = max(val, new)
+                if done:
+                    break
+            if val > best:
+                best, best_w = val, w
+        return best, best_w
 
     def robust_margins(self, v: dict, lam: float) -> np.ndarray:
         """[log10(tau_K^worst / limit), log10(tau_pi^worst / limit), nominal log10(tau_{e pi0} / limit)]."""
@@ -166,8 +211,13 @@ class Robust(aud.Benchmark):
             return np.full(3, -50.0)
         out = []
         for (_, tag), lim in zip(CHANNELS, (pk.SK_TAU_K_MIN_YR, pk.SK_TAU_PI_MIN_YR)):
-            g = self.worst_rate(forms[tag])[0] * lam ** 2
-            out.append(-math.log10(g * lim) if (math.isfinite(g) and g > 0.0) else -50.0)
+            g = self.worst_rate(forms[tag])[0] * lam ** 2      # four-weight worst case
+            if not math.isfinite(g) or g < 0.0:
+                out.append(-50.0)
+            elif g == 0.0:
+                out.append(50.0)
+            else:
+                out.append(-math.log10(g * lim))
         out.append(float(nominal[2]))
         return np.array(out)
 
@@ -237,42 +287,69 @@ def _task(task: tuple):
     if not isinstance(r, dict):
         r = bm.staged_fit(seed, fixed, ties, dcp_spec)      # C42 penalty fit (gate-blind) to restore the Koide constraints
         if not isinstance(r, dict):
-            return None
+            return None, 0
         r = bm.robust_pack(r["v"], dcp_spec, lam)
         if not isinstance(r, dict):
-            return None
-    return bm.robust_polish(r, fixed, ties, dcp_spec, lam)
+            return None, 0
+    return bm.robust_polish(r, fixed, ties, dcp_spec, lam), 1
 
 
 def _cont_task(task: tuple):
     """Continuation in the gate strength: from the largest lam at which the start point is robust-safe up to the target lam
-    in 12 steps, polishing at every step (a failed step keeps the previous point). Returns a robust-safe point at the target
-    lam, or None."""
+    in 12 steps, polishing at every step (a failed step keeps the previous point). Cross-benchmark starts (400 TeV <-> 420 TeV)
+    shift the Koide ratios by ~6.6e-6, so Koide feasibility is first restored locally inside the lam0-safe region. Returns
+    (point_or_None, n_polish_calls)."""
     bname, v, fixed, ties, dcp_spec, lam = task
     bm = _B[bname]
-    mm = bm.robust_margins(v, 1.0)
+    full_v = dict(v)
+    for k_, t_ in fixed.items():
+        full_v[k_] = t_
+    if "c_nu" in ties:
+        full_v["c_nu"] = ties["c_nu"][1] * full_v["c_u"]
+    mm = bm.robust_margins(full_v, 1.0)
+    if not np.all(np.isfinite(mm)) or mm[2] < 0.0:
+        return None, 0
     lam0 = min(lam, 0.999 * 10.0 ** (0.5 * float(min(mm[0], mm[1]))))
-    if not math.isfinite(lam0) or lam0 <= 0.0 or mm[2] < 0.0:
-        return None
-    cur = bm.robust_pack(v, dcp_spec, lam0)
+    if not math.isfinite(lam0) or lam0 <= 0.0:
+        return None, 0
+    n_calls = 0
+    cur = bm.robust_pack(full_v, dcp_spec, lam0)
     if not isinstance(cur, dict):
-        return None
-    for lam_k in np.linspace(lam0, lam, 13)[1:]:
-        start = bm.robust_pack(cur["v"], dcp_spec, float(lam_k))
-        if not isinstance(start, dict):
-            continue
-        nxt = bm.robust_polish(start, fixed, ties, dcp_spec, float(lam_k))
-        if nxt is not None:
-            cur = nxt
-    fin = bm.robust_pack(cur["v"], dcp_spec, lam)
-    if not isinstance(fin, dict):
-        return None
-    return bm.robust_polish(fin, fixed, ties, dcp_spec, lam)
+        n_calls += 1
+        cur = bm.robust_polish({"v": full_v, "rsafe": False}, fixed, ties, dcp_spec, lam0)
+        if not isinstance(cur, dict):
+            return None, n_calls
+    res_fin = None
+    if lam0 >= 0.98 * lam:
+        fin = bm.robust_pack(cur["v"], dcp_spec, lam)
+        if isinstance(fin, dict):
+            n_calls += 1
+            res_fin = bm.robust_polish(fin, fixed, ties, dcp_spec, lam)
+    if res_fin is None:
+        for lam_k in np.linspace(lam0, lam, 13)[1:]:
+            start = bm.robust_pack(cur["v"], dcp_spec, float(lam_k))
+            if not isinstance(start, dict):
+                continue
+            n_calls += 1
+            nxt = bm.robust_polish(start, fixed, ties, dcp_spec, float(lam_k))
+            if nxt is not None:
+                cur = nxt
+        fin = bm.robust_pack(cur["v"], dcp_spec, lam)
+        if not isinstance(fin, dict):
+            return None, n_calls
+        n_calls += 1
+        res_fin = bm.robust_polish(fin, fixed, ties, dcp_spec, lam)
+    return res_fin, n_calls
+
+
+def _cross_task(task: tuple):
+    same_benchmark, inner = task
+    return _task(inner) if same_benchmark else _cont_task(inner)
 
 
 def main() -> None:
     t0 = time.time()
-    out: dict = {"suite": "C42_triplet_robust_proton_gate_StageA_rev1", "NATURE_LEVEL_CLOSURE": False}
+    out: dict = {"suite": "C42_triplet_robust_proton_gate_StageA_rev2", "NATURE_LEVEL_CLOSURE": False}
     kb = pk.koide_brannen_pole_and_msbar_ratios()
     with open(P30_DATA / "parameter_reduction_pgm_koide_audit.json", encoding="utf-8") as fh:
         parent = json.load(fh)["pillar1_and_pillar2_pgm_koide_closure"]
@@ -319,45 +396,59 @@ def main() -> None:
 
     # ------------------------------------------------------------------ Gates 2 and 3 on the quadratic form
     rng = np.random.default_rng(20261202)
-    worst_err, n_forms, min_eig = 0.0, 0, float("inf")
+    worst_err, n_forms, min_eig, split_err, brute_gap = 0.0, 0, float("inf"), 0.0, 0.0
     scan_ok = True
+    bf_ph = np.linspace(0.0, 2.0 * math.pi, 50, endpoint=False) + 0.0123       # brute-force grid, not aligned with the search grid
+    bf_w = np.concatenate([np.ones((50 ** 3, 1), dtype=complex),
+                           np.exp(1j * np.stack(np.meshgrid(bf_ph, bf_ph, bf_ph, indexing="ij"), axis=-1).reshape(-1, 3))], axis=1)
     for dname, (bname, spec, rep) in datasets.items():
         bm = B[bname]
         for m in MODELS:
             v = {k: float(rep[m]["sk_safe_best"]["v"][k]) for k in NAMES}
             p = bm.evaluate(v)["params"]
             forms = bm.rate_forms(p)
+            rates = bm.split_rates(p)
             for (key, tag), lim in zip(CHANNELS, (pk.SK_TAU_K_MIN_YR, pk.SK_TAU_PI_MIN_YR)):
                 Q = forms[tag]
                 assert np.max(np.abs(Q - Q.conj().T)) == 0.0
                 ev_q = np.linalg.eigvalsh(Q)
                 min_eig = min(min_eig, float(ev_q[0] / ev_q[-1]))
                 assert ev_q[0] >= -1.0e-9 * ev_q[-1], (dname, m, tag)                     # positive semidefinite
-                gw, _, _ = bm.worst_rate(Q)
-                for _ in range(12):                                                       # exact quadratic form
-                    w = rng.normal(size=3) + 1j * rng.normal(size=3)
-                    direct = 1.0 / float(bm.d5_weighted(p, w[0], w[1], w[2])[key])
-                    worst_err = max(worst_err, abs(float((w.conj() @ Q @ w).real) / direct - 1.0))
-                    ph = np.exp(1j * rng.uniform(0.0, 2.0 * math.pi, size=3))
+                gw, w_star = bm.worst_rate(Q)
+                assert abs(rates(w_star)[tag] / gw - 1.0) < 1.0e-9                        # direct rate at the returned phases
+                bf = float(np.max(np.einsum("ki,ij,kj->k", bf_w.conj(), Q, bf_w).real))
+                brute_gap = max(brute_gap, bf / gw - 1.0)
+                assert bf <= gw * (1.0 + 1.0e-9), (dname, m, tag, bf, gw)                 # never below the brute-force grid
+                for _ in range(12):
+                    w3 = rng.normal(size=3) + 1j * rng.normal(size=3)                     # four-weight routine = audited routine
+                    direct3 = 1.0 / float(bm.d5_weighted(p, w3[0], w3[1], w3[2])[key])
+                    split_err = max(split_err, abs(rates(LOCK @ w3)[tag] / direct3 - 1.0))
+                    w = rng.normal(size=N_W) + 1j * rng.normal(size=N_W)                  # exact quadratic form
+                    worst_err = max(worst_err, abs(float((w.conj() @ Q @ w).real) / rates(w)[tag] - 1.0))
+                    ph = np.exp(1j * rng.uniform(0.0, 2.0 * math.pi, size=N_W))
                     assert float((ph.conj() @ Q @ ph).real) <= gw * (1.0 + 1.0e-9)        # worst case bounds the torus
-                w1 = np.array([1.0, 1.0, 1.0])
+                w1 = np.ones(N_W)
                 g1 = 1.0 / float(bm.d5_weighted(p, 1.0, 1.0, 1.0)[key])
                 e_ph = np.exp(0.83j)
-                assert abs(1.0 / float(bm.d5_weighted(p, e_ph, e_ph, e_ph)[key]) / g1 - 1.0) < 1.0e-10   # overall phase
-                assert abs(1.0 / float(bm.d5_weighted(p, 2.0, 2.0, 2.0)[key]) / (4.0 * g1) - 1.0) < 1.0e-10   # lam^2 scaling
-                assert float((w1 @ Q @ w1).real) <= gw * (1.0 + 1.0e-12)                  # robust => nominal
+                assert abs(rates(e_ph * w1)[tag] / g1 - 1.0) < 1.0e-10                    # overall phase
+                assert abs(rates(2.0 * w1)[tag] / (4.0 * g1) - 1.0) < 1.0e-10             # lam^2 scaling
+                g_lock = bm.worst_rate(LOCK.T @ Q @ LOCK)[0]                              # revision-1 gate (wL126 = wR126)
+                assert float((w1 @ Q @ w1).real) <= g_lock * (1.0 + 1.0e-12) and g_lock <= gw * (1.0 + 1.0e-9)   # robust => locked => nominal
                 if tag == "K":                                                             # bounds the audit's real scan, |x| <= 1
                     scan = rep[m]["sk_safe_best"]["proton_decay_triplet_robustness"]["tau_K_over_SK_vs_126_to_10_weight_x"]
                     for lab, ratio in scan.items():
                         if abs(float(lab[2:])) <= 1.0:
-                            scan_ok = scan_ok and (1.0 / (gw * lim) <= ratio * (1.0 + 2.0e-3) + 1.0e-3)
+                            scan_ok = scan_ok and (1.0 / (g_lock * lim) <= ratio * (1.0 + 2.0e-3) + 1.0e-3)
                 n_forms += 1
-    assert worst_err < 1.0e-9, worst_err
+    assert worst_err < 1.0e-9 and split_err < 1.0e-9, (worst_err, split_err)
     assert scan_ok
     out["gate2_gate3_quadratic_form"] = {
         "n_forms_checked": n_forms, "max_relative_error_of_quadratic_form_on_random_complex_weights": worst_err,
+        "max_relative_error_four_weight_routine_vs_audited_three_weight_routine": split_err,
+        "max_excess_of_brute_force_50cubed_phase_grid_over_worst_rate": brute_gap,
         "min_eigenvalue_over_max": min_eig, "hermitian_positive_semidefinite": True, "overall_phase_invariance": True,
-        "lambda_squared_scaling": True, "worst_case_bounds_random_torus_points_and_the_c42_real_scan_for_abs_x_le_1": True}
+        "lambda_squared_scaling": True, "four_weight_worst_ge_locked_worst_ge_nominal": True,
+        "worst_case_bounds_random_torus_points_and_the_c42_real_scan_for_abs_x_le_1": True}
 
     # ------------------------------------------------------------------ status of the C42 points under the robust gate
     status = {}
@@ -373,13 +464,15 @@ def main() -> None:
                 "chi2_nominal_gate": g["chi2"],
                 "tau_K_over_SK_nominal": g["proton_decay_nominal"]["tau_K_over_SK_limit"],
                 "tau_K_over_SK_worst_case_lam1": round(10.0 ** mm[0], 4),
+                "tau_K_over_SK_worst_case_lam1_locked_L_R_126_rev1": round(1.0 / (bm.worst_rate(LOCK.T @ forms["K"] @ LOCK)[0] * pk.SK_TAU_K_MIN_YR), 4),
                 "tau_pi_over_SK_worst_case_lam1": round(10.0 ** mm[1], 3),
-                "tau_K_over_SK_single_triplet_10_126_120": [float("%.4g" % (1.0 / (forms["K"][i, i].real * pk.SK_TAU_K_MIN_YR))) for i in range(3)],
+                "tau_K_over_SK_single_weight_10_L126_R126_120": [float("%.4g" % (1.0 / (forms["K"][i, i].real * pk.SK_TAU_K_MIN_YR))) if forms["K"][i, i].real > 0.0 else None
+                                                                  for i in range(N_W)],
                 "robust_safe_lam1": bool(np.all(mm >= 0.0)),
-                "lightest_tolerated_triplet_mass_over_MU": round(10.0 ** (-0.5 * min(mm[0], mm[1])), 4)}
+                "lam_max_tolerated": round(10.0 ** (0.5 * min(mm[0], mm[1])), 4)}
     out["c42_points_under_robust_gate"] = {
-        "_note": "lightest_tolerated_triplet_mass_over_MU = 1 / lam_max: the point stays safe for all unmixed triplets heavier than this "
-                 "fraction of M_U, with arbitrary phases (K and pi channels)", **status}
+        "_note": "lam_max_tolerated: the point stays safe for all effective weights (w10, wL126, wR126, w120) of modulus <= lam_max, "
+                 "arbitrary phases (K and pi channels); for one triplet per structure this is M_T >= M_U / lam_max", **status}
 
     # ------------------------------------------------------------------ robust re-fit
     with open(P30_DATA / "120H_up_bidoublet_tie_reduction_seed_archive.json", encoding="utf-8") as fh:
@@ -393,9 +486,25 @@ def main() -> None:
     def key_of(v: dict) -> tuple:
         return tuple(round(float(v[n]), 12) for n in NAMES)
 
+    def nest_dataset(bm: Robust, best: dict, info: dict, spec, lam: float) -> int:
+        calls = 0
+        for _ in range(2):
+            for sup, atoms_sup in MODELS.items():
+                if sup not in info:
+                    continue
+                fx, ti = built[sup]
+                for sub, atoms_sub in MODELS.items():
+                    if sub in best and aud.includes(atoms_sub, atoms_sup):
+                        calls += 1
+                        cand = bm.robust_polish(best[sub], fx, ti, spec, lam)
+                        if cand is not None and (sup not in best or cand["tot"] < best[sup]["tot"]):
+                            best[sup] = cand
+        return calls
+
     with ProcessPoolExecutor(max_workers=n_workers, initializer=_init, initargs=(bench_data,)) as ex:
         for lam in LAMBDAS:
             results[f"lam={lam:g}"] = {}
+            stage: dict = {}
             for dname, (bname, spec, rep) in datasets.items():
                 bm = B[bname]
                 best: dict = {}
@@ -415,7 +524,7 @@ def main() -> None:
                     base, seen = [], set()
                     for d2 in datasets.values():                  # reported points of the model and of its sub-models
                         for m2, atoms2 in MODELS.items():
-                            if aud.includes(atoms2, atoms):
+                            if atoms2 == atoms or aud.includes(atoms2, atoms):
                                 for key in ("sk_safe_best", "flavour_only_best"):
                                     base.append({k: float(d2[2][m2][key]["v"][k]) for k in NAMES})
                     base += [{k: float(e["v"][k]) for k in NAMES} for e in archive.get(m, [])]
@@ -441,10 +550,14 @@ def main() -> None:
                         ranked.append((bm.total(ev_, spec) + 10.0 * viol, full_v))
                     ranked.sort(key=lambda z_: z_[0])
                     seeds = [v_ for _, v_ in ranked[:N_POLISH_SEEDS]]
-                    pol = [r for r in ex.map(_task, [(bname, sd, fx, ti, spec, lam) for sd in seeds], chunksize=1) if r is not None]
+                    out_pol1 = list(ex.map(_task, [(bname, sd, fx, ti, spec, lam) for sd in seeds], chunksize=1))
+                    n_pol += sum(nc for _, nc in out_pol1)
+                    pol = [r for r, _ in out_pol1 if r is not None]
                     lead = sorted(pol, key=lambda z_: z_["tot"])[:4]     # second round: perturbations of the leaders
                     seeds2 = [{n: r["v"][n] * math.exp(rng.normal(0.0, sig)) for n in NAMES} for r in lead for sig in (0.02, 0.05, 0.15)]
-                    pol += [r for r in ex.map(_task, [(bname, sd, fx, ti, spec, lam) for sd in seeds2], chunksize=1) if r is not None]
+                    out_pol2 = list(ex.map(_task, [(bname, sd, fx, ti, spec, lam) for sd in seeds2], chunksize=1))
+                    n_pol += sum(nc for _, nc in out_pol2)
+                    pol += [r for r, _ in out_pol2 if r is not None]
                     # continuation in lam from the reported C42 gated points of the model (all data sets), from the best
                     # point so far, and from the robust optimum of the previous lam
                     starts = [{k: float(d2[2][m]["sk_safe_best"]["v"][k]) for k in NAMES} for d2 in datasets.values()]
@@ -452,22 +565,62 @@ def main() -> None:
                         starts.append(min(pol, key=lambda z_: z_["tot"])["v"])
                     if (dname, m) in prev_best:
                         starts.append(prev_best[(dname, m)])
-                    cont = [r for r in ex.map(_cont_task, [(bname, sd, fx, ti, spec, lam) for sd in starts], chunksize=1) if r is not None]
+                    out_cont = list(ex.map(_cont_task, [(bname, sd, fx, ti, spec, lam) for sd in starts], chunksize=1))
+                    n_pol += sum(nc for _, nc in out_cont)
+                    cont = [r for r, _ in out_cont if r is not None]
                     info[m]["chi2_best_from_seed_polish"] = round(min(z_["tot"] for z_ in pol), 4) if pol else None
                     info[m]["chi2_best_from_lam_continuation"] = round(min(z_["tot"] for z_ in cont), 4) if cont else None
                     pol += cont
-                    n_pol += len(seeds) + len(seeds2) + 13 * len(starts)
                     info[m].update({"n_seeds": len(seeds) + len(seeds2), "n_continuations": len(starts), "n_robust_safe_polished": len(pol)})
                     if pol:
                         best[m] = min(pol, key=lambda z_: z_["tot"])
-                for _ in range(2):                                # nesting: a sub-model optimum is feasible in every model containing it
-                    for sup, atoms_sup in MODELS.items():
-                        fx, ti = built[sup]
-                        for sub, atoms_sub in MODELS.items():
-                            if sub != sup and sub in best and aud.includes(atoms_sub, atoms_sup) and (sup not in best or best[sub]["tot"] < best[sup]["tot"] - 1.0e-9):
-                                cand = bm.robust_polish(best[sub], fx, ti, spec, lam)
-                                if cand is not None and (sup not in best or cand["tot"] < best[sup]["tot"]):
-                                    best[sup] = cand
+                n_pol += nest_dataset(bm, best, info, spec, lam)
+                stage[dname] = (best, info)
+            # cross-seeding: every optimum of the model itself and of its sub-models (any data set), plus its lepton-CP
+            # mirror, is a start for every model containing it (any data set); same benchmark -> direct robust polish,
+            # other benchmark -> Koide-restoring continuation in lam, followed by per-data-set nesting.
+            seen_cross: set = set()
+            for rnd in range(3):
+                jobs = []
+                for dname, (bname, spec, rep) in datasets.items():
+                    best, info = stage[dname]
+                    for m in info:
+                        if info[m]["c42_nominal_point_is_robust_safe"]:
+                            continue                               # already the robust optimum (robust => nominal)
+                        fx, ti = built[m]
+                        for d2, (b2name, _, _) in datasets.items():
+                            for m2, pt2 in stage[d2][0].items():
+                                if (d2, m2) != (dname, m) and (m2 == m or aud.includes(MODELS[m2], MODELS[m])):
+                                    v0 = dict(pt2["v"])
+                                    mv, _ = aud.mirror_point(v0, fx, ti)
+                                    for w in (v0, mv):
+                                        if w is None:
+                                            continue
+                                        sig_key = (dname, m, b2name == bname, key_of(w))
+                                        if sig_key not in seen_cross:
+                                            seen_cross.add(sig_key)
+                                            jobs.append((dname, m, b2name == bname, (bname, dict(w), fx, ti, spec, lam)))
+                if not jobs:
+                    break
+                print(f"[{time.strftime('%H:%M:%S')}] lam={lam:g} cross-seeding round {rnd + 1}: {len(jobs)} starts", file=sys.stderr, flush=True)
+                got = list(ex.map(_cross_task, [(j[2], j[3]) for j in jobs], chunksize=1))
+                n_pol += sum(nc for _, nc in got)
+                improved = False
+                for (dname, m, _, _), (r, _) in zip(jobs, got):
+                    best, info = stage[dname]
+                    if r is not None and (m not in best or r["tot"] < best[m]["tot"] - 1.0e-6):
+                        if m in best:
+                            info[m]["chi2_before_cross_seeding"] = info[m].get("chi2_before_cross_seeding", round(best[m]["tot"], 4))
+                        best[m] = r
+                        improved = True
+                for dname, (bname, spec, rep) in datasets.items():
+                    best, info = stage[dname]
+                    n_pol += nest_dataset(B[bname], best, info, spec, lam)
+                if not improved:
+                    break
+            for dname, (bname, spec, rep) in datasets.items():
+                bm = B[bname]
+                best, info = stage[dname]
                 for m_, b_ in best.items():
                     prev_best[(dname, m_)] = dict(b_["v"])
                 res_d = {}
@@ -482,6 +635,7 @@ def main() -> None:
                             sp_ = aud.ATOMS[a_]
                             assert (bst["v"][sp_[1]] == sp_[2]) if sp_[0] == "fix" else (bst["v"]["c_nu"] == sp_[1] * bst["v"]["c_u"])
                         nominal = rep[m]["sk_safe_best"]["chi2"]
+                        assert bst["tot"] >= nominal - 1.0e-3, (lam, dname, m, bst["tot"], nominal)   # Gate 3: robust => nominal
                         ev = bm.evaluate(bst["v"])
                         n_par = 14 - len(atoms)
                         dof = N_OBS + (1 if spec else 0) - n_par
@@ -489,6 +643,7 @@ def main() -> None:
                             "chi2_robust_gate": round(bst["tot"], 4), "chi2_nominal_gate_c42": nominal,
                             "cost_of_robustness_delta_chi2": round(bst["tot"] - nominal, 4),
                             "robust_below_nominal_minimum_of_c42": bool(bst["tot"] < nominal - 1.0e-3),
+                            "delta_CP_pull": (round(aud.dcp_pull(bst["dcp"], spec), 3) if spec else None),
                             "n_params": n_par, "dof": dof,
                             "p_gof_conservative_dof_minus_2": round(float(chi2_dist.sf(bst["tot"], max(dof - 2, 1))), 4),
                             "max_abs_pull_18": round(ev["max_abs_pull"], 3),
@@ -508,10 +663,15 @@ def main() -> None:
                     if m == "FREE" or "chi2_robust_gate" not in e or f is None:
                         continue
                     dk = len(atoms)
-                    e["delta_chi2_vs_FREE_robust"] = round(e["chi2_robust_gate"] - f, 4)
-                    e["wilks_p_vs_FREE_robust"] = round(float(chi2_dist.sf(max(e["chi2_robust_gate"] - f, 0.0), dk)), 4)
-                    e["wilks_p_worst_case_chi2_FREE_0"] = round(float(chi2_dist.sf(e["chi2_robust_gate"], dk)), 4)
-                    e["not_rejected_at_5pct"] = bool(e["wilks_p_worst_case_chi2_FREE_0"] >= 0.05 and e["p_gof_conservative_dof_minus_2"] >= 0.05)
+                    pull = aud.dcp_pull(best[m]["dcp"], spec) if spec else None
+                    p_gof = float(chi2_dist.sf(best[m]["tot"], max(e["dof"] - 2, 1)))
+                    ts = aud.tier_state(best[m]["tot"], best["FREE"]["tot"], dk, p_gof, 0.0, pull)   # unrounded; pack() already enforces PERT_CAP
+                    e["delta_chi2_vs_FREE_robust"] = ts["delta_chi2"]
+                    e["wilks_p_indicative_vs_FREE_robust"] = ts["p_value_wilks_indicative"]
+                    e["wilks_p_worst_case_chi2_FREE_0"] = ts["p_value_wilks_worst_case_FREE_chi2_zero"]
+                    # NOT_REJECTED is constructive (a robust-safe point was found); a rejection would need the true minimum,
+                    # and the minima here are upper bounds of a stiff search, so it is reported as "no acceptable point found"
+                    e["state"] = "NO_ACCEPTABLE_POINT_FOUND_BY_SEARCH" if ts["state"] == "REJECTED_BY_SEARCH" else ts["state"]
                 results[f"lam={lam:g}"][dname] = res_d
     out["robust_refit"] = results
 
@@ -532,20 +692,24 @@ def main() -> None:
     z = "c_nu=0 & c_u=0"
     verdict = {}
     for lam_key, per in results.items():
-        ok = all(per[d][z].get("not_rejected_at_5pct", False) for d in per)
+        states = {d: per[d][z].get("state", "NO_ROBUST_POINT_FOUND") for d in per}
+        overall = ("NOT_REJECTED" if all(x == "NOT_REJECTED" for x in states.values())
+                   else ("NO_ACCEPTABLE_POINT_FOUND_BY_SEARCH" if any(x.startswith("NO_") for x in states.values()) else "INCONCLUSIVE"))
         verdict[lam_key] = {
-            "c_u=c_nu=0_not_rejected_on_all_four_data_sets": bool(ok),
+            "c_u=c_nu=0_state_per_data_set": states, "c_u=c_nu=0_overall": overall,
             "chi2_robust": {d: per[d][z].get("chi2_robust_gate") for d in per},
             "cost_delta_chi2": {d: per[d][z].get("cost_of_robustness_delta_chi2") for d in per},
             "wilks_p_worst_case": {d: per[d][z].get("wilks_p_worst_case_chi2_FREE_0") for d in per},
-            "any_robust_value_below_the_c42_nominal_minimum": bool(any(per[d].get(m, {}).get("robust_below_nominal_minimum_of_c42", False)
-                                                                       for d in per for m in MODELS))}
+            "wilks_p_indicative": {d: per[d][z].get("wilks_p_indicative_vs_FREE_robust") for d in per}}
     out["verdict"] = {
         "per_lambda": verdict,
         "tier": "CONDITIONAL",
-        "statement": "under the robust gate (unmixed colour triplets at or above M_U / lam, arbitrary phases and decoupling) the restriction "
-                     "c_u = c_nu = 0 is judged per lambda above; all minima are search upper bounds",
-        "not_covered": "triplet mixing (off-diagonal M_T^{-1}, cross terms between different Yukawa matrices), sfermion-spectrum and "
+        "statement": "under the robust gate (four effective triplet weights w10, wL126, wR126, w120 of modulus <= lam, arbitrary phases) "
+                     "the restriction c_u = c_nu = 0 is judged per lambda above; NOT_REJECTED is constructive, "
+                     "NO_ACCEPTABLE_POINT_FOUND_BY_SEARCH is not a rejection (all minima are search upper bounds); worst-case "
+                     "p-values near 0.05 are borderline; at lam = 1 the 18-observable points keep only a factor 1.01-1.11 in tau_K",
+        "not_covered": "triplet mixing (off-diagonal M_T^{-1}, cross terms between different Yukawa matrices), a possible LLLL part of "
+                       "120_H from SU(2)_L-triplet colour triplets (not in the parent routine, unverified), sfermion-spectrum and "
                        "hadronic uncertainties; these remain OPEN, so this is not a PROVEN statement about proton-decay safety",
         "ledger": "unchanged (28 -> 19); c_u = c_nu = 0 stays not booked",
         "NATURE_LEVEL_CLOSURE": False}
@@ -559,20 +723,20 @@ def main() -> None:
     print("=" * 110)
     print("C42 triplet-robust proton-decay gate - Stage A")
     print("=" * 110)
-    print(f"  quadratic form: {n_forms} forms, max rel. error {worst_err:.1e}")
+    print(f"  quadratic form: {n_forms} forms, max rel. error {worst_err:.1e}; four-weight vs audited routine {split_err:.1e}; brute-force excess {brute_gap:.1e}")
     for dname in datasets:
         print(f"  [{dname}] C42 points under the robust gate (lam = 1):")
         for m in MODELS:
             s_ = status[dname][m]
-            print(f"     {m:18s} chi2={s_['chi2_nominal_gate']:8.4f} tauK/SK nominal={s_['tau_K_over_SK_nominal']:9.3f} worst={s_['tau_K_over_SK_worst_case_lam1']:8.4f} safe={s_['robust_safe_lam1']}")
+            print(f"     {m:18s} chi2={s_['chi2_nominal_gate']:8.4f} tauK/SK nominal={s_['tau_K_over_SK_nominal']:9.3f} worst={s_['tau_K_over_SK_worst_case_lam1']:8.4f} (locked {s_['tau_K_over_SK_worst_case_lam1_locked_L_R_126_rev1']:7.4f}) safe={s_['robust_safe_lam1']}")
     for lam_key, per in results.items():
         for dname, res_d in per.items():
             print(f"  [{lam_key}] [{dname}]")
             for m in res_d:
                 e = res_d[m]
                 print(f"     {m:18s} robust chi2={e.get('chi2_robust_gate')} (nominal {e.get('chi2_nominal_gate_c42')}, cost {e.get('cost_of_robustness_delta_chi2')}) "
-                      f"p_wc={e.get('wilks_p_worst_case_chi2_FREE_0')} not_rejected={e.get('not_rejected_at_5pct')}")
-    print("  Verdict:", json.dumps(verdict)[:900])
+                      f"p_wc={e.get('wilks_p_worst_case_chi2_FREE_0')} p_ind={e.get('wilks_p_indicative_vs_FREE_robust')} state={e.get('state')}")
+    print("  Verdict:", json.dumps({k: (x["c_u=c_nu=0_overall"], x["c_u=c_nu=0_state_per_data_set"]) for k, x in verdict.items()}))
     print(f"  runtime {out['runtime_s']} s; JSON: c42_triplet_robust_proton_gate_audit.json")
 
 
