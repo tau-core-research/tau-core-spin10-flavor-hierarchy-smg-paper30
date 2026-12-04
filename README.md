@@ -1,9 +1,9 @@
 # Tau Core Paper 30 (`v2.3.0`)
 
-**Four-Simplex $\mathrm{Spin}(10)$ Particle Genesis, 19-Parameter Parity--Hermitian & Koide Flavor Closure, Dimension-5 & Dimension-6 Proton Decay, Single-Step Four-Class Split-SUSY Uniqueness (`C43-B`), and 24-Cell Chiral Lattice Symmetric Mass Generation**
+**Four-Simplex $\mathrm{Spin}(10)$ Particle Genesis, 19-Parameter Parity--Hermitian & Koide Flavor Closure, Dimension-5 & Dimension-6 Proton Decay, Single-Step Four-Benchmark Split-SUSY Comparison (`C43-B`, `CONDITIONAL`), and 24-Cell Chiral Lattice Symmetric Mass Generation**
 
 - **Author:** Jozsef Olcsak (ORCID: [0009-0003-7311-6522](https://orcid.org/0009-0003-7311-6522))
-- **Date:** 2 December 2026 (`v2.3.0`, adding Pillar 3J [`C43-B`]: exhaustive 2-loop RGE + exact HMY `1993` $d=5$ + BGSS `2014` $m_h$ four-class exclusion of Non-SUSY SM [`-76.9 sigma`], Unsplit TeV-MSSM [$Z\in S_4(\mathbf{1}_-)$ $m_h\le 122.73\;\mathrm{GeV}$; $Z\in\mathbf{1}_+$ maximal $X_t$ $\tau_K\le 1.19\times 10^{26}\;\mathrm{yr}$], and Unsplit High-Scale SUSY [`-7.3` to `-20.2 sigma`] in single-step $\mathrm{Spin}(10)$, leaving Split-SUSY [`PGM-Spin10-DX` $\delta_X=+0.042, m_{3/2}=420\;\mathrm{TeV}$] as the unique surviving class on top of `v2.2.0` [`C42`], `v2.1.0` [`C37`], `v2.0.0` [`C36`], `v1.9.0` [`C16+C19/D3`], and `v1.8.0` Module H).
+- **Date:** 2 December 2026 (`v2.3.0`, adding Pillar 3J [`C43-B`]: 2-loop RGE + exact HMY `1993` $d=5$ + BGSS `2014` $m_h$ four-benchmark comparison disfavouring Non-SUSY SM [`-76.9 sigma`], Unsplit TeV-MSSM [$Z\in S_4(\mathbf{1}_-)$ $m_h\le 122.73\;\mathrm{GeV}$; $Z\in\mathbf{1}_+$ maximal $X_t$ $\tau_K\le 1.19\times 10^{26}\;\mathrm{yr}$], and Unsplit High-Scale SUSY [`-7.3` to `-20.2 sigma`] in single-step $\mathrm{Spin}(10)$, leaving Split-SUSY [`PGM-Spin10-DX` $\delta_X=+0.042, m_{3/2}=420\;\mathrm{TeV}$] as a viable but not unique class [re-audited 2026-12-04: `CONDITIONAL`, Class IV $d=5$ survival `OPEN`] on top of `v2.2.0` [`C42`], `v2.1.0` [`C37`], `v2.0.0` [`C36`], `v1.9.0` [`C16+C19/D3`], and `v1.8.0` Module H).
 - **Manuscripts:**
   - English: `Tau_Core_Paper_30_Spin10_Flavor_Hierarchy_SMG_EN.pdf` (`_EN.tex`)
   - Hungarian: `Tau_Core_Paper_30_Spin10_Flavor_Hierarchy_SMG_HU.pdf` (`_HU.tex`)

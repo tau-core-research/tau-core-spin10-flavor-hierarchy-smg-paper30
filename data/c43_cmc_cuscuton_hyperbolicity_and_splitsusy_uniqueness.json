@@ -1,7 +1,6 @@
 {
   "claim_id": "C43",
-  "title": "CMC + Extended-Cuscuton (K_psi = -6) Principal-Symbol Hyperbolicity Closure & Single-Step Spin(10) Split-SUSY Uniqueness",
-  "elapsed_seconds": 63.387,
+  "title": "CMC + Extended-Cuscuton tuned point (K_psi = -6) & Single-Step Spin(10) Four-Benchmark Split-SUSY Comparison (tiers downgraded by the 2026-12-04 re-audit)",
   "gate1_external_benchmarks": {
     "gate1a_foster_jacobson_omw_ppn_cT": "PASS (4D-derived FJ Eqs. 65-66 exact; c_T^2 == 1, alpha_1^PPN == alpha_2^PPN == 0 for all c_2)",
     "gate1b_afshordi_iyonaga_takahashi_kobayashi_cuscuton": "PASS (ADM sqrt(-g)sqrt(-g^00)==sqrt(gamma) exact; coupled 2x2 det K_scalar == 0 -> degree(omega) == 2, exact Jeans omega^2 = c_s^2 k^2 - 4*pi*G_eff*rho)",
@@ -17,14 +16,14 @@
   },
   "gate2_partA_hyperbolicity_closure": {
     "c43_a1_universal_rolle_hadamard_nogo": {
-      "status": "PROVEN NO-GO",
+      "status": "NO-GO PROVEN for the tested quadratic single-scalar action family on a flat background; universality CONDITIONAL (re-audit 2026-12-04)",
       "formula": "c_S^2(theta) = 1 / [(mu_eff(theta) - 1) * K_spin0(k)] for ALL c_grad",
       "s_crit_coca": 1.44714,
       "max_g_ph_over_a0": 0.571565,
       "min_lambda_parallel": 0.941192
     },
     "c43_a2_cmc_extended_cuscuton_closure": {
-      "status": "PROVEN (principal symbol across all s_N in (0, inf); global nonlinear 3+1 Cauchy OPEN)",
+      "status": "CONDITIONAL (re-audit 2026-12-04: tuned point K_psi = -6 where the spin-0 omega^2 coefficient cancels; constraint-type, not hyperbolic, scalar sector; K_psi != -6 unstable on one side of s_crit; lower-order terms and global nonlinear 3+1 Cauchy OPEN)",
       "exact_cuscuton_parameter": "K_psi == -6 (zero free parameters) + CMC leaf constraint +V_theta^rho h_{u,rho}^nu nabla_nu(theta_u)",
       "diffeomorphism_null_vectors_9x9": 2,
       "c_T_sq": 1,
@@ -58,7 +57,7 @@
         "super_k_epi0_lower_bound_yr": 2.4e+34
       },
       "class_II_unsplit_tev_mssm": {
-        "status": "PROVEN NO-GO",
+        "status": "CONDITIONAL (re-audit 2026-12-04: degenerate benchmark spectra only; m_h <= 122.73 GeV is not a strict cap; the d=5 value is a rescaling)",
         "3sigma_tot_unification_window_GeV": [
           1447.8,
           3373.3,
@@ -72,7 +71,7 @@
         "super_k_lower_bound_yr": 5.9e+33
       },
       "class_III_unsplit_highscale_susy": {
-        "status": "PROVEN NO-GO",
+        "status": "CONDITIONAL (re-audit 2026-12-04: Delta_GUT = 0, exact degeneracy, no theory error in sigma_tot)",
         "25TeV_sin2_thetaW_sigma_tot": [
           0.22958,
           -7.3
@@ -87,7 +86,7 @@
         ]
       },
       "class_IV_split_susy_pgm_spin10_dx": {
-        "status": "UNIQUE SURVIVOR (CONDITIONAL on 4D N=1 SUGRA)",
+        "status": "VIABLE, NOT UNIQUE (CONDITIONAL on 4D N=1 SUGRA; re-audit 2026-12-04: other Split-type spectra pass the same criteria, see re_audit_2026_12_04; tau_K is a rescaling of C37 with a 3-24% margin, below the hadronic-matrix-element uncertainty: OPEN)",
         "m32_GeV": 420000.0,
         "delta_X_spin10_Dterm": 0.042,
         "universal_delta_X_zero_ewsb_open_at_2loop_yt": false,
@@ -120,6 +119,23 @@
     },
     "zero_hardcoded_user_paths": true,
     "NATURE_LEVEL_CLOSURE": false
+  },
+  "re_audit_2026_12_04": {
+    "counter_example_non_PGM_split_spectrum": {
+      "M2_GeV": 2000.0,
+      "mu_GeV": 10000.0,
+      "M3_GeV": 6000.0,
+      "M_sq_GeV": 500000.0,
+      "tanb": 2.31,
+      "sin2_thetaW_sigma_vs_PDG_tot": 0.06,
+      "mh_2loop_GeV": 125.23
+    },
+    "tiers": {
+      "C43-A1": "NO-GO PROVEN only for the tested quadratic single-scalar action family on a flat background; universality CONDITIONAL",
+      "C43-A2": "CONDITIONAL: at the tuned point K_psi = -6 the spin-0 omega^2 coefficient cancels (K_spin0 = 3 + K_psi/2 = 0), i.e. a constraint-type, not hyperbolic, scalar sector; for K_psi != -6 the determinant term -2 (K_psi + 6) k^2 (mu_b - 1) omega^2 changes sign with mu_b - 1, so one side of s_crit is unstable; lower-order (inhomogeneous) terms and global nonlinear 3+1 Cauchy evolution OPEN",
+      "C43-B": "CONDITIONAL four-benchmark comparison, not a uniqueness theorem; Class IV d=5 survival OPEN"
+    },
+    "earlier_round3_pass_label": "WITHDRAWN"
   },
   "NATURE_LEVEL_CLOSURE": false
 }

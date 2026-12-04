@@ -1302,14 +1302,14 @@ def run_gate2_hyperbolicity_closure(ppn: Dict[str, Any]) -> Dict[str, Any]:
 
     return {
         "c43_a1_universal_rolle_hadamard_nogo": {
-            "status": "PROVEN NO-GO",
+            "status": "NO-GO PROVEN for the tested quadratic single-scalar action family on a flat background; universality CONDITIONAL (re-audit 2026-12-04)",
             "formula": "c_S^2(theta) = 1 / [(mu_eff(theta) - 1) * K_spin0(k)] for ALL c_grad",
             "s_crit_coca": round(s_crit, 6),
             "max_g_ph_over_a0": round(max_g_ph, 6),
             "min_lambda_parallel": round(min_lam_par, 6),
         },
         "c43_a2_cmc_extended_cuscuton_closure": {
-            "status": "PROVEN (principal symbol across all s_N in (0, inf); global nonlinear 3+1 Cauchy OPEN)",
+            "status": "CONDITIONAL (re-audit 2026-12-04: tuned point K_psi = -6 where the spin-0 omega^2 coefficient cancels; constraint-type, not hyperbolic, scalar sector; K_psi != -6 unstable on one side of s_crit; lower-order terms and global nonlinear 3+1 Cauchy OPEN)",
             "exact_cuscuton_parameter": "K_psi == -6 (zero free parameters) + CMC leaf constraint +V_theta^rho h_{u,rho}^nu nabla_nu(theta_u)",
             "diffeomorphism_null_vectors_9x9": len(nulls_9),
             "c_T_sq": 1,
@@ -1540,7 +1540,7 @@ def run_gate2_splitsusy_uniqueness() -> Dict[str, Any]:
                 "super_k_epi0_lower_bound_yr": SK_TAU_EPI0_MIN_YR,
             },
             "class_II_unsplit_tev_mssm": {
-                "status": "PROVEN NO-GO",
+                "status": "CONDITIONAL (re-audit 2026-12-04: degenerate benchmark spectra only; m_h <= 122.73 GeV is not a strict cap; the d=5 value is a rescaling)",
                 "3sigma_tot_unification_window_GeV": [round(ms_low, 1), round(ms_cen, 1), round(ms_high, 1)],
                 "branch_a_Z_in_1minus": (
                     f"Tree-level M_{{1/2}} ~ M_S forbidden by S_4(1_-), AND degenerate X_t(M_S)=0 caps m_h <= {mh_class2_max_xt0:.2f} GeV < 125.25 GeV"
@@ -1552,13 +1552,13 @@ def run_gate2_splitsusy_uniqueness() -> Dict[str, Any]:
                 "super_k_lower_bound_yr": SK_TAU_K_MIN_YR,
             },
             "class_III_unsplit_highscale_susy": {
-                "status": "PROVEN NO-GO",
+                "status": "CONDITIONAL (re-audit 2026-12-04: Delta_GUT = 0, exact degeneracy, no theory error in sigma_tot)",
                 "25TeV_sin2_thetaW_sigma_tot": [round(class3_25tev["sin2_thetaW_MZ_MS"], 5), round(class3_25tev["sigma_vs_PDG_tot"], 1)],
                 "100TeV_sin2_thetaW_sigma_tot": [round(class3_100tev["sin2_thetaW_MZ_MS"], 5), round(class3_100tev["sigma_vs_PDG_tot"], 1)],
                 "1PeV_sin2_thetaW_sigma_tot": [round(class3_1pev["sin2_thetaW_MZ_MS"], 5), round(class3_1pev["sigma_vs_PDG_tot"], 1)],
             },
             "class_IV_split_susy_pgm_spin10_dx": {
-                "status": "UNIQUE SURVIVOR (CONDITIONAL on 4D N=1 SUGRA)",
+                "status": "VIABLE, NOT UNIQUE (CONDITIONAL on 4D N=1 SUGRA; re-audit 2026-12-04: other Split-type spectra pass the same criteria, see re_audit_2026_12_04; tau_K is a rescaling of C37 with a 3-24% margin, below the hadronic-matrix-element uncertainty: OPEN)",
                 "m32_GeV": m32_can,
                 "delta_X_spin10_Dterm": delta_X_can,
                 "universal_delta_X_zero_ewsb_open_at_2loop_yt": False,
@@ -1647,18 +1647,43 @@ def main() -> None:
     g2_susy = run_gate2_splitsusy_uniqueness()
     g3 = run_gate3_invariances_and_limits(L_full_9)
 
+    # Re-audit 2026-12-04 (independent hostile referee): the four classes are four benchmark spectra,
+    # not an exhaustive scan. Counter-example with this script's own solvers: a generic non-PGM
+    # Split-type spectrum (M_2, mu, M_3, M_sq) = (2, 10, 6, 500) TeV at tan(beta) = 2.31 passes the
+    # same unification and Higgs-mass criteria as the Class IV benchmark.
+    cx = predict_2loop_unification(2.0e3, 1.0e4, 6.0e3, 5.0e5, tanb=2.31)
+    cx_mh = compute_2loop_higgs_mass(5.0e5, 2.31, 2.0e3, 6.0e3, 1.0e4)
+    assert abs(cx["sigma_vs_PDG_tot"]) < 1.0
+    assert abs(cx_mh - MH_EXP_GEV) < 0.5
+    re_audit = {
+        "counter_example_non_PGM_split_spectrum": {
+            "M2_GeV": 2.0e3, "mu_GeV": 1.0e4, "M3_GeV": 6.0e3, "M_sq_GeV": 5.0e5, "tanb": 2.31,
+            "sin2_thetaW_sigma_vs_PDG_tot": round(cx["sigma_vs_PDG_tot"], 2),
+            "mh_2loop_GeV": round(float(cx_mh), 2),
+        },
+        "tiers": {
+            "C43-A1": "NO-GO PROVEN only for the tested quadratic single-scalar action family on a flat background; universality CONDITIONAL",
+            "C43-A2": "CONDITIONAL: at the tuned point K_psi = -6 the spin-0 omega^2 coefficient cancels (K_spin0 = 3 + K_psi/2 = 0), "
+            "i.e. a constraint-type, not hyperbolic, scalar sector; for K_psi != -6 the determinant term "
+            "-2 (K_psi + 6) k^2 (mu_b - 1) omega^2 changes sign with mu_b - 1, so one side of s_crit is unstable; "
+            "lower-order (inhomogeneous) terms and global nonlinear 3+1 Cauchy evolution OPEN",
+            "C43-B": "CONDITIONAL four-benchmark comparison, not a uniqueness theorem; Class IV d=5 survival OPEN",
+        },
+        "earlier_round3_pass_label": "WITHDRAWN",
+    }
+
     report = {
         "claim_id": "C43",
-        "title": "CMC + Extended-Cuscuton (K_psi = -6) Principal-Symbol Hyperbolicity Closure & Single-Step Spin(10) Split-SUSY Uniqueness",
-        "elapsed_seconds": round(time.time() - t0, 3),
+        "title": "CMC + Extended-Cuscuton tuned point (K_psi = -6) & Single-Step Spin(10) Four-Benchmark Split-SUSY Comparison (tiers downgraded by the 2026-12-04 re-audit)",
         "gate1_external_benchmarks": g1,
         "gate2_partA_hyperbolicity_closure": g2_hyp,
         "gate2_partB_splitsusy_uniqueness": g2_susy,
         "gate3_invariances_and_limits": g3,
+        "re_audit_2026_12_04": re_audit,
         "NATURE_LEVEL_CLOSURE": False,
     }
     OUT_JSON.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"[PASS] Claim C43 4-Gate verification succeeded in {report['elapsed_seconds']:.2f}s -> {OUT_JSON.name}")
+    print(f"[PASS] Claim C43 4-Gate verification succeeded in {time.time() - t0:.2f}s -> {OUT_JSON.name}")
 
 
 if __name__ == "__main__":
