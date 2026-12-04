@@ -1,6 +1,10 @@
 {
-  "version": "v1.3.0",
+  "version": "v1.3.1",
   "clifford_triplet_clebsch_ratios": {
+    "signed_126_vs_10": {
+      "eta_T_ue_over_QQ": -1.0,
+      "eta_Tbar_ud_over_QL": -1.0
+    },
     "T10_611": {
       "QQ": 1.0,
       "QL": 1.0,
@@ -35,18 +39,18 @@
   },
   "su5_LLLL_RRRR_calibration": {
     "SU5_tb3_1TeV": {
-      "tau_K_LLLL_yr": 1.6324134162634908e+30,
-      "tau_K_RRRR_yr": 1.8364801429922934e+31,
-      "tau_K_total_yr": 1.747814408429992e+30,
-      "tau_pi_total_yr": 1.171634286154394e+31,
+      "tau_K_LLLL_yr": 1.575562308849538e+30,
+      "tau_K_RRRR_yr": 1.8364801475180575e+31,
+      "tau_K_total_yr": 1.8210763336638767e+30,
+      "tau_pi_total_yr": 1.4161899213531304e+31,
       "dominant_K_LLLL": "nu_mu",
       "dominant_K_RRRR": "nu_tau"
     },
     "SU5_tb50_10TeV": {
-      "tau_K_LLLL_yr": 9.677451738222146e+30,
-      "tau_K_RRRR_yr": 1.2886445751930685e+29,
-      "tau_K_total_yr": 1.351691696704508e+29,
-      "tau_pi_total_yr": 4.4977143488629146e+29,
+      "tau_K_LLLL_yr": 9.340420785902276e+30,
+      "tau_K_RRRR_yr": 1.2886445783687647e+29,
+      "tau_K_total_yr": 1.3926344471851715e+29,
+      "tau_pi_total_yr": 4.6703493993874296e+29,
       "dominant_K_LLLL": "nu_mu",
       "dominant_K_RRRR": "nu_tau"
     }
@@ -67,97 +71,458 @@
   },
   "scenarios": {
     "Isolated_T10_mu2TeV": {
-      "tau_12TeV_K_LLLL_yr": 2.8176130543189425e+30,
-      "tau_12TeV_K_RRRR_yr": 2.8559809756933333e+28,
-      "tau_12TeV_K_total_yr": 3.422501036239841e+28,
-      "tau_12TeV_pi_total_yr": 2.0553909138464085e+29,
+      "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+      "tau_12TeV_K_RRRR_yr": 2.8612185438074694e+28,
+      "tau_12TeV_K_total_yr": 5.73476563784023e+27,
+      "tau_12TeV_pi_total_yr": 5.877415924711636e+28,
       "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 255.2,
-      "Delta_FT_SK": 13761054.3
+      "Msq_min_SK_TeV": 390.2,
+      "Delta_FT_SK": 31596898.0,
+      "quoted_branch": "mu_times_Mwino_negative",
+      "Msq_min_SK_TeV_worse_mu_sign": 390.2,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+        "tau_12TeV_K_RRRR_yr": 2.8612185438074694e+28,
+        "tau_12TeV_K_total_yr": 3.549360960248447e+29,
+        "tau_12TeV_pi_total_yr": 1.3014148807089512e+30,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 123.5,
+        "Delta_FT_SK": 3317493.2
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+        "tau_12TeV_K_RRRR_yr": 2.8612185438074694e+28,
+        "tau_12TeV_K_total_yr": 5.73476563784023e+27,
+        "tau_12TeV_pi_total_yr": 5.877415924711636e+28,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 390.2,
+        "Delta_FT_SK": 31596898.0
+      }
     },
     "Isolated_T10_mu500GeV": {
-      "tau_12TeV_K_LLLL_yr": 2.8176130543189425e+30,
-      "tau_12TeV_K_RRRR_yr": 3.968888040749799e+29,
-      "tau_12TeV_K_total_yr": 8.166227546531938e+29,
-      "tau_12TeV_pi_total_yr": 4.9309563495640965e+29,
+      "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+      "tau_12TeV_K_RRRR_yr": 3.976166563130626e+29,
+      "tau_12TeV_K_total_yr": 1.2630820617594609e+28,
+      "tau_12TeV_pi_total_yr": 1.8545763568386642e+29,
       "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 111.1,
-      "Delta_FT_SK": 2699704.2
+      "Msq_min_SK_TeV": 315.2,
+      "Delta_FT_SK": 20805855.6,
+      "quoted_branch": "mu_times_Mwino_negative",
+      "Msq_min_SK_TeV_worse_mu_sign": 315.2,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+        "tau_12TeV_K_RRRR_yr": 3.976166563130626e+29,
+        "tau_12TeV_K_total_yr": 3.0165263231465794e+28,
+        "tau_12TeV_pi_total_yr": 9.670496159428197e+29,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 253.5,
+        "Delta_FT_SK": 13585314.2
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 1.864069049461313e+28,
+        "tau_12TeV_K_RRRR_yr": 3.976166563130626e+29,
+        "tau_12TeV_K_total_yr": 1.2630820617594609e+28,
+        "tau_12TeV_pi_total_yr": 1.8545763568386642e+29,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 315.2,
+        "Delta_FT_SK": 20805855.6
+      }
     },
     "DW40x_T10_only_mu2TeV": {
-      "tau_12TeV_K_LLLL_yr": 4.508180886910308e+33,
-      "tau_12TeV_K_RRRR_yr": 4.569569561109335e+31,
-      "tau_12TeV_K_total_yr": 5.476001657983745e+31,
-      "tau_12TeV_pi_total_yr": 3.288625462154253e+32,
+      "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+      "tau_12TeV_K_RRRR_yr": 4.577949670091952e+31,
+      "tau_12TeV_K_total_yr": 9.175625020544364e+30,
+      "tau_12TeV_pi_total_yr": 9.40386547953862e+31,
       "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 40.1,
-      "Delta_FT_SK": 365596.6
+      "Msq_min_SK_TeV": 61.6,
+      "Delta_FT_SK": 848749.3,
+      "quoted_branch": "mu_times_Mwino_negative",
+      "Msq_min_SK_TeV_worse_mu_sign": 61.6,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+        "tau_12TeV_K_RRRR_yr": 4.577949670091952e+31,
+        "tau_12TeV_K_total_yr": 5.678977536397502e+32,
+        "tau_12TeV_pi_total_yr": 2.0822638091343255e+33,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 20.4,
+        "Delta_FT_SK": 97447.8
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+        "tau_12TeV_K_RRRR_yr": 4.577949670091952e+31,
+        "tau_12TeV_K_total_yr": 9.175625020544364e+30,
+        "tau_12TeV_pi_total_yr": 9.40386547953862e+31,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 61.6,
+        "Delta_FT_SK": 848749.3
+      }
     },
     "DW40x_T10_only_mu500GeV": {
-      "tau_12TeV_K_LLLL_yr": 4.508180886910308e+33,
-      "tau_12TeV_K_RRRR_yr": 6.350220865199681e+32,
-      "tau_12TeV_K_total_yr": 1.3065964074451104e+33,
-      "tau_12TeV_pi_total_yr": 7.889530159302556e+32,
+      "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+      "tau_12TeV_K_RRRR_yr": 6.361866501009006e+32,
+      "tau_12TeV_K_total_yr": 2.0209312988151364e+31,
+      "tau_12TeV_pi_total_yr": 2.9673221709418625e+32,
       "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 17.5,
-      "Delta_FT_SK": 72132.5
+      "Msq_min_SK_TeV": 49.8,
+      "Delta_FT_SK": 559760.4,
+      "quoted_branch": "mu_times_Mwino_negative",
+      "Msq_min_SK_TeV_worse_mu_sign": 49.8,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+        "tau_12TeV_K_RRRR_yr": 6.361866501009006e+32,
+        "tau_12TeV_K_total_yr": 4.826442117034525e+31,
+        "tau_12TeV_pi_total_yr": 1.5472793855085123e+33,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 40.1,
+        "Delta_FT_SK": 365131.4
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 2.9825104791380993e+31,
+        "tau_12TeV_K_RRRR_yr": 6.361866501009006e+32,
+        "tau_12TeV_K_total_yr": 2.0209312988151364e+31,
+        "tau_12TeV_pi_total_yr": 2.9673221709418625e+32,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 49.8,
+        "Delta_FT_SK": 559760.4
+      }
     },
     "Isolated_T126_611_at_MU": {
-      "tau_12TeV_K_LLLL_yr": 5.421129835082557e+28,
-      "tau_12TeV_K_RRRR_yr": 1.4460164725670916e+28,
-      "tau_12TeV_K_total_yr": 1.5187088723959048e+28,
-      "tau_12TeV_pi_total_yr": 3.774499235225542e+27,
-      "dominant_K_LLLL": "nu_mu",
+      "tau_12TeV_K_LLLL_yr": 2.2113848911373042e+26,
+      "tau_12TeV_K_RRRR_yr": 1.2953238360136581e+28,
+      "tau_12TeV_K_total_yr": 1.856462832242422e+26,
+      "tau_12TeV_pi_total_yr": 4.111522731782837e+27,
+      "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 310.6,
-      "Delta_FT_SK": 20218911.7
+      "Msq_min_SK_TeV": 908.1,
+      "Delta_FT_SK": 165087811.7,
+      "quoted_branch": "mu_times_Mwino_negative",
+      "Msq_min_SK_TeV_worse_mu_sign": 908.1,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 2.2113848911373042e+26,
+        "tau_12TeV_K_RRRR_yr": 1.2953238360136581e+28,
+        "tau_12TeV_K_total_yr": 2.6233498746926788e+26,
+        "tau_12TeV_pi_total_yr": 3.548137326949056e+27,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 827.8,
+        "Delta_FT_SK": 137718641.9
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 2.2113848911373042e+26,
+        "tau_12TeV_K_RRRR_yr": 1.2953238360136581e+28,
+        "tau_12TeV_K_total_yr": 1.856462832242422e+26,
+        "tau_12TeV_pi_total_yr": 4.111522731782837e+27,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 908.1,
+        "Delta_FT_SK": 165087811.7
+      }
     },
     "Isolated_T120_611_at_MU": {
       "tau_12TeV_K_LLLL_yr": null,
-      "tau_12TeV_K_RRRR_yr": 7.101521817234708e+25,
-      "tau_12TeV_K_total_yr": 7.101521817234708e+25,
+      "tau_12TeV_K_RRRR_yr": 7.101173916942479e+25,
+      "tau_12TeV_K_total_yr": 7.101173916942479e+25,
       "tau_12TeV_pi_total_yr": 3.168128578183511e+26,
       "dominant_K_LLLL": "nu_e",
       "dominant_K_RRRR": "nu_tau",
       "Msq_min_SK_TeV": 1192.3,
-      "Delta_FT_SK": 281195964.6
+      "Delta_FT_SK": 281202700.6,
+      "quoted_branch": "mu_times_Mwino_positive",
+      "Msq_min_SK_TeV_worse_mu_sign": 1192.3,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": null,
+        "tau_12TeV_K_RRRR_yr": 7.101173916942479e+25,
+        "tau_12TeV_K_total_yr": 7.101173916942479e+25,
+        "tau_12TeV_pi_total_yr": 3.168128578183511e+26,
+        "dominant_K_LLLL": "nu_e",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 1192.3,
+        "Delta_FT_SK": 281202700.6
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": null,
+        "tau_12TeV_K_RRRR_yr": 7.101173916942479e+25,
+        "tau_12TeV_K_total_yr": 7.101173916942479e+25,
+        "tau_12TeV_pi_total_yr": 3.168128578183511e+26,
+        "dominant_K_LLLL": "nu_e",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 1192.3,
+        "Delta_FT_SK": 281202700.6
+      }
     },
     "Combined_T10_T126_T120_at_MU": {
-      "tau_12TeV_K_LLLL_yr": 5.132947226320015e+28,
-      "tau_12TeV_K_RRRR_yr": 8.569297241676545e+25,
-      "tau_12TeV_K_total_yr": 8.572635898242003e+25,
-      "tau_12TeV_pi_total_yr": 2.033886946887367e+26,
-      "dominant_K_LLLL": "nu_mu",
+      "tau_12TeV_K_LLLL_yr": 1.8373827901058394e+26,
+      "tau_12TeV_K_RRRR_yr": 8.53973136728191e+25,
+      "tau_12TeV_K_total_yr": 3.158285385418099e+25,
+      "tau_12TeV_pi_total_yr": 2.012854280361376e+26,
+      "dominant_K_LLLL": "nu_tau",
       "dominant_K_RRRR": "nu_tau",
-      "Msq_min_SK_TeV": 1137.5,
-      "Delta_FT_SK": 256455539.0
+      "Msq_min_SK_TeV": 1440.0,
+      "Delta_FT_SK": 406747475.9,
+      "quoted_branch": "mu_times_Mwino_positive",
+      "Msq_min_SK_TeV_worse_mu_sign": 1440.0,
+      "mu_times_Mwino_positive": {
+        "tau_12TeV_K_LLLL_yr": 1.8373827901058394e+26,
+        "tau_12TeV_K_RRRR_yr": 8.53973136728191e+25,
+        "tau_12TeV_K_total_yr": 3.158285385418099e+25,
+        "tau_12TeV_pi_total_yr": 2.012854280361376e+26,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 1440.0,
+        "Delta_FT_SK": 406747475.9
+      },
+      "mu_times_Mwino_negative": {
+        "tau_12TeV_K_LLLL_yr": 1.8373827901058394e+26,
+        "tau_12TeV_K_RRRR_yr": 8.53973136728191e+25,
+        "tau_12TeV_K_total_yr": 3.7846694167378795e+26,
+        "tau_12TeV_pi_total_yr": 6.767409786371226e+26,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 804.1,
+        "Delta_FT_SK": 130136372.8
+      },
+      "Msq_min_SK_TeV_range_over_signs_of_MT126_MT120_mu": [
+        804.1,
+        1527.8
+      ]
     }
   },
   "DMM_11channel_cancellation_12TeV": {
-    "active_PS_channels": [
-      "(10,10)",
-      "(10,126_6)",
-      "(10,120_6)",
-      "(10,120_10)",
-      "(126_6,10)",
-      "(126_6,126_6)",
-      "(126_6,120_6)",
-      "(126_6,120_10)",
-      "(120_6,10)",
-      "(120_6,126_6)",
-      "(120_6,120_6)"
-    ],
-    "complex_rank": 6,
-    "complex_residual_norm": 1.436051205684349e-44,
-    "complex_max_abs_MTinv_MU": 1.0,
-    "required_amplitude_cancellation_vs_T10_SK_12TeV": 415.2,
-    "real_Parity_max_abs_MTinv_MU": 6.58,
-    "real_Parity_12TeV_tau_K_yr": 8.704922618968097e+34,
-    "real_Parity_12TeV_tau_pi_yr": 4.573252511154783e+34
+    "note": "the real-Parity fit is redone for each sign of mu (a coefficient set fitted at one sign does not cancel at the other); required_amplitude_cancellation uses the worse-sign isolated-T_10 lifetime in both blocks",
+    "mu_times_Mwino_positive": {
+      "active_PS_channels": [
+        "(10,10)",
+        "(10,126_6)",
+        "(10,120_6)",
+        "(10,120_10)",
+        "(126_6,10)",
+        "(126_6,126_6)",
+        "(126_6,120_6)",
+        "(126_6,120_10)",
+        "(120_6,10)",
+        "(120_6,126_6)",
+        "(120_6,120_6)"
+      ],
+      "complex_rank": 6,
+      "complex_residual_norm_below_1e_30": true,
+      "complex_max_abs_MTinv_MU": 1.0,
+      "required_amplitude_cancellation_vs_T10_SK_12TeV": 1014.3,
+      "real_Parity_max_abs_MTinv_MU": 6.67,
+      "real_Parity_12TeV_tau_K_yr": 6.570189622043708e+36,
+      "real_Parity_12TeV_tau_pi_yr": 9.668446005187228e+35
+    },
+    "mu_times_Mwino_negative": {
+      "active_PS_channels": [
+        "(10,10)",
+        "(10,126_6)",
+        "(10,120_6)",
+        "(10,120_10)",
+        "(126_6,10)",
+        "(126_6,126_6)",
+        "(126_6,120_6)",
+        "(126_6,120_10)",
+        "(120_6,10)",
+        "(120_6,126_6)",
+        "(120_6,120_6)"
+      ],
+      "complex_rank": 6,
+      "complex_residual_norm_below_1e_30": true,
+      "complex_max_abs_MTinv_MU": 1.0,
+      "required_amplitude_cancellation_vs_T10_SK_12TeV": 1014.3,
+      "real_Parity_max_abs_MTinv_MU": 4.51,
+      "real_Parity_12TeV_tau_K_yr": 2.4264690969412272e+36,
+      "real_Parity_12TeV_tau_pi_yr": 5.361208294582827e+35
+    }
   },
-  "verdict": "PROVEN NO-GO for un-fine-tuned 12-30 TeV Mini-Split SUSY PH16_a13_h23: at tan(beta)=50, RRRR beats LLLL by 99x even on isolated T_10 (M_sq^min=255.2 TeV at mu=2 TeV), and T_126(6,1,1) (sqrt(3) Clifford Clebsch, M_sq^min=310.6 TeV) + T_120(6,1,1) (pure RRRR, M_sq^min=693.0 TeV) defeat DW splitting of 10_H alone (combined uncancelled M_sq^min=596.4 TeV, Delta_FT=7.25e7). Clean surviving routes: (i) Non-SUSY PH16_a13_h23 (zero d=5 proton decay), (ii) High-Scale Split SUSY (M_sq >= 600 TeV), or (iii) ~400x fine-tuned 11-channel DMM cancellation."
+  "d5_dressing_gates": {
+    "gate1_literature": {
+      "reference": "Aoki, Izubuchi, Shintani, Soni, Phys. Rev. D 96, 014506 (2017), App. A eqs. (31), (33) and Table 4",
+      "LO_BChPT_K_us_d_GeV2": 0.04792034517092599,
+      "LO_BChPT_K_ud_s_GeV2": 0.17611364088947892,
+      "lattice_direct_K_us_d_GeV2": 0.041,
+      "lattice_direct_K_ud_s_GeV2": 0.139,
+      "ratio_ud_s_over_us_d_BChPT": 3.675132978723404,
+      "ratio_ud_s_over_us_d_lattice": 3.3902439024390247,
+      "lattice_ratio_relative_error": 0.17240971663116103,
+      "note": "the benchmark fixes WHICH hadronic structure carries the large factor; it does not validate the absolute rate normalisation (no published full d=5 lifetime is reproduced here: OPEN)"
+    },
+    "gate2_wino_dressing": {
+      "neutral_over_charged_wino_coefficient": -1.0,
+      "structure_map": "F01 (V_a0 V_b1) multiplies (u d)(s nu) [x1 = c_ud_sn - c_un_ds]; F10 (V_a1 V_b0) multiplies (u s)(d nu)",
+      "statement": "complete = sum_ab (D_ab0l - D_0abl) V_ai V_bj, D_abcl = Cs_abcl - Cs_acbl (= wino_F)",
+      "max_relative_residuals": {
+        "charged": 3.6516355438998274e-16,
+        "neutral": 3.873144383270092e-16,
+        "complete_vs_wino_F": 7.024061214016331e-16,
+        "charged_vs_wino_F_neutral_off": 3.6516355438998274e-16,
+        "bino": 7.220701592694664e-18,
+        "baryon_number": 1.0342568416038334e-16,
+        "gluino_SU3": 1.4626600523733032e-16
+      }
+    },
+    "gate3_invariances_max_relative_residuals": {
+      "totally_symmetric_abc": 4.440892098500626e-16,
+      "ab_antisymmetric": 4.440892098500626e-16,
+      "neutral_drops_out_of_pi": 4.440892098500626e-16,
+      "M2_mu_simultaneous_sign_flip": 0.0,
+      "amplitude_scaling": 0.0,
+      "CP_conjugation": 0.0,
+      "eigenvector_rephasing": 1.3322676295501878e-15
+    },
+    "gate3_v1p3p0_convention_max_relative_change_under_rephasing": 2.405956576050209,
+    "gate3_tau_K_ratio_under_single_mu_sign_flip_random_tensor": 1.054174080422574,
+    "open_items": [
+      "relative sign of the LLLL and RRRR amplitudes (physical sign of mu): both signs must be reported; a referee derivation (physical mu*M_2 > 0 = this code's mu*M_wino < 0 branch for the 10_H pair) is not yet asserted here",
+      "absolute normalisation: no published full d=5 lifetime is reproduced",
+      "leading-order chiral matrix elements overshoot the direct lattice values by 17-32% (rates too fast by ~1.4-1.75)",
+      "short/long-distance factors A_S = 2.0 (same for LLLL and RRRR) and A_L = 1.25 are unsourced",
+      "RRRR dressing keeps the top squark only (for the hierarchical PH16 point charm/up squarks change the RRRR rate by < 3% according to the Gate-4 referee; not asserted here and not true for non-hierarchical tensors)",
+      "degenerate sfermions (one loop function for all LLLL dressings); non-degenerate case not derived",
+      "callers use diagonal triplet masses at M_U with one sign choice of each effective M_T^-1; the combined range covers real signs only, not complex relative phases of the M_T^-1",
+      "the DMM real-Parity cancellation fit depends on the sign of mu (both are stored)",
+      "the pinned dependents (C36, C42 global search, d=6/unification script) evaluate a single sign of mu",
+      "callers omit the 120_H LLLL operator and the Y = 4/3 RRRR triplet operator",
+      "sibling routine compute_gen_resolved_d5_pdecay (C37 script) still has the v1.3.0 dressing and conventions"
+    ]
+  },
+  "legacy_regression_against_published_v1p3p0_checked": true,
+  "superseded_v1p3p0_published_dressing": {
+    "note": "charged-wino-only LLLL dressing with swapped chiral factors (D5_LEGACY_PUBLISHED); regression only",
+    "su5_LLLL_RRRR_calibration": {
+      "SU5_tb3_1TeV": {
+        "tau_K_LLLL_yr": 1.6324134162634908e+30,
+        "tau_K_RRRR_yr": 1.8364801429922934e+31,
+        "tau_K_total_yr": 1.747814408429992e+30,
+        "tau_pi_total_yr": 1.171634286154394e+31,
+        "dominant_K_LLLL": "nu_mu",
+        "dominant_K_RRRR": "nu_tau"
+      },
+      "SU5_tb50_10TeV": {
+        "tau_K_LLLL_yr": 9.677451738222146e+30,
+        "tau_K_RRRR_yr": 1.2886445751930685e+29,
+        "tau_K_total_yr": 1.351691696704508e+29,
+        "tau_pi_total_yr": 4.4977143488629146e+29,
+        "dominant_K_LLLL": "nu_mu",
+        "dominant_K_RRRR": "nu_tau"
+      }
+    },
+    "scenarios": {
+      "Isolated_T10_mu2TeV": {
+        "tau_12TeV_K_LLLL_yr": 2.8176130543189425e+30,
+        "tau_12TeV_K_RRRR_yr": 2.8559809756933333e+28,
+        "tau_12TeV_K_total_yr": 3.422501036239841e+28,
+        "tau_12TeV_pi_total_yr": 2.0553909138464085e+29,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 255.2,
+        "Delta_FT_SK": 13761054.3
+      },
+      "Isolated_T10_mu500GeV": {
+        "tau_12TeV_K_LLLL_yr": 2.8176130543189425e+30,
+        "tau_12TeV_K_RRRR_yr": 3.968888040749799e+29,
+        "tau_12TeV_K_total_yr": 8.166227546531938e+29,
+        "tau_12TeV_pi_total_yr": 4.9309563495640965e+29,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 111.1,
+        "Delta_FT_SK": 2699704.2
+      },
+      "DW40x_T10_only_mu2TeV": {
+        "tau_12TeV_K_LLLL_yr": 4.508180886910308e+33,
+        "tau_12TeV_K_RRRR_yr": 4.569569561109335e+31,
+        "tau_12TeV_K_total_yr": 5.476001657983745e+31,
+        "tau_12TeV_pi_total_yr": 3.288625462154253e+32,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 40.1,
+        "Delta_FT_SK": 365596.6
+      },
+      "DW40x_T10_only_mu500GeV": {
+        "tau_12TeV_K_LLLL_yr": 4.508180886910308e+33,
+        "tau_12TeV_K_RRRR_yr": 6.350220865199681e+32,
+        "tau_12TeV_K_total_yr": 1.3065964074451104e+33,
+        "tau_12TeV_pi_total_yr": 7.889530159302556e+32,
+        "dominant_K_LLLL": "nu_tau",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 17.5,
+        "Delta_FT_SK": 72132.5
+      },
+      "Isolated_T126_611_at_MU": {
+        "tau_12TeV_K_LLLL_yr": 5.421129835082557e+28,
+        "tau_12TeV_K_RRRR_yr": 1.4460164725670916e+28,
+        "tau_12TeV_K_total_yr": 1.5187088723959048e+28,
+        "tau_12TeV_pi_total_yr": 3.774499235225542e+27,
+        "dominant_K_LLLL": "nu_mu",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 310.6,
+        "Delta_FT_SK": 20218911.7
+      },
+      "Isolated_T120_611_at_MU": {
+        "tau_12TeV_K_LLLL_yr": null,
+        "tau_12TeV_K_RRRR_yr": 7.101521817234708e+25,
+        "tau_12TeV_K_total_yr": 7.101521817234708e+25,
+        "tau_12TeV_pi_total_yr": 3.168128578183511e+26,
+        "dominant_K_LLLL": "nu_e",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 1192.3,
+        "Delta_FT_SK": 281195964.6
+      },
+      "Combined_T10_T126_T120_at_MU": {
+        "tau_12TeV_K_LLLL_yr": 5.132947226320015e+28,
+        "tau_12TeV_K_RRRR_yr": 8.569297241676545e+25,
+        "tau_12TeV_K_total_yr": 8.572635898242003e+25,
+        "tau_12TeV_pi_total_yr": 2.033886946887367e+26,
+        "dominant_K_LLLL": "nu_mu",
+        "dominant_K_RRRR": "nu_tau",
+        "Msq_min_SK_TeV": 1137.5,
+        "Delta_FT_SK": 256455539.0
+      }
+    },
+    "DMM_11channel_cancellation_12TeV": {
+      "active_PS_channels": [
+        "(10,10)",
+        "(10,126_6)",
+        "(10,120_6)",
+        "(10,120_10)",
+        "(126_6,10)",
+        "(126_6,126_6)",
+        "(126_6,120_6)",
+        "(126_6,120_10)",
+        "(120_6,10)",
+        "(120_6,126_6)",
+        "(120_6,120_6)"
+      ],
+      "complex_rank": 6,
+      "complex_residual_norm_below_1e_30": true,
+      "complex_max_abs_MTinv_MU": 1.0,
+      "required_amplitude_cancellation_vs_T10_SK_12TeV": 415.2,
+      "real_Parity_max_abs_MTinv_MU": 6.58,
+      "real_Parity_12TeV_tau_K_yr": 8.70492261896024e+34,
+      "real_Parity_12TeV_tau_pi_yr": 4.573252511158777e+34
+    }
+  },
+  "worse_mu_sign_over_v1p3p0_tau_K_12TeV": {
+    "Isolated_T10_mu2TeV": 0.16756066914564846,
+    "Isolated_T10_mu500GeV": 0.01546714262567752,
+    "DW40x_T10_only_mu2TeV": 0.1675606691456484,
+    "DW40x_T10_only_mu500GeV": 0.015467142625677508,
+    "Isolated_T126_611_at_MU": 0.012223954610297882,
+    "Isolated_T120_611_at_MU": 0.9999510104592815,
+    "Combined_T10_T126_T120_at_MU": 0.3684147353167969
+  },
+  "scenarios_note": "every unqualified scenario field is the WORSE sign of mu (see quoted_branch); both branches are stored",
+  "su5_LLLL_RRRR_calibration_note": "two minimal-SU(5)-like consistency points; NOT a literature calibration (historical key name)",
+  "verdict": "v1.3.1 (complete-wino dressing, literature chiral factors, rephasing-covariant contractions; operator content as in v1.3.0, i.e. WITHOUT the 120_H LLLL and Y=4/3 RRRR triplet contributions): un-fine-tuned 12-30 TeV Mini-Split SUSY PH16_a13_h23 at tan(beta)=50 remains excluded by d=5 proton decay for both signs of mu. M_sq^min (TeV), worse sign of mu: isolated T_10 (|mu| = 2 TeV) 390.2, T_126(6,1,1) 908.1, T_120(6,1,1) 1192.3; combined uncancelled 804.1-1527.8 over the undetermined signs of the 126/120 triplet masses and of mu (v1.3.0 convention: 1137.5). The favourable-sign numbers must not be quoted. Tier: CONDITIONAL on degenerate sfermions, diagonal triplet masses at M_U, the stated operator content, leading-order chiral matrix elements, A_S = 2.0 and A_L = 1.25; OPEN: relative LLLL/RRRR sign (physical sign of mu) and absolute normalisation (no published full d=5 lifetime reproduced). See d5_dressing_gates.open_items."
 }

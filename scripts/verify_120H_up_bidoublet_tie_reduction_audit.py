@@ -171,6 +171,22 @@ from verify_3gen_spin10_120H_parity_and_nogo import diag_hermitian  # noqa: E402
 from verify_SUSY_10_126_120_parity_and_proton_decay import eval_parity_hermitian  # noqa: E402
 from verify_complete_d5_proton_decay_multitriplet_LLLL_RRRR import compute_full_d5_proton_decay, mm_rect  # noqa: E402
 
+# ---- PINNED TO THE SUPERSEDED v1.3.0 d=5 DRESSING (2026-12-04) ------------------------------------------------
+# The stored results and asserts of this script were produced with the v1.3.0 LLLL dressing of
+# compute_full_d5_proton_decay (charged wino only, swapped chiral K factors). The parent routine now defaults to
+# the corrected physics (complete SU(2)_L wino dressing, literature chiral factors). Until this analysis is
+# re-run and re-audited it is pinned to the published behaviour, so that it keeps reproducing its published
+# numbers. Its d=5 lifetimes are NOT current: do not quote them without this caveat.
+from verify_complete_d5_proton_decay_multitriplet_LLLL_RRRR import (  # noqa: E402
+    D5_LEGACY_PUBLISHED as _D5_LEGACY_PUBLISHED,
+    compute_full_d5_proton_decay as _compute_full_d5_current,
+)
+
+
+def compute_full_d5_proton_decay(*args, **kwargs):  # noqa: F811
+    return _compute_full_d5_current(*args, **{**_D5_LEGACY_PUBLISHED, **kwargs})
+# ---------------------------------------------------------------------------------------------------------------
+
 p3f = pk.p3f
 p3c = pk.p3c
 

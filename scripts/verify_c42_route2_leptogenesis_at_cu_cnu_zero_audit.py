@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Stage-A 4-Gate verification (revision 2): does the C19 "Route II" resonant N_1-N_2 leptogenesis closure still exist
+Stage-A 4-Gate verification (revision 6): does the C19 "Route II" resonant N_1-N_2 leptogenesis closure still exist
 when the Dirac neutrino mass matrix is that of the C42 restriction c_u = c_nu = 0 (real M_nuD = r (H - 3 s F))?
 
 Route II (parent: verify_c16_c19_d3_splitsusy_starobinsky_closure.py, Paper 30 Pillar 3F). With M_D fixed by the flavour
@@ -21,13 +21,13 @@ points of either sign are refined locally, for:
     Planck closure there (asserted), otherwise a negative result at the new points would mean nothing;
   - the four reported C42 points of c_u = c_nu = 0 (18 observables at 400 / 420 TeV, NuFIT 6.0 IC19 / IC24);
   - the free PH14-Koide minima of the same four data sets (comparison);
-  - (revision 2) the c_u = c_nu = 0 optima under the four-weight triplet-robust proton gate (lam = 1) wherever they
+  - the c_u = c_nu = 0 optima under the five-weight triplet-robust proton gate (lam = 1) wherever they
     differ from the nominal-gate points; read from data/c42_triplet_robust_proton_gate_audit.json, so
-    verify_c42_triplet_robust_proton_gate_audit.py (revision 2) must be run first.
+    verify_c42_triplet_robust_proton_gate_audit.py (revision 6) must be run first.
 
 Scope of the negative statements. The reported maxima are SEARCH maxima, i.e. lower bounds on the true maximum of eta_B
 over the inputs (16 anchors x 24 rays plus a local refinement; an independent denser search of the hostile audit of
-revision 1 found maxima 10-45% higher, still a factor >= 40 below Planck). Only best-fit points are tested, not the
+revision 1 found maxima 10-45% higher; the maxima found so far are a factor ~25-65 below Planck). Only best-fit points are tested, not the
 allowed chi^2 region. A point whose degenerate pair lies above T_mu^eq is labelled NOT_EVALUABLE (the 3-flavour system
 does not apply), which is not a failure of leptogenesis.
 
@@ -200,6 +200,7 @@ def search_point(task: tuple) -> dict:
         if d < 1.0e-6 and not any(np.max(np.abs(xa - a["x"])) < 1.0e-3 for a in anchors):
             anchors.append({"x": xa, "delta_12_at_anchor": d, "M1_GeV": float(sv[0]), "M3_GeV": float(sv[2])})
     best_pos, best_neg, best_relaxed, n_ode, closures = None, None, None, 0, []
+    n_skip = [0]          # evaluations skipped because a parent consistency assert or the linear algebra failed
     dirs = [s * e for e in np.eye(4) for s in (1.0, -1.0)]
     for _ in range(N_RANDOM_DIRS):
         u = rng.normal(size=4)
@@ -220,6 +221,7 @@ def search_point(task: tuple) -> dict:
                 try:
                     r = route2_eval(MD_flav, xt, vu, C_3f)
                 except (AssertionError, ArithmeticError, ValueError, np.linalg.LinAlgError):
+                    n_skip[0] += 1
                     continue
                 n_ode += 1
                 r["valid"] = valid(r, T_mu_eq, T_rh)
@@ -246,6 +248,7 @@ def search_point(task: tuple) -> dict:
                         t_c = brentq(f, r_hi["t"], r_lo["t"], xtol=1.0e-4 * r_hi["t"], rtol=1.0e-10)
                     except (ValueError, AssertionError):
                         n_ode += brent_cnt[0]
+                        n_skip[0] += 1
                         continue
                     n_ode += brent_cnt[0] + 1
                     rc = route2_eval(MD_flav, a["x"] + t_c * u, vu, C_3f)
@@ -268,6 +271,7 @@ def search_point(task: tuple) -> dict:
             try:
                 r = route2_eval(MD_flav, xt, vu, C_3f)
             except (AssertionError, ArithmeticError, ValueError, np.linalg.LinAlgError):
+                n_skip[0] += 1
                 return 0.0
             memo["n_ode"] += 1
             if not valid(r, T_mu_eq, T_rh):
@@ -292,7 +296,7 @@ def search_point(task: tuple) -> dict:
             "relaxed_diagnostic_point": best_relaxed,
             "anchors": [{"x": [float(t) for t in a["x"]], "delta_12_at_anchor": a["delta_12_at_anchor"], "M1_GeV": a["M1_GeV"],
                          "M3_GeV": a["M3_GeV"]} for a in anchors],
-            "n_ode_evaluations": n_ode,
+            "n_ode_evaluations": n_ode, "n_skipped_evaluations_parent_assert_or_linear_algebra": n_skip[0],
             "max_valid_positive_eta_B_over_Planck": None if best_pos is None else best_pos["eta_B_over_Planck"],
             "max_valid_negative_eta_B_over_Planck": None if best_neg is None else best_neg["eta_B_over_Planck"],
             "best_valid_positive_point": best_pos, "best_valid_negative_point": best_neg,
@@ -331,7 +335,7 @@ def flavour_basis_md(bm: "aud.Benchmark", v: dict) -> tuple:
 
 def main() -> None:
     t0 = time.time()
-    out: dict = {"suite": "C42_route2_leptogenesis_at_cu_cnu_zero_StageA_rev2", "NATURE_LEVEL_CLOSURE": False}
+    out: dict = {"suite": "C42_route2_leptogenesis_at_cu_cnu_zero_StageA_rev6", "NATURE_LEVEL_CLOSURE": False}
 
     # ------------------------------------------------------------------ Gate 1 (literature) and Gate 2
     k_ode, k_bdp = c19.solve_single_species_susy_kappa_ode(10.0)
@@ -411,10 +415,10 @@ def main() -> None:
                         "M_D_real_before_flavour_rotation": bool(np.max(np.abs(MD.imag)) == 0.0),
                         "T_mu_eq_GeV": 1.0e9 * (1.0 + bm.tanb ** 2),
                         "tan_beta": bm.tanb, "pure_126_seesaw_M1_GeV_of_the_fit": rep[model]["sk_safe_best"]["c19"]["M1_GeV"]}
-    # c_u = c_nu = 0 optima under the four-weight triplet-robust proton gate (lam = 1), where they differ from the nominal points
+    # c_u = c_nu = 0 optima under the five-weight triplet-robust proton gate (lam = 1), where they differ from the nominal points
     with open(P30_DATA / "c42_triplet_robust_proton_gate_audit.json", encoding="utf-8") as fh:
         rob = json.load(fh)
-    assert rob["suite"].endswith("rev2"), "run verify_c42_triplet_robust_proton_gate_audit.py (revision 2) first"
+    assert rob["suite"].endswith("rev6"), "run verify_c42_triplet_robust_proton_gate_audit.py (revision 6) first"
     n_robust_points = 0
     for dname, (bm, rep) in reps.items():
         e = rob["robust_refit"]["lam=1"][dname]["c_nu=0 & c_u=0"]
@@ -468,6 +472,8 @@ def main() -> None:
                                   "delta_CP_input_deg": math.degrees(c["x"][1]) % 360.0} for c in r["planck_closures"]]}
     z = [nm for nm in points if nm.startswith("c_nu=0 & c_u=0")]
     all_ok = all(points[nm]["planck_closure_found"] for nm in z)
+    n_no = sum(1 for nm in z if not points[nm]["planck_closure_found"])
+    n_fail_txt = ("all %d tested" % len(z)) if n_no == len(z) else ("%d of the %d tested" % (n_no, len(z)))
     for nm in points:      # a point that reaches the Planck value must also have a bracketed closure (else the verdict would understate it)
         assert points[nm]["planck_closure_found"] or not points[nm]["valid_eta_B_at_or_above_Planck_reached"], nm
     zmax = {nm: points[nm]["max_valid_positive_eta_B_over_Planck"] for nm in z}
@@ -483,8 +489,8 @@ def main() -> None:
                      "regulator itself is width independent, so the widths are not the cause",
         "tier": "CONDITIONAL" if all_ok else "OPEN",
         "statement": ("the parent's Route II resonant closure carries over to the real M_D of c_u = c_nu = 0: a Planck closure with "
-                      "Delta M / Gamma_1 >= 20 exists at each of the four points" if all_ok else
-                      "no valid Planck closure was found by this search at one or more c_u = c_nu = 0 points (see the maxima in "
+                      "Delta M / Gamma_1 >= 20 exists at each tested point" if all_ok else
+                      "no valid Planck closure was found by this search at " + n_fail_txt + " c_u = c_nu = 0 points (see the maxima in "
                       "'summary'); a search statement at best-fit points only, not a no-go. Route I (M_D decoupled from the flavour fit) is not tested here"),
         "conditions": "the parent's Route II treatment (regulator, Delta L = 1 only, no flavour coherences); oscillation observables and "
                       "(m_1, delta_CP, alpha_21, alpha_31) are inputs; delta_12 remains one explicit ledger parameter; the reported "
