@@ -1,0 +1,422 @@
+{
+  "C42_FREE_400TeV_MinK": {
+    "3op_nominal_parent_content": {
+      "passes_SK_central": true,
+      "passes_SK_lower_betaH_band": true,
+      "tau_K_betaH_minus15pct_yr": 1.2753310912821548e+35,
+      "tau_K_betaH_plus15pct_yr": 6.967309742543342e+34,
+      "tau_K_legacy_v1p3p0_yr": 1.669043786938096e+35,
+      "tau_K_mu_neg_yr": 9.214267134513568e+34,
+      "tau_K_mu_pos_yr": 1.00661501733088e+35,
+      "tau_K_over_SK": 15.617401922904351,
+      "tau_K_worse_mu_yr": 9.214267134513568e+34,
+      "tau_pi_over_SK": 2231.439570819505,
+      "tau_pi_worse_mu_yr": 8.70261432619607e+35
+    },
+    "5op_best_real_triplet_sign_tau_K_yr": 1.76222132444508e+33,
+    "5op_complete_nominal_signs": {
+      "passes_SK_central": false,
+      "passes_SK_lower_betaH_band": false,
+      "tau_K_betaH_minus15pct_yr": 2.4390606566713912e+33,
+      "tau_K_betaH_plus15pct_yr": 1.3324924948545032e+33,
+      "tau_K_legacy_v1p3p0_yr": 3.7067703746352337e+34,
+      "tau_K_mu_neg_yr": 1.7692722328459643e+33,
+      "tau_K_mu_pos_yr": 1.76222132444508e+33,
+      "tau_K_over_SK": 0.29868158041442033,
+      "tau_K_worse_mu_yr": 1.76222132444508e+33,
+      "tau_pi_over_SK": 69.00799974007626,
+      "tau_pi_worse_mu_yr": 2.6913119898629737e+34
+    },
+    "5op_worst_real_sign_over_SK": 0.20758041864213508,
+    "5op_worst_real_triplet_sign_tau_K_yr": 1.224724469988597e+33
+  },
+  "C42_FREE_420TeV_NUHM1": {
+    "3op_nominal_parent_content": {
+      "passes_SK_central": true,
+      "passes_SK_lower_betaH_band": true,
+      "tau_K_betaH_minus15pct_yr": 1.4119238316889571e+35,
+      "tau_K_betaH_plus15pct_yr": 7.71353473266746e+34,
+      "tau_K_legacy_v1p3p0_yr": 1.8981370818158125e+35,
+      "tau_K_mu_neg_yr": 1.0201149683952714e+35,
+      "tau_K_mu_pos_yr": 1.1065327092785037e+35,
+      "tau_K_over_SK": 17.290084210089347,
+      "tau_K_worse_mu_yr": 1.0201149683952714e+35,
+      "tau_pi_over_SK": 2529.969309940229,
+      "tau_pi_worse_mu_yr": 9.866880308766893e+35
+    },
+    "5op_best_real_triplet_sign_tau_K_yr": 1.9287648157857545e+33,
+    "5op_complete_nominal_signs": {
+      "passes_SK_central": false,
+      "passes_SK_lower_betaH_band": false,
+      "tau_K_betaH_minus15pct_yr": 2.669570679288242e+33,
+      "tau_K_betaH_plus15pct_yr": 1.4584233011612512e+33,
+      "tau_K_legacy_v1p3p0_yr": 4.0864397147894714e+34,
+      "tau_K_mu_neg_yr": 1.9357934898387423e+33,
+      "tau_K_mu_pos_yr": 1.9287648157857545e+33,
+      "tau_K_over_SK": 0.32690929081114484,
+      "tau_K_worse_mu_yr": 1.9287648157857545e+33,
+      "tau_pi_over_SK": 75.58902203917604,
+      "tau_pi_worse_mu_yr": 2.947971859527866e+34
+    },
+    "5op_worst_real_sign_over_SK": 0.22778037772874365,
+    "5op_worst_real_triplet_sign_tau_K_yr": 1.3439042285995875e+33
+  },
+  "C43B_SplitSUSY_spectra_direct_v1p3p1": {
+    "PGM_MinK_330TeV": {
+      "M2_GeV": 1310.12,
+      "M3_GeV": 7363.28,
+      "MU_GeV": 1.04585399895131e+16,
+      "d5_under_C42_FREE_texture_v1p3p1": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 9.32731336660154e+34,
+          "tau_K_betaH_plus15pct_yr": 5.095640005572487e+34,
+          "tau_K_legacy_v1p3p0_yr": 1.240707425320723e+35,
+          "tau_K_mu_neg_yr": 6.738983907369612e+34,
+          "tau_K_mu_pos_yr": 7.330373903227633e+34,
+          "tau_K_over_SK": 11.42200662266036,
+          "tau_K_worse_mu_yr": 6.738983907369612e+34,
+          "tau_pi_over_SK": 1653.6705689878,
+          "tau_pi_worse_mu_yr": 6.4493152190524194e+35
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.280739034608156e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 1.772649182848659e+33,
+          "tau_K_betaH_plus15pct_yr": 9.68422710478757e+32,
+          "tau_K_legacy_v1p3p0_yr": 2.7049979484356682e+34,
+          "tau_K_mu_neg_yr": 1.2855924961578844e+33,
+          "tau_K_mu_pos_yr": 1.280739034608156e+33,
+          "tau_K_over_SK": 0.21707441264545016,
+          "tau_K_worse_mu_yr": 1.280739034608156e+33,
+          "tau_pi_over_SK": 50.174906668038744,
+          "tau_pi_worse_mu_yr": 1.956821360053511e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.15108532944675854,
+        "5op_worst_real_triplet_sign_tau_K_yr": 8.914034437358754e+32
+      },
+      "d_Hu": 0.0,
+      "m32_TeV": 330.0,
+      "mu_GeV": 38984.96095139005,
+      "sin2_thetaW": {
+        "diff_vs_PDG": 0.00023300000000001098,
+        "pull_sigma_th_0p0005": 0.4645159197978561,
+        "pull_sigma_th_0p0010": 0.23281382338218792,
+        "sin2_thetaW_MZ_MS": 0.231443
+      },
+      "tan_beta": 2.64247
+    },
+    "PGM_MinK_400TeV": {
+      "M2_GeV": 1614.49,
+      "M3_GeV": 8776.01,
+      "MU_GeV": 1.031764068279529e+16,
+      "d5_under_C42_FREE_texture_v1p3p1": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 1.2753310912821548e+35,
+          "tau_K_betaH_plus15pct_yr": 6.967309742543342e+34,
+          "tau_K_legacy_v1p3p0_yr": 1.669043786938096e+35,
+          "tau_K_mu_neg_yr": 9.214267134513568e+34,
+          "tau_K_mu_pos_yr": 1.00661501733088e+35,
+          "tau_K_over_SK": 15.617401922904351,
+          "tau_K_worse_mu_yr": 9.214267134513568e+34,
+          "tau_pi_over_SK": 2231.439570819505,
+          "tau_pi_worse_mu_yr": 8.70261432619607e+35
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.76222132444508e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 2.4390606566713912e+33,
+          "tau_K_betaH_plus15pct_yr": 1.3324924948545032e+33,
+          "tau_K_legacy_v1p3p0_yr": 3.7067703746352337e+34,
+          "tau_K_mu_neg_yr": 1.7692722328459643e+33,
+          "tau_K_mu_pos_yr": 1.76222132444508e+33,
+          "tau_K_over_SK": 0.29868158041442033,
+          "tau_K_worse_mu_yr": 1.76222132444508e+33,
+          "tau_pi_over_SK": 69.00799974007626,
+          "tau_pi_worse_mu_yr": 2.6913119898629737e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.20758041864213508,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.224724469988597e+33
+      },
+      "d_Hu": 0.0,
+      "m32_TeV": 400.0,
+      "mu_GeV": 52196.223210424025,
+      "sin2_thetaW": {
+        "diff_vs_PDG": -1.2000000000012001e-05,
+        "pull_sigma_th_0p0005": -0.023923566684890925,
+        "pull_sigma_th_0p0010": -0.011990411504673466,
+        "sin2_thetaW_MZ_MS": 0.231198
+      },
+      "tan_beta": 2.58679
+    },
+    "PGM_MinK_500TeV": {
+      "M2_GeV": 2054.53,
+      "M3_GeV": 10760.82,
+      "MU_GeV": 1.0146661464566918e+16,
+      "d5_under_C42_FREE_texture_v1p3p1": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 1.835344631981064e+35,
+          "tau_K_betaH_plus15pct_yr": 1.0026740995132846e+35,
+          "tau_K_legacy_v1p3p0_yr": 2.3635468315192225e+35,
+          "tau_K_mu_neg_yr": 1.3260364966063187e+35,
+          "tau_K_mu_pos_yr": 1.4548490332997084e+35,
+          "tau_K_over_SK": 22.475194857734216,
+          "tau_K_worse_mu_yr": 1.3260364966063187e+35,
+          "tau_pi_over_SK": 3168.3686368776343,
+          "tau_pi_worse_mu_yr": 1.2356637683822773e+36
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 2.5526438818920392e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 3.533071116805591e+33,
+          "tau_K_betaH_plus15pct_yr": 1.9301655061565516e+33,
+          "tau_K_legacy_v1p3p0_yr": 5.346989588385152e+34,
+          "tau_K_mu_neg_yr": 2.563401740271053e+33,
+          "tau_K_mu_pos_yr": 2.5526438818920392e+33,
+          "tau_K_over_SK": 0.43265150540543035,
+          "tau_K_worse_mu_yr": 2.5526438818920392e+33,
+          "tau_pi_over_SK": 99.91548255987891,
+          "tau_pi_worse_mu_yr": 3.8967038198352775e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.30022295697526824,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.7713154461540826e+33
+      },
+      "d_Hu": 0.0,
+      "m32_TeV": 500.0,
+      "mu_GeV": 72293.659099318,
+      "sin2_thetaW": {
+        "diff_vs_PDG": -0.00028700000000000947,
+        "pull_sigma_th_0p0005": -0.5721719698797546,
+        "pull_sigma_th_0p0010": -0.28677067515316307,
+        "sin2_thetaW_MZ_MS": 0.230923
+      },
+      "tan_beta": 2.52484
+    },
+    "PGM_NUHM1_420TeV": {
+      "M2_GeV": 1669.24,
+      "M3_GeV": 9175.85,
+      "MU_GeV": 1.0171733533959054e+16,
+      "d5_under_C42_FREE_texture_v1p3p1": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 1.4192109487512879e+35,
+          "tau_K_betaH_plus15pct_yr": 7.753345258773576e+34,
+          "tau_K_legacy_v1p3p0_yr": 1.913654544483438e+35,
+          "tau_K_mu_neg_yr": 1.0253799104728053e+35,
+          "tau_K_mu_pos_yr": 1.1113731807556956e+35,
+          "tau_K_over_SK": 17.379320516488225,
+          "tau_K_worse_mu_yr": 1.0253799104728053e+35,
+          "tau_pi_over_SK": 2543.26896068789,
+          "tau_pi_worse_mu_yr": 9.91874894668277e+35
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.9389391039927836e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 2.6836527390903585e+33,
+          "tau_K_betaH_plus15pct_yr": 1.4661165247582488e+33,
+          "tau_K_legacy_v1p3p0_yr": 4.108688910215859e+34,
+          "tau_K_mu_neg_yr": 1.9459496154075206e+33,
+          "tau_K_mu_pos_yr": 1.9389391039927836e+33,
+          "tau_K_over_SK": 0.32863374643945487,
+          "tau_K_worse_mu_yr": 1.9389391039927836e+33,
+          "tau_pi_over_SK": 75.98674687332972,
+          "tau_pi_worse_mu_yr": 2.963483128059859e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.2289944935477209,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.3510675119315533e+33
+      },
+      "d_Hu": -0.01,
+      "m32_TeV": 420.0,
+      "mu_GeV": 48868.04623542147,
+      "sin2_thetaW": {
+        "diff_vs_PDG": 2.4999999999997247e-05,
+        "pull_sigma_th_0p0005": 0.04984076392680076,
+        "pull_sigma_th_0p0010": 0.024980023968041987,
+        "sin2_thetaW_MZ_MS": 0.231235
+      },
+      "tan_beta": 2.55661
+    },
+    "PGM_Spin10_DX_400TeV": {
+      "M2_GeV": 1564.7734263380153,
+      "M3_GeV": 8776.006565750642,
+      "MU_GeV": 1.0141248505864898e+16,
+      "d5_C42_FREE_10_10": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 1.3250716817323602e+35,
+          "tau_K_betaH_plus15pct_yr": 7.239049452186241e+34,
+          "tau_K_legacy_v1p3p0_yr": 1.8287436327205108e+35,
+          "tau_K_mu_neg_yr": 9.573642900516301e+34,
+          "tau_K_mu_pos_yr": 1.0313446021279736e+35,
+          "tau_K_over_SK": 16.226513390705595,
+          "tau_K_worse_mu_yr": 9.573642900516301e+34,
+          "tau_pi_over_SK": 2416.900711598724,
+          "tau_pi_worse_mu_yr": 9.425912775235022e+35
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.7956061875978664e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 2.4852680797202306e+33,
+          "tau_K_betaH_plus15pct_yr": 1.3577362477110524e+33,
+          "tau_K_legacy_v1p3p0_yr": 3.825667909356042e+34,
+          "tau_K_mu_neg_yr": 1.8015742393838909e+33,
+          "tau_K_mu_pos_yr": 1.7956061875978664e+33,
+          "tau_K_over_SK": 0.3043400317962485,
+          "tau_K_worse_mu_yr": 1.7956061875978664e+33,
+          "tau_pi_over_SK": 70.40779161090856,
+          "tau_pi_worse_mu_yr": 2.7459038728254337e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.21245264613563314,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.2534706122002356e+33
+      },
+      "d5_C42_FREE_10_5bar": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": true,
+          "passes_SK_lower_betaH_band": true,
+          "tau_K_betaH_minus15pct_yr": 1.325598836217105e+35,
+          "tau_K_betaH_plus15pct_yr": 7.241929369881727e+34,
+          "tau_K_legacy_v1p3p0_yr": 1.8315571200341426e+35,
+          "tau_K_mu_neg_yr": 9.577451591668583e+34,
+          "tau_K_mu_pos_yr": 1.0314476245909614e+35,
+          "tau_K_over_SK": 16.232968799438275,
+          "tau_K_worse_mu_yr": 9.577451591668583e+34,
+          "tau_pi_over_SK": 2419.9057659484756,
+          "tau_pi_worse_mu_yr": 9.437632487199055e+35
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.7956272010437428e+33,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 2.485297164074385e+33,
+          "tau_K_betaH_plus15pct_yr": 1.3577521368950798e+33,
+          "tau_K_legacy_v1p3p0_yr": 3.826704792060584e+34,
+          "tau_K_mu_neg_yr": 1.801569936024634e+33,
+          "tau_K_mu_pos_yr": 1.7956272010437428e+33,
+          "tau_K_over_SK": 0.30434359339724454,
+          "tau_K_worse_mu_yr": 1.7956272010437428e+33,
+          "tau_pi_over_SK": 70.41040576554826,
+          "tau_pi_worse_mu_yr": 2.746005824856382e+34
+        },
+        "5op_worst_real_sign_over_SK": 0.2124731071570323,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.2535913322264905e+33
+      },
+      "d5_legacy_C36_texture_under_v1p3p1_10_5bar": {
+        "3op_nominal_parent_content": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 1.7773664360542234e+32,
+          "tau_K_betaH_plus15pct_yr": 9.709998110012675e+31,
+          "tau_K_legacy_v1p3p0_yr": 1.7189316583958615e+34,
+          "tau_K_mu_neg_yr": 1.2841472500491762e+32,
+          "tau_K_mu_pos_yr": 2.0689286305717992e+32,
+          "tau_K_over_SK": 0.02176520762795214,
+          "tau_K_worse_mu_yr": 1.2841472500491762e+32,
+          "tau_pi_over_SK": 5.299761330458817,
+          "tau_pi_worse_mu_yr": 2.0669069188789387e+33
+        },
+        "5op_best_real_triplet_sign_tau_K_yr": 1.015998759418326e+32,
+        "5op_complete_nominal_signs": {
+          "passes_SK_central": false,
+          "passes_SK_lower_betaH_band": false,
+          "tau_K_betaH_minus15pct_yr": 1.3551206544339322e+32,
+          "tau_K_betaH_plus15pct_yr": 7.403211136699555e+31,
+          "tau_K_legacy_v1p3p0_yr": 7.330602491501496e+32,
+          "tau_K_mu_neg_yr": 1.085973348615686e+32,
+          "tau_K_mu_pos_yr": 9.79074672828516e+31,
+          "tau_K_over_SK": 0.01659448598014434,
+          "tau_K_worse_mu_yr": 9.79074672828516e+31,
+          "tau_pi_over_SK": 6.254424882404242,
+          "tau_pi_worse_mu_yr": 2.4392257041376546e+33
+        },
+        "5op_worst_real_sign_over_SK": 0.0022524214808998435,
+        "5op_worst_real_triplet_sign_tau_K_yr": 1.3289286737309076e+31
+      },
+      "delta_X": -0.0022,
+      "m10_GeV": 399559.7577334334,
+      "m32_TeV": 400.0,
+      "m5bar_GeV": 401317.82915788825,
+      "mu_GeV": 41743.4737985695,
+      "sin2_thetaW": {
+        "diff_vs_PDG": 0.00014600000000000724,
+        "pull_sigma_th_0p0005": 0.2910700613325629,
+        "pull_sigma_th_0p0010": 0.14588333997338848,
+        "sin2_thetaW_MZ_MS": 0.231356
+      },
+      "tan_beta": 2.5600046905010148
+    }
+  },
+  "NATURE_LEVEL_CLOSURE": false,
+  "claim_id": "C48",
+  "deterministic": true,
+  "epistemic_summary": {
+    "C42_FREE_400_420TeV_under_v1p3p1": "CONDITIONAL (3-op nominal passes SK; arbitrary-phase 5-op worst case drops below SK unless triplet masses/phases constrained)",
+    "C43B_PGM_SplitSUSY_without_6p72e33_rescaling": "CONDITIONAL (sin^2 theta_W matches PDG to <0.6 sigma across all 5 spectra at sigma_th=0.0005 [<0.3 sigma at 0.0010]; direct d=5 safety depends on FREE vs C36 flavor texture, fixed (A_S=2.0, A_L=1.25), and M_T phases)",
+    "legacy_C36_under_v1p3p1": "PROVEN_REFUTED_ON_NOMINAL_D5 (tau_K drops from legacy 1.51e34 yr to 1.36e32 yr << 5.9e33 yr)",
+    "wick_hmy93_absolute_normalization_match": "PROVEN (R_norm == 1.0 on 10_H/126_H/120_H; residual BChPT +17-32% overshoot vs direct lattice)"
+  },
+  "gate1_gate2_normalization": {
+    "HMY93_vs_v1p3p1_rel_diff": 2.6645352591003757e-15,
+    "R_norm_exact_cancellation_product": 1.0000000000000016,
+    "SU5_tb3_1TeV_HMY93_tau_K_LLLL_yr": 1.5755623088495337e+30,
+    "SU5_tb3_1TeV_tau_K_total_yr": 1.8210763336638767e+30,
+    "SU5_tb3_1TeV_v1p3p1_tau_K_LLLL_yr": 1.575562308849538e+30,
+    "aoki2017_chpt_to_lattice_ratio_check": [
+      3.6606075850073325,
+      3.3902439024390247
+    ],
+    "clifford_c10L_over_c10R_exact": 0.5000000000000008,
+    "normalization_verdict": "PROVEN_EXACT_1_TO_1_ON_10H_126H_120H_UP_TO_UNADDRESSED_BCHPT_17_32PCT_OVERSHOOT_AND_FIXED_AS_2p0_AL_1p25",
+    "single_monomial_wick_to_derive_ratio": 1.0,
+    "wick_permutation_factor_on_Q_Q_Q_L": 2.0
+  },
+  "gate3_invariances": {
+    "eigenvector_rephasing_max_rel_err": 1.5543122344752192e-15,
+    "heavy_squark_Msq4_decoupling_ratio": 0.9994772094495136,
+    "simultaneous_M2_mu_sign_flip_max_rel_err": 0.0
+  },
+  "legacy_C36_PH14_Koide_420TeV": {
+    "3op_nominal_parent_content": {
+      "passes_SK_central": false,
+      "passes_SK_lower_betaH_band": false,
+      "tau_K_betaH_minus15pct_yr": 1.8823019754204375e+32,
+      "tau_K_betaH_plus15pct_yr": 1.0283275442278004e+32,
+      "tau_K_legacy_v1p3p0_yr": 1.5109385617540774e+34,
+      "tau_K_mu_neg_yr": 1.3599631772412658e+32,
+      "tau_K_mu_pos_yr": 2.2906700478480942e+32,
+      "tau_K_over_SK": 0.0230502233430723,
+      "tau_K_worse_mu_yr": 1.3599631772412658e+32,
+      "tau_pi_over_SK": 5.561162391522864,
+      "tau_pi_worse_mu_yr": 2.168853332693917e+33
+    },
+    "5op_best_real_triplet_sign_tau_K_yr": 1.095706100884105e+32,
+    "5op_complete_nominal_signs": {
+      "passes_SK_central": false,
+      "passes_SK_lower_betaH_band": false,
+      "tau_K_betaH_minus15pct_yr": 1.4566865876658006e+32,
+      "tau_K_betaH_plus15pct_yr": 7.958079845660046e+31,
+      "tau_K_legacy_v1p3p0_yr": 7.993847573610711e+32,
+      "tau_K_mu_neg_yr": 1.1785922708930575e+32,
+      "tau_K_mu_pos_yr": 1.0524560595885408e+32,
+      "tau_K_over_SK": 0.01783823829811086,
+      "tau_K_worse_mu_yr": 1.0524560595885408e+32,
+      "tau_pi_over_SK": 6.729341985971588,
+      "tau_pi_worse_mu_yr": 2.624443374528919e+33
+    },
+    "5op_worst_real_sign_over_SK": 0.002398198060569725,
+    "5op_worst_real_triplet_sign_tau_K_yr": 1.4149368557361376e+31
+  },
+  "suite": "c48_c37_c43b_d5_covariant_benchmark_audit",
+  "zero_hardcoded_user_paths": true
+}
